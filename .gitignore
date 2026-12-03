@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Baseline RAG generated artifacts (FAISS index & batch evaluation outputs)
+rag_baseline/index_store/*
+!rag_baseline/index_store/.gitkeep
+rag_baseline/batch_results*.json
+

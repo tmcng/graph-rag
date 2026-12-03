@@ -1,1 +1,110 @@
-# graph-rag
+# Graph-RAG — Module `rag_baseline`
+
+Hệ thống **Baseline RAG** dùng để đối chứng với GraphRAG trong đồ án, triển khai 5 khối:
+1. **Chunking**: `RecursiveCharacterTextSplitter` (`chunk_size=600`, `chunk_overlap=100`), giữ metadata tên bài viết.
+2. **Embedding & Vector Store**: `BAAI/bge-m3` + `FAISS` (`IndexFlatIP` chuẩn hóa L2), tách riêng `build_index()` và `load_index()`.
+3. **Reranker**: `BAAI/bge-reranker-v2-m3` (`top_k=15` → `top_n=5`, hỗ trợ bật/tắt `use_rerank`).
+4. **LLM chuẩn OpenAI SDK**: Đọc `BASE_URL`, `API_KEY`, `MODEL_NAME` từ `.env` (chạy được với Ollama, OpenAI, Gemini, Groq).
+5. **Đo hiệu năng**: Ghi nhận `latency_seconds` (`time.perf_counter()`), `timing_breakdown`, và `token_usage` cho từng câu hỏi.
+
+```text
+rag_baseline/
+├── data_mock/            # 5 bài Wikipedia mẫu (dễ đổi sang data_real/)
+├── index_store/          # Lưu FAISS index (index.faiss, chunks.json, index_meta.json)
+├── config.py             # Siêu tham số & đọc cấu hình .env
+├── rag_pipeline.py       # Class BaselineRAG (build_index, load_index, warmup, query)
+├── run_batch.py          # Chạy đánh giá hàng loạt từ JSON -> xuất file chấm điểm
+├── questions_sample.json # Bộ 8 câu hỏi mẫu
+├── .env.example          # Mẫu cấu hình LLM
+└── requirements.txt
+```
+
+---
+
+## 1. Cài đặt thư viện
+
+```powershell
+python -m pip install -r rag_baseline/requirements.txt
+```
+
+---
+
+## 2. Cấu hình file `.env`
+
+Copy file mẫu `rag_baseline/.env.example` thành `rag_baseline/.env` và chỉ cần sửa 3 dòng `BASE_URL`, `API_KEY`, `MODEL_NAME`:
+
+**Cách A — Chạy miễn phí trên máy với Ollama:**
+```powershell
+ollama pull qwen2.5:3b
+```
+```env
+BASE_URL=http://127.0.0.1:11434/v1
+API_KEY=ollama
+MODEL_NAME=qwen2.5:3b
+```
+
+**Cách B — Dùng API cloud (OpenAI / Gemini / Groq):**
+```env
+# OpenAI
+BASE_URL=https://api.openai.com/v1
+API_KEY=sk-xxxxxxxxxxxxxxxx
+MODEL_NAME=gpt-4o-mini
+
+# Hoặc Groq
+# BASE_URL=https://api.groq.com/openai/v1
+# API_KEY=gsk_xxxxxxxxxxxxxxxx
+# MODEL_NAME=llama-3.3-70b-versatile
+
+# Hoặc Google AI Studio (Gemini)
+# BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai/
+# API_KEY=AIzaSyxxxxxxxxxxxxxx
+# MODEL_NAME=gemini-2.5-flash
+```
+
+---
+
+## 3. Chạy đánh giá hàng loạt (`run_batch.py`) — dành cho Hưng
+
+**Chạy mặc định trên `data_mock/` và `questions_sample.json` (tự build index lần đầu, các lần sau tự load từ `index_store/`):**
+```powershell
+python rag_baseline/run_batch.py
+```
+
+**Đổi sang thư mục dữ liệu thật `data_real/` và file câu hỏi chấm điểm:**
+```powershell
+python rag_baseline/run_batch.py --data-dir rag_baseline/data_real --questions path/to/questions.json --output rag_baseline/batch_results_real.json --rebuild
+```
+
+**Chạy đối chứng tắt Reranker (chỉ dùng FAISS top-5):**
+```powershell
+python rag_baseline/run_batch.py --no-rerank --output rag_baseline/batch_results_no_rerank.json
+```
+
+**Tiếp tục chạy nếu bộ câu hỏi lớn bị gián đoạn giữa chừng (checkpoint lưu sau từng câu):**
+```powershell
+python rag_baseline/run_batch.py --questions path/to/questions.json --output rag_baseline/batch_results_real.json --resume
+```
+
+Kết quả JSON xuất ra gồm `summary` (latency trung bình, tổng/trung bình token) và từng câu trong `results[]` có đủ `answer`, `contexts`, `retrieved_chunks` (kèm `vector_score`, `rerank_score`), `latency_seconds`, `timing_breakdown` và `token_usage`.
+
+---
+
+## 4. Tích hợp vào giao diện Streamlit — dành cho Mạnh
+
+Gọi `load_index()` một lần trong `@st.cache_resource` để nạp thẳng `index.faiss` và `chunks.json` lên RAM (không embed lại tài liệu), sau đó gọi `rag.query()` trực tiếp cho từng câu hỏi người dùng nhập:
+
+```python
+import streamlit as st
+from rag_baseline import BaselineRAG
+
+@st.cache_resource
+def load_baseline_rag():
+    rag = BaselineRAG()
+    rag.load_index()             # Đọc trực tiếp từ rag_baseline/index_store/
+    rag.warmup(use_rerank=True)  # Nạp sẵn model để câu đầu tiên phản hồi nhanh
+    return rag
+
+rag = load_baseline_rag()
+res = rag.query(user_question, use_rerank=True)
+# res["answer"], res["contexts"], res["latency_seconds"], res["token_usage"]
+```

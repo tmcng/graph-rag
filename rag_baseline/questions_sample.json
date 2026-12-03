@@ -1,0 +1,50 @@
+[
+  {
+    "id": "Q001",
+    "category": "single_hop",
+    "question": "Vua Lý Thái Tổ ban hành Chiếu dời đô từ Hoa Lư ra thành Đại La vào năm nào và đổi tên thành gì?",
+    "ground_truth": "Năm 1010, vua Lý Thái Tổ ban hành Chiếu dời đô chuyển kinh đô từ Hoa Lư ra thành Đại La và đổi tên thành Thăng Long."
+  },
+  {
+    "id": "Q002",
+    "category": "single_hop",
+    "question": "Bộ luật thành văn đầu tiên trong lịch sử Việt Nam dưới thời nhà Lý có tên là gì và do vị vua nào ban hành?",
+    "ground_truth": "Bộ luật Hình thư, do vua Lý Thái Tông ban hành năm 1042."
+  },
+  {
+    "id": "Q003",
+    "category": "single_hop",
+    "question": "Văn Miếu và Quốc Tử Giám được xây dựng vào những năm nào, dưới triều các vị vua nào?",
+    "ground_truth": "Văn Miếu được xây dựng năm 1070 dưới triều vua Lý Thánh Tông, còn Quốc Tử Giám được lập năm 1076 dưới triều vua Lý Nhân Tông."
+  },
+  {
+    "id": "Q004",
+    "category": "single_hop",
+    "question": "Nhà Trần đã đánh bại quân xâm lược Mông - Nguyên vào ba năm nào?",
+    "ground_truth": "Nhà Trần ba lần đánh bại quân Mông - Nguyên vào các năm 1258, 1285 và 1288."
+  },
+  {
+    "id": "Q005",
+    "category": "single_hop",
+    "question": "Khuê Văn Các tại Văn Miếu – Quốc Tử Giám được xây dựng năm nào và do ai cho xây dựng?",
+    "ground_truth": "Khuê Văn Các được Tổng trấn Bắc Thành Nguyễn Văn Thành cho xây dựng năm 1805 dưới triều vua Gia Long."
+  },
+  {
+    "id": "Q006",
+    "category": "multi_hop",
+    "question": "Ai là vị thầy giáo giữ chức Tư nghiệp Quốc Tử Giám dưới thời nhà Trần và có tác phẩm nổi tiếng nào?",
+    "ground_truth": "Chu Văn An giữ chức Tư nghiệp Quốc Tử Giám dưới thời vua Trần Minh Tông và nổi tiếng với Thất trảm sớ."
+  },
+  {
+    "id": "Q007",
+    "category": "multi_hop",
+    "question": "Sự kiện nào vào năm 1225 đã chấm dứt triều đại nhà Lý và mở ra triều đại nhà Trần?",
+    "ground_truth": "Năm 1225, dưới sự sắp xếp của Trần Thủ Độ, nữ hoàng đế Lý Chiêu Hoàng kết hôn với Trần Cảnh rồi nhường ngôi cho chồng, chấm dứt 216 năm của nhà Lý và mở ra nhà Trần."
+  },
+  {
+    "id": "Q008",
+    "category": "unanswerable",
+    "question": "Dân số chính xác của thành phố Hà Nội vào năm 2025 là bao nhiêu người?",
+    "ground_truth": "Tài liệu không đề cập đến con số dân số chính xác của Hà Nội vào năm 2025."
+  }
+]

@@ -1,0 +1,18 @@
+# Core RAG & Chunking
+langchain-text-splitters>=0.3.0
+
+# Embedding (BAAI/bge-m3) & Reranker (BAAI/bge-reranker-v2-m3)
+sentence-transformers>=3.0.0
+transformers>=4.44.0
+torch>=2.2.0
+
+# Vector Store (FAISS - nhẹ và ổn định trên Windows)
+faiss-cpu>=1.8.0
+numpy>=1.26.0
+
+# LLM Client (chuẩn OpenAI cho Ollama / OpenAI / Gemini / Groq)
+openai>=1.40.0
+python-dotenv>=1.0.1
+
+# Utilities
+tqdm>=4.66.0
