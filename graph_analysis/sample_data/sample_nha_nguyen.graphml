@@ -1,0 +1,702 @@
+<?xml version='1.0' encoding='utf-8'?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd">
+  <key id="d4" for="edge" attr.name="weight" attr.type="double" />
+  <key id="d3" for="edge" attr.name="description" attr.type="string" />
+  <key id="d2" for="edge" attr.name="relation" attr.type="string" />
+  <key id="d1" for="node" attr.name="description" attr.type="string" />
+  <key id="d0" for="node" attr.name="entity_type" attr.type="string" />
+  <graph edgedefault="undirected">
+    <node id="Nhà Nguyễn">
+      <data key="d0">DYNASTY</data>
+      <data key="d1">Triều đại quân chủ cuối cùng của Việt Nam (1802–1945), trải qua 13 đời vua.</data>
+    </node>
+    <node id="Gia Long">
+      <data key="d0">PERSON</data>
+      <data key="d1">Hoàng đế sáng lập nhà Nguyễn (1802–1820), tên húy Nguyễn Ánh, ban hành Hoàng Việt luật lệ.</data>
+    </node>
+    <node id="Minh Mạng">
+      <data key="d0">PERSON</data>
+      <data key="d1">Hoàng đế thứ hai (1820–1841), thực hiện cải cách hành chính 1831–1832 lập 30 tỉnh và phủ Thừa Thiên.</data>
+    </node>
+    <node id="Thiệu Trị">
+      <data key="d0">PERSON</data>
+      <data key="d1">Hoàng đế thứ ba (1841–1847), ban lệnh cấm tàu Phật Lan Tây năm 1847, đổi tên Đại Nam thật lục thành Đại Nam thực lục.</data>
+    </node>
+    <node id="Tự Đức">
+      <data key="d0">PERSON</data>
+      <data key="d1">Hoàng đế thứ tư (1847–1883), trị vì lâu nhất; đối mặt với cuộc xâm lược của Pháp từ năm 1858.</data>
+    </node>
+    <node id="Hoàng Việt luật lệ">
+      <data key="d0">DOCUMENT</data>
+      <data key="d1">Bộ luật Gia Long ban hành năm 1815 gồm 398 điều, 7 chương, trong đó Hình luật chiếm 166 điều.</data>
+    </node>
+    <node id="Nguyễn Văn Thành">
+      <data key="d0">PERSON</data>
+      <data key="d1">Tổng trấn Bắc Thành, chủ trì biên soạn bộ Hoàng Việt luật lệ theo lệnh vua Gia Long.</data>
+    </node>
+    <node id="Cải cách hành chính 1831–1832">
+      <data key="d0">POLICY</data>
+      <data key="d1">Cuộc cải cách của vua Minh Mạng xóa bỏ Bắc Thành và Gia Định Thành, chia cả nước thành 30 tỉnh và 1 phủ Thừa Thiên.</data>
+    </node>
+    <node id="Quốc sử quán (nhà Nguyễn)">
+      <data key="d0">ORGANIZATION</data>
+      <data key="d1">Cơ quan biên soạn quốc sử triều Nguyễn; năm 1857 vua Tự Đức cho xây thêm Tàng bản đường.</data>
+    </node>
+    <node id="Đại Nam thực lục">
+      <data key="d0">DOCUMENT</data>
+      <data key="d1">Bộ chính sử đồ sộ do Quốc sử quán biên soạn; đổi chữ Thật thành Thực dưới triều Thiệu Trị vì kỵ húy Tá Thiên Hoàng hậu.</data>
+    </node>
+    <node id="Khâm định Việt sử Thông giám cương mục">
+      <data key="d0">DOCUMENT</data>
+      <data key="d1">Bộ thông sử biên soạn theo chỉ dụ của vua Tự Đức tại Quốc sử quán.</data>
+    </node>
+    <node id="Nguyễn Trường Tộ">
+      <data key="d0">PERSON</data>
+      <data key="d1">Trí thức Công giáo tiêu biểu dâng nhiều bản điều trần cải cách canh tân lên vua Tự Đức.</data>
+    </node>
+    <node id="Trịnh Hoài Đức">
+      <data key="d0">PERSON</data>
+      <data key="d1">Danh thần triều Gia Long, chánh sứ sang nhà Thanh năm 1802 và tác giả Gia Định thành thông chí.</data>
+    </node>
+    <node id="Kinh thành Huế">
+      <data key="d0">LOCATION</data>
+      <data key="d1">Công trình phòng thủ quy mô lớn tại Phú Xuân do Gia Long khởi xây và Minh Mạng hoàn thiện.</data>
+    </node>
+    <node id="Hoàng thành Huế">
+      <data key="d0">LOCATION</data>
+      <data key="d1">Vòng thành thứ hai bên trong Kinh thành Huế, mặt bằng gần vuông mỗi bề ~600m, có 4 cửa.</data>
+    </node>
+    <node id="Ngọ Môn">
+      <data key="d0">LOCATION</data>
+      <data key="d1">Cổng chính phía Nam của Hoàng thành Huế, xây dựng năm 1833 dưới triều Minh Mạng.</data>
+    </node>
+    <node id="Quần thể di tích Cố đô Huế">
+      <data key="d0">LOCATION</data>
+      <data key="d1">Hệ thống cung điện, thành quách và lăng tẩm triều Nguyễn tại Huế.</data>
+    </node>
+    <node id="Lăng Tự Đức">
+      <data key="d0">LOCATION</data>
+      <data key="d1">Khiêm Lăng, khởi đầu mang tên Vạn Niên Cơ, đổi tên thành Khiêm Cung sau biến cố Chày Vôi.</data>
+    </node>
+    <node id="Lăng Thiệu Trị">
+      <data key="d0">LOCATION</data>
+      <data key="d1">Xương Lăng, lăng tẩm duy nhất của vua Nguyễn quay mặt về hướng Tây Bắc.</data>
+    </node>
+    <node id="An Lăng (Lăng Dục Đức)">
+      <data key="d0">LOCATION</data>
+      <data key="d1">Nơi an nghỉ của vua Dục Đức cùng các vua Thành Thái và Duy Tân.</data>
+    </node>
+    <node id="Dục Đức">
+      <data key="d0">PERSON</data>
+      <data key="d1">Vua thứ năm của nhà Nguyễn, chỉ ở ngôi 3 ngày vào năm 1883.</data>
+    </node>
+    <node id="Lê Văn Duyệt">
+      <data key="d0">PERSON</data>
+      <data key="d1">Tổng trấn Gia Định Thành, công thần khai quốc triều Nguyễn; sau khi mất bị Minh Mạng truy tội.</data>
+    </node>
+    <node id="Cuộc nổi dậy Lê Văn Khôi">
+      <data key="d0">EVENT</data>
+      <data key="d1">Cuộc khởi biến tại thành Phiên An (1833–1835) do Lê Văn Khôi, con nuôi Lê Văn Duyệt, lãnh đạo.</data>
+    </node>
+    <node id="Thành Phiên An">
+      <data key="d0">LOCATION</data>
+      <data key="d1">Thành Gia Định cũ, nơi diễn ra cuộc nổi dậy Lê Văn Khôi; sau đó bị phá bỏ và xây lại thành Quy nhỏ hơn.</data>
+    </node>
+    <node id="Trương Minh Giảng">
+      <data key="d0">PERSON</data>
+      <data key="d1">Danh tướng triều Minh Mạng, chỉ huy quân đội dẹp loạn Lê Văn Khôi và tham gia chiến dịch Trấn Tây Thành.</data>
+    </node>
+    <node id="Chiến tranh Việt – Xiêm (1833–1834)">
+      <data key="d0">EVENT</data>
+      <data key="d1">Xung đột quân sự giữa Đại Nam và Xiêm La khi quân Xiêm lợi dụng loạn Lê Văn Khôi tiến đánh Nam Kỳ.</data>
+    </node>
+    <node id="Phan Bá Vành">
+      <data key="d0">PERSON</data>
+      <data key="d1">Thủ lĩnh cuộc khởi nghĩa nông dân lớn ở vùng đồng bằng Bắc Bộ (1821–1827) dưới triều Minh Mạng.</data>
+    </node>
+    <node id="Nông Văn Vân">
+      <data key="d0">PERSON</data>
+      <data key="d1">Thủ lĩnh cuộc nổi dậy ở vùng núi Việt Bắc (1833–1835) chống lại chính sách lưu quan của triều Minh Mạng.</data>
+    </node>
+    <node id="Chiến tranh Pháp – Đại Nam">
+      <data key="d0">EVENT</data>
+      <data key="d1">Cuộc chiến bảo vệ chủ quyền của triều Nguyễn trước thực dân Pháp (1858–1884).</data>
+    </node>
+    <node id="Chiến dịch Nam Kỳ">
+      <data key="d0">EVENT</data>
+      <data key="d1">Chiến dịch quân sự của Pháp và Tây Ban Nha tấn công Gia Định và các tỉnh miền Đông Nam Kỳ (1859–1862).</data>
+    </node>
+    <node id="Hòa ước Nhâm Tuất (1862)">
+      <data key="d0">DOCUMENT</data>
+      <data key="d1">Hiệp ước vua Tự Đức ký nhượng ba tỉnh miền Đông Nam Kỳ (Biên Hòa, Gia Định, Định Tường) cho Pháp.</data>
+    </node>
+    <node id="Phan Thanh Giản">
+      <data key="d0">PERSON</data>
+      <data key="d1">Đại thần triều Nguyễn, chánh sứ ký Hòa ước Nhâm Tuất 1862 và giữ chức Kinh lược sứ ba tỉnh miền Tây.</data>
+    </node>
+    <node id="Nguyễn Tri Phương">
+      <data key="d0">PERSON</data>
+      <data key="d1">Danh tướng chống Pháp trên cả ba chiến trường Đà Nẵng, Gia Định (đại đồn Chí Hòa) và thành Hà Nội (1873).</data>
+    </node>
+    <node id="Trương Định">
+      <data key="d0">PERSON</data>
+      <data key="d1">Lãnh tụ nghĩa quân Gò Công chống Pháp sau Hòa ước Nhâm Tuất 1862.</data>
+    </node>
+    <node id="Nguyễn Trung Trực">
+      <data key="d0">PERSON</data>
+      <data key="d1">Anh hùng kháng Pháp tại Nam Kỳ, nổi tiếng với chiến công đốt tàu Esperance trên sông Nhật Tảo.</data>
+    </node>
+    <node id="Trận thành Hà Nội (1873)">
+      <data key="d0">EVENT</data>
+      <data key="d1">Cuộc tấn công thành Hà Nội của Francis Garnier; Nguyễn Tri Phương tử thương sau khi thành thất thủ.</data>
+    </node>
+    <node id="Trận thành Hà Nội (1882)">
+      <data key="d0">EVENT</data>
+      <data key="d1">Cuộc tấn công thành Hà Nội lần hai của Henri Rivière; Tổng đốc Hoàng Diệu tuẫn tiết bảo toàn khí tiết.</data>
+    </node>
+    <node id="Hoàng Diệu">
+      <data key="d0">PERSON</data>
+      <data key="d1">Tổng đốc Hà Ninh, tuẫn tiết khi thành Hà Nội thất thủ năm 1882.</data>
+    </node>
+    <node id="Trận Cầu Giấy (1873)">
+      <data key="d0">EVENT</data>
+      <data key="d1">Trận phục kích tiêu diệt Francis Garnier tại Cầu Giấy ngày 21/12/1873.</data>
+    </node>
+    <node id="Trận Cầu Giấy (1883)">
+      <data key="d0">EVENT</data>
+      <data key="d1">Trận phục kích tiêu diệt Henri Rivière tại Cầu Giấy ngày 19/5/1883.</data>
+    </node>
+    <node id="Quân Cờ Đen">
+      <data key="d0">ORGANIZATION</data>
+      <data key="d1">Lực lượng vũ trang do Lưu Vĩnh Phúc chỉ huy, phối hợp với triều Nguyễn đánh Pháp ở Bắc Kỳ.</data>
+    </node>
+    <node id="Lưu Vĩnh Phúc">
+      <data key="d0">PERSON</data>
+      <data key="d1">Thủ lĩnh Quân Cờ Đen lập công lớn trong cả hai trận Cầu Giấy 1873 và 1883.</data>
+    </node>
+    <node id="Hòa ước Giáp Tuất (1874)">
+      <data key="d0">DOCUMENT</data>
+      <data key="d1">Hiệp ước ký năm 1874 công nhận chủ quyền của Pháp trên toàn bộ 6 tỉnh Nam Kỳ.</data>
+    </node>
+    <node id="Hòa ước Quý Mùi (1883)">
+      <data key="d0">DOCUMENT</data>
+      <data key="d1">Hiệp ước Harmand buộc triều đình Huế chấp nhận nền bảo hộ của Pháp.</data>
+    </node>
+    <node id="Hòa ước Giáp Thân (1884)">
+      <data key="d0">DOCUMENT</data>
+      <data key="d1">Hiệp ước Patenôtre xác lập chính thức chế độ bảo hộ của Pháp tại Bắc Kỳ và Trung Kỳ.</data>
+    </node>
+    <node id="Hàm Nghi">
+      <data key="d0">PERSON</data>
+      <data key="d1">Vị vua yêu nước hạ chiếu Cần Vương năm 1885 kêu gọi sĩ phu và nhân dân chống Pháp.</data>
+    </node>
+    <node id="Tôn Thất Thuyết">
+      <data key="d0">PERSON</data>
+      <data key="d1">Phụ chính đại thần chủ chiến, tổ chức cuộc phản công kinh thành Huế (1885) và phò vua Hàm Nghi ra Tân Sở.</data>
+    </node>
+    <node id="Phong trào Cần Vương">
+      <data key="d0">MOVEMENT</data>
+      <data key="d1">Phong trào đấu tranh vũ trang chống Pháp kéo dài cuối thế kỷ XIX hưởng ứng chiếu Cần Vương.</data>
+    </node>
+    <node id="Phan Đình Phùng">
+      <data key="d0">PERSON</data>
+      <data key="d1">Lãnh tụ tối cao của cuộc khởi nghĩa Hương Khê trong phong trào Cần Vương.</data>
+    </node>
+    <node id="Cao Thắng">
+      <data key="d0">PERSON</data>
+      <data key="d1">Tướng tài của Phan Đình Phùng, chế tạo thành công súng trường kiểu 1874 cho nghĩa quân Hương Khê.</data>
+    </node>
+    <node id="Khởi nghĩa Hương Khê">
+      <data key="d0">EVENT</data>
+      <data key="d1">Cuộc khởi nghĩa tiêu biểu và bền bỉ nhất của phong trào Cần Vương (1885–1896) tại Hà Tĩnh – Nghệ An.</data>
+    </node>
+    <node id="Khởi nghĩa Yên Thế">
+      <data key="d0">EVENT</data>
+      <data key="d1">Cuộc khởi nghĩa nông dân kéo dài gần 30 năm (1884–1913) ở Bắc Giang do Hoàng Hoa Thám lãnh đạo.</data>
+    </node>
+    <node id="Hoàng Hoa Thám">
+      <data key="d0">PERSON</data>
+      <data key="d1">Đề Thám, thủ lĩnh cuộc khởi nghĩa Yên Thế.</data>
+    </node>
+    <node id="Phan Bội Châu">
+      <data key="d0">PERSON</data>
+      <data key="d1">Nhà cách mạng đầu thế kỷ XX khởi xướng phong trào Đông Du.</data>
+    </node>
+    <node id="Phong trào Đông Du">
+      <data key="d0">MOVEMENT</data>
+      <data key="d1">Phong trào đưa thanh niên Việt Nam sang Nhật Bản học tập đầu thế kỷ XX.</data>
+    </node>
+    <node id="Phan Châu Trinh">
+      <data key="d0">PERSON</data>
+      <data key="d1">Nhà chí sĩ đề xướng đường lối khai dân trí, chấn dân khí, hậu dân sinh trong phong trào Duy Tân.</data>
+    </node>
+    <node id="Phong trào Duy Tân">
+      <data key="d0">MOVEMENT</data>
+      <data key="d1">Cuộc vận động cải cách văn hóa – giáo dục – kinh tế đầu thế kỷ XX ở Trung Kỳ.</data>
+    </node>
+    <node id="Bảo Đại">
+      <data key="d0">PERSON</data>
+      <data key="d1">Hoàng đế cuối cùng của nhà Nguyễn (1926–1945), thoái vị tháng 8/1945.</data>
+    </node>
+    <edge source="Nhà Nguyễn" target="Gia Long">
+      <data key="d2">FOUNDED</data>
+      <data key="d3">Nguyễn Ánh lên ngôi Gia Long năm 1802, lập ra triều Nguyễn.</data>
+      <data key="d4">2.0</data>
+    </edge>
+    <edge source="Nhà Nguyễn" target="Minh Mạng">
+      <data key="d2">RULED</data>
+      <data key="d3">Minh Mạng là hoàng đế thứ hai, củng cố bộ máy trung ương tập quyền.</data>
+      <data key="d4">1.8</data>
+    </edge>
+    <edge source="Nhà Nguyễn" target="Thiệu Trị">
+      <data key="d2">RULED</data>
+      <data key="d3">Thiệu Trị kế vị Minh Mạng năm 1841.</data>
+      <data key="d4">1.5</data>
+    </edge>
+    <edge source="Nhà Nguyễn" target="Tự Đức">
+      <data key="d2">RULED</data>
+      <data key="d3">Tự Đức kế vị Thiệu Trị năm 1847.</data>
+      <data key="d4">1.7</data>
+    </edge>
+    <edge source="Nhà Nguyễn" target="Bảo Đại">
+      <data key="d2">ENDED</data>
+      <data key="d3">Bảo Đại thoái vị năm 1945, khép lại triều Nguyễn.</data>
+      <data key="d4">1.6</data>
+    </edge>
+    <edge source="Nhà Nguyễn" target="Cải cách hành chính 1831–1832">
+      <data key="d2">RESTRUCTURED</data>
+      <data key="d3">Định hình đơn vị hành chính cấp tỉnh trên toàn quốc.</data>
+      <data key="d4">1.6</data>
+    </edge>
+    <edge source="Nhà Nguyễn" target="Hòa ước Giáp Thân (1884)">
+      <data key="d2">BOUND</data>
+      <data key="d3">Chấm dứt thời kỳ độc lập, đặt triều Nguyễn dưới chế độ bảo hộ.</data>
+      <data key="d4">1.8</data>
+    </edge>
+    <edge source="Gia Long" target="Minh Mạng">
+      <data key="d2">FATHER_OF</data>
+      <data key="d3">Minh Mạng là con thứ tư của vua Gia Long.</data>
+      <data key="d4">1.5</data>
+    </edge>
+    <edge source="Gia Long" target="Hoàng Việt luật lệ">
+      <data key="d2">PROMULGATED</data>
+      <data key="d3">Vua Gia Long ban hành bộ luật năm 1815.</data>
+      <data key="d4">1.9</data>
+    </edge>
+    <edge source="Gia Long" target="Nguyễn Văn Thành">
+      <data key="d2">APPOINTED</data>
+      <data key="d3">Gia Long giao Nguyễn Văn Thành làm Tổng trấn Bắc Thành.</data>
+      <data key="d4">1.4</data>
+    </edge>
+    <edge source="Gia Long" target="Trịnh Hoài Đức">
+      <data key="d2">SERVED</data>
+      <data key="d3">Giữ nhiều trọng trách ngoại giao và hành chính thời Gia Long.</data>
+      <data key="d4">1.4</data>
+    </edge>
+    <edge source="Gia Long" target="Kinh thành Huế">
+      <data key="d2">BUILT</data>
+      <data key="d3">Khởi công quy hoạch và xây dựng Kinh thành Huế.</data>
+      <data key="d4">1.7</data>
+    </edge>
+    <edge source="Gia Long" target="Lê Văn Duyệt">
+      <data key="d2">APPOINTED</data>
+      <data key="d3">Bổ nhiệm Lê Văn Duyệt làm Tổng trấn Gia Định Thành.</data>
+      <data key="d4">1.7</data>
+    </edge>
+    <edge source="Minh Mạng" target="Thiệu Trị">
+      <data key="d2">FATHER_OF</data>
+      <data key="d3">Thiệu Trị là trưởng tử của vua Minh Mạng.</data>
+      <data key="d4">1.5</data>
+    </edge>
+    <edge source="Minh Mạng" target="Cải cách hành chính 1831–1832">
+      <data key="d2">INITIATED</data>
+      <data key="d3">Minh Mạng xóa bỏ các tổng trấn, lập 30 tỉnh và phủ Thừa Thiên.</data>
+      <data key="d4">2.0</data>
+    </edge>
+    <edge source="Minh Mạng" target="Quốc sử quán (nhà Nguyễn)">
+      <data key="d2">ESTABLISHED</data>
+      <data key="d3">Minh Mạng thành lập Quốc sử quán năm 1820.</data>
+      <data key="d4">1.7</data>
+    </edge>
+    <edge source="Minh Mạng" target="Ngọ Môn">
+      <data key="d2">BUILT</data>
+      <data key="d3">Xây dựng Ngọ Môn năm 1833 thay cho Nam Khuyết Đài.</data>
+      <data key="d4">1.6</data>
+    </edge>
+    <edge source="Minh Mạng" target="Lê Văn Duyệt">
+      <data key="d2">CONFLICTED_WITH</data>
+      <data key="d3">Bất đồng chính sách; sau khi mất bị Minh Mạng san bằng mộ.</data>
+      <data key="d4">1.8</data>
+    </edge>
+    <edge source="Minh Mạng" target="Thành Phiên An">
+      <data key="d2">REBUILT</data>
+      <data key="d3">Sau khi dẹp loạn, cho phá thành cũ xây thành Phụng nhỏ hơn.</data>
+      <data key="d4">1.7</data>
+    </edge>
+    <edge source="Minh Mạng" target="Phan Bá Vành">
+      <data key="d2">SUPPRESSED</data>
+      <data key="d3">Cử quân dẹp cuộc khởi nghĩa Phan Bá Vành ở Bắc Bộ.</data>
+      <data key="d4">1.5</data>
+    </edge>
+    <edge source="Minh Mạng" target="Nông Văn Vân">
+      <data key="d2">SUPPRESSED</data>
+      <data key="d3">Dẹp cuộc nổi dậy của Nông Văn Vân ở vùng Việt Bắc.</data>
+      <data key="d4">1.5</data>
+    </edge>
+    <edge source="Thiệu Trị" target="Tự Đức">
+      <data key="d2">FATHER_OF</data>
+      <data key="d3">Tự Đức là con thứ hai của vua Thiệu Trị.</data>
+      <data key="d4">1.5</data>
+    </edge>
+    <edge source="Thiệu Trị" target="Đại Nam thực lục">
+      <data key="d2">RENAMED</data>
+      <data key="d3">Đổi tên từ Đại Nam thật lục sang Đại Nam thực lục vì kỵ húy.</data>
+      <data key="d4">1.8</data>
+    </edge>
+    <edge source="Thiệu Trị" target="Lăng Thiệu Trị">
+      <data key="d2">BURIED_AT</data>
+      <data key="d3">Nơi an nghỉ của vua Thiệu Trị (Xương Lăng).</data>
+      <data key="d4">1.6</data>
+    </edge>
+    <edge source="Thiệu Trị" target="Lê Văn Duyệt">
+      <data key="d2">REHABILITATED</data>
+      <data key="d3">Cho đắp lại mộ phần và phục hồi danh dự cho Lê Văn Duyệt.</data>
+      <data key="d4">1.6</data>
+    </edge>
+    <edge source="Thiệu Trị" target="Chiến tranh Pháp – Đại Nam">
+      <data key="d2">PRECEDED</data>
+      <data key="d3">Xảy ra xung đột tàu Pháp tại Đà Nẵng năm 1847 báo hiệu nguy cơ xâm lược.</data>
+      <data key="d4">1.4</data>
+    </edge>
+    <edge source="Tự Đức" target="Quốc sử quán (nhà Nguyễn)">
+      <data key="d2">EXPANDED</data>
+      <data key="d3">Xây thêm Tàng bản đường năm 1857 để lưu trữ tài liệu.</data>
+      <data key="d4">1.7</data>
+    </edge>
+    <edge source="Tự Đức" target="Khâm định Việt sử Thông giám cương mục">
+      <data key="d2">ORDERED</data>
+      <data key="d3">Ra lệnh biên soạn bộ thông sử năm 1856.</data>
+      <data key="d4">1.7</data>
+    </edge>
+    <edge source="Tự Đức" target="Nguyễn Trường Tộ">
+      <data key="d2">PROPOSED_REFORM</data>
+      <data key="d3">Dâng hàng chục bản điều trần canh tân đất nước.</data>
+      <data key="d4">1.7</data>
+    </edge>
+    <edge source="Tự Đức" target="Lăng Tự Đức">
+      <data key="d2">BURIED_AT</data>
+      <data key="d3">Ban đầu mang tên Vạn Niên Cơ, sau đổi thành Khiêm Cung.</data>
+      <data key="d4">1.7</data>
+    </edge>
+    <edge source="Tự Đức" target="Dục Đức">
+      <data key="d2">ADOPTED_BY</data>
+      <data key="d3">Là con nuôi được vua Tự Đức chọn kế vị nhưng bị phế sau 3 ngày.</data>
+      <data key="d4">1.5</data>
+    </edge>
+    <edge source="Tự Đức" target="Chiến tranh Pháp – Đại Nam">
+      <data key="d2">FACED</data>
+      <data key="d3">Đứng đầu triều đình trong giai đoạn đầu Pháp xâm lược (1858–1883).</data>
+      <data key="d4">1.8</data>
+    </edge>
+    <edge source="Tự Đức" target="Hòa ước Nhâm Tuất (1862)">
+      <data key="d2">RATIFIED</data>
+      <data key="d3">Chấp nhận ký kết hòa ước nhượng 3 tỉnh miền Đông cho Pháp.</data>
+      <data key="d4">1.6</data>
+    </edge>
+    <edge source="Tự Đức" target="Nguyễn Tri Phương">
+      <data key="d2">TRUSTED</data>
+      <data key="d3">Giao Nguyễn Tri Phương trấn giữ nhiều mặt trận trọng yếu.</data>
+      <data key="d4">1.5</data>
+    </edge>
+    <edge source="Tự Đức" target="Phan Thanh Giản">
+      <data key="d2">APPOINTED</data>
+      <data key="d3">Cử Phan Thanh Giản đi thương thuyết và giữ miền Tây Nam Kỳ.</data>
+      <data key="d4">1.5</data>
+    </edge>
+    <edge source="Hoàng Việt luật lệ" target="Nguyễn Văn Thành">
+      <data key="d2">COMPILED</data>
+      <data key="d3">Nguyễn Văn Thành chủ trì biên soạn bộ luật.</data>
+      <data key="d4">1.8</data>
+    </edge>
+    <edge source="Cải cách hành chính 1831–1832" target="Nông Văn Vân">
+      <data key="d2">PROVOKED</data>
+      <data key="d3">Chính sách bãi bỏ thổ ti, đặt lưu quan làm bùng phát khởi nghĩa.</data>
+      <data key="d4">1.5</data>
+    </edge>
+    <edge source="Quốc sử quán (nhà Nguyễn)" target="Đại Nam thực lục">
+      <data key="d2">COMPILED</data>
+      <data key="d3">Biên soạn bộ quốc sử triều Nguyễn.</data>
+      <data key="d4">1.9</data>
+    </edge>
+    <edge source="Quốc sử quán (nhà Nguyễn)" target="Khâm định Việt sử Thông giám cương mục">
+      <data key="d2">COMPILED</data>
+      <data key="d3">Chịu trách nhiệm biên soạn và khắc in.</data>
+      <data key="d4">1.8</data>
+    </edge>
+    <edge source="Kinh thành Huế" target="Quần thể di tích Cố đô Huế">
+      <data key="d2">PART_OF</data>
+      <data key="d3">Trung tâm hành chính và phòng thủ của Cố đô Huế.</data>
+      <data key="d4">1.8</data>
+    </edge>
+    <edge source="Kinh thành Huế" target="Hoàng thành Huế">
+      <data key="d2">LOCATED_IN</data>
+      <data key="d3">Nằm bên trong vòng Kinh thành Huế.</data>
+      <data key="d4">1.9</data>
+    </edge>
+    <edge source="Kinh thành Huế" target="Tôn Thất Thuyết">
+      <data key="d2">ATTACK_BASE</data>
+      <data key="d3">Nơi nổ ra cuộc phản công đồn Mang Cá đêm 4–5/7/1885.</data>
+      <data key="d4">1.5</data>
+    </edge>
+    <edge source="Hoàng thành Huế" target="Ngọ Môn">
+      <data key="d2">GATE_OF</data>
+      <data key="d3">Cổng chính phía Nam dẫn vào Hoàng thành Huế.</data>
+      <data key="d4">1.9</data>
+    </edge>
+    <edge source="Hoàng thành Huế" target="Quần thể di tích Cố đô Huế">
+      <data key="d2">PART_OF</data>
+      <data key="d3">Thành phần cốt lõi của Quần thể di tích Cố đô Huế.</data>
+      <data key="d4">1.8</data>
+    </edge>
+    <edge source="Ngọ Môn" target="Bảo Đại">
+      <data key="d2">WITNESSED</data>
+      <data key="d3">Nơi vua Bảo Đại đọc chiếu thoái vị ngày 30/8/1945.</data>
+      <data key="d4">1.7</data>
+    </edge>
+    <edge source="Quần thể di tích Cố đô Huế" target="Lăng Tự Đức">
+      <data key="d2">PART_OF</data>
+      <data key="d3">Một trong những lăng tẩm tiêu biểu tại Huế.</data>
+      <data key="d4">1.7</data>
+    </edge>
+    <edge source="Quần thể di tích Cố đô Huế" target="Lăng Thiệu Trị">
+      <data key="d2">PART_OF</data>
+      <data key="d3">Lăng duy nhất quay mặt về hướng Tây Bắc.</data>
+      <data key="d4">1.7</data>
+    </edge>
+    <edge source="Quần thể di tích Cố đô Huế" target="An Lăng (Lăng Dục Đức)">
+      <data key="d2">PART_OF</data>
+      <data key="d3">Lăng tẩm chung của ba vua Dục Đức, Thành Thái, Duy Tân.</data>
+      <data key="d4">1.7</data>
+    </edge>
+    <edge source="An Lăng (Lăng Dục Đức)" target="Dục Đức">
+      <data key="d2">BURIED_AT</data>
+      <data key="d3">Được an táng tại An Lăng ở Huế.</data>
+      <data key="d4">1.7</data>
+    </edge>
+    <edge source="Lê Văn Duyệt" target="Cuộc nổi dậy Lê Văn Khôi">
+      <data key="d2">TRIGGERED_BY_CASE</data>
+      <data key="d3">Vụ án truy tội Lê Văn Duyệt châm ngòi cho cuộc nổi dậy của Lê Văn Khôi.</data>
+      <data key="d4">2.0</data>
+    </edge>
+    <edge source="Cuộc nổi dậy Lê Văn Khôi" target="Thành Phiên An">
+      <data key="d2">OCCURRED_AT</data>
+      <data key="d3">Nổ ra tại thành Phiên An năm 1833 và bị vây hãm đến 1835.</data>
+      <data key="d4">2.0</data>
+    </edge>
+    <edge source="Cuộc nổi dậy Lê Văn Khôi" target="Trương Minh Giảng">
+      <data key="d2">SUPPRESSED</data>
+      <data key="d3">Chỉ huy quân triều đình tái chiếm thành Phiên An năm 1835.</data>
+      <data key="d4">1.7</data>
+    </edge>
+    <edge source="Cuộc nổi dậy Lê Văn Khôi" target="Chiến tranh Việt – Xiêm (1833–1834)">
+      <data key="d2">CONNECTED_TO</data>
+      <data key="d3">Lê Văn Khôi cầu viện Xiêm La kéo quân sang Nam Kỳ.</data>
+      <data key="d4">1.6</data>
+    </edge>
+    <edge source="Trương Minh Giảng" target="Chiến tranh Việt – Xiêm (1833–1834)">
+      <data key="d2">COMMANDED</data>
+      <data key="d3">Đánh tan quân Xiêm tại Thuận Cảng và tiến sang Chân Lạp.</data>
+      <data key="d4">1.7</data>
+    </edge>
+    <edge source="Chiến tranh Pháp – Đại Nam" target="Chiến dịch Nam Kỳ">
+      <data key="d2">PHASE_OF</data>
+      <data key="d3">Giai đoạn Pháp đánh chiếm Gia Định và miền Đông Nam Kỳ.</data>
+      <data key="d4">1.8</data>
+    </edge>
+    <edge source="Chiến tranh Pháp – Đại Nam" target="Phan Thanh Giản">
+      <data key="d2">INVOLVED_IN</data>
+      <data key="d3">Uống thuốc độc tuẫn tiết khi ba tỉnh miền Tây thất thủ năm 1867.</data>
+      <data key="d4">1.6</data>
+    </edge>
+    <edge source="Chiến tranh Pháp – Đại Nam" target="Trận thành Hà Nội (1873)">
+      <data key="d2">PART_OF</data>
+      <data key="d3">Mở đầu chiến sự Bắc Kỳ lần thứ nhất.</data>
+      <data key="d4">1.7</data>
+    </edge>
+    <edge source="Chiến tranh Pháp – Đại Nam" target="Trận thành Hà Nội (1882)">
+      <data key="d2">PART_OF</data>
+      <data key="d3">Mở đầu chiến sự Bắc Kỳ lần thứ hai.</data>
+      <data key="d4">1.7</data>
+    </edge>
+    <edge source="Chiến tranh Pháp – Đại Nam" target="Hòa ước Quý Mùi (1883)">
+      <data key="d2">LED_TO</data>
+      <data key="d3">Pháp ép triều đình Huế ký Hòa ước Harmand năm 1883.</data>
+      <data key="d4">1.8</data>
+    </edge>
+    <edge source="Chiến dịch Nam Kỳ" target="Nguyễn Tri Phương">
+      <data key="d2">DEFENDED</data>
+      <data key="d3">Chỉ huy phòng tuyến Đà Nẵng và Đại đồn Chí Hòa.</data>
+      <data key="d4">1.8</data>
+    </edge>
+    <edge source="Chiến dịch Nam Kỳ" target="Hòa ước Nhâm Tuất (1862)">
+      <data key="d2">LED_TO</data>
+      <data key="d3">Thất bại ở Nam Kỳ dẫn tới Hòa ước Nhâm Tuất 1862.</data>
+      <data key="d4">1.9</data>
+    </edge>
+    <edge source="Chiến dịch Nam Kỳ" target="Trương Định">
+      <data key="d2">FOUGHT_IN</data>
+      <data key="d3">Tham gia chiến đấu bảo vệ Gia Định và Gò Công.</data>
+      <data key="d4">1.6</data>
+    </edge>
+    <edge source="Chiến dịch Nam Kỳ" target="Nguyễn Trung Trực">
+      <data key="d2">FOUGHT_IN</data>
+      <data key="d3">Đánh chìm tàu Pháp trên sông Nhật Tảo và đánh đồn Kiên Giang.</data>
+      <data key="d4">1.7</data>
+    </edge>
+    <edge source="Hòa ước Nhâm Tuất (1862)" target="Phan Thanh Giản">
+      <data key="d2">SIGNED</data>
+      <data key="d3">Làm chánh sứ ký Hòa ước Nhâm Tuất cắt 3 tỉnh miền Đông.</data>
+      <data key="d4">1.9</data>
+    </edge>
+    <edge source="Hòa ước Nhâm Tuất (1862)" target="Trương Định">
+      <data key="d2">OPPOSED</data>
+      <data key="d3">Kháng chỉ bãi binh, tiếp tục lãnh đạo nghĩa quân Gò Công chống Pháp.</data>
+      <data key="d4">1.8</data>
+    </edge>
+    <edge source="Nguyễn Tri Phương" target="Trận thành Hà Nội (1873)">
+      <data key="d2">DEFENDED</data>
+      <data key="d3">Tư lệnh giữ thành Hà Nội, bị thương và tuyệt thực hy sinh.</data>
+      <data key="d4">2.0</data>
+    </edge>
+    <edge source="Nguyễn Tri Phương" target="Hoàng Diệu">
+      <data key="d2">SUCCEEDED</data>
+      <data key="d3">Cùng là những đại thần giữ thành Hà Nội và hy sinh trước quân Pháp.</data>
+      <data key="d4">1.5</data>
+    </edge>
+    <edge source="Trận thành Hà Nội (1873)" target="Trận Cầu Giấy (1873)">
+      <data key="d2">FOLLOWED</data>
+      <data key="d3">Diễn ra một tháng sau khi thành Hà Nội thất thủ.</data>
+      <data key="d4">1.8</data>
+    </edge>
+    <edge source="Trận thành Hà Nội (1873)" target="Hòa ước Giáp Tuất (1874)">
+      <data key="d2">LED_TO</data>
+      <data key="d3">Dẫn tới việc ký Hòa ước Giáp Tuất năm 1874.</data>
+      <data key="d4">1.7</data>
+    </edge>
+    <edge source="Trận thành Hà Nội (1882)" target="Hoàng Diệu">
+      <data key="d2">DEFENDED</data>
+      <data key="d3">Tổng đốc Hà Ninh giữ thành Hà Nội năm 1882 và tuẫn tiết.</data>
+      <data key="d4">2.0</data>
+    </edge>
+    <edge source="Trận thành Hà Nội (1882)" target="Trận Cầu Giấy (1883)">
+      <data key="d2">FOLLOWED</data>
+      <data key="d3">Tiếp nối chiến sự Bắc Kỳ, tiêu diệt Henri Rivière.</data>
+      <data key="d4">1.8</data>
+    </edge>
+    <edge source="Trận Cầu Giấy (1873)" target="Lưu Vĩnh Phúc">
+      <data key="d2">COMMANDED</data>
+      <data key="d3">Chỉ huy Quân Cờ Đen phục kích tiêu diệt Francis Garnier.</data>
+      <data key="d4">1.9</data>
+    </edge>
+    <edge source="Trận Cầu Giấy (1873)" target="Quân Cờ Đen">
+      <data key="d2">FOUGHT_IN</data>
+      <data key="d3">Phối hợp quân triều Nguyễn thắng trận Cầu Giấy 1873.</data>
+      <data key="d4">1.8</data>
+    </edge>
+    <edge source="Trận Cầu Giấy (1883)" target="Lưu Vĩnh Phúc">
+      <data key="d2">COMMANDED</data>
+      <data key="d3">Tiếp tục chỉ huy Quân Cờ Đen thắng trận Cầu Giấy lần hai.</data>
+      <data key="d4">1.9</data>
+    </edge>
+    <edge source="Trận Cầu Giấy (1883)" target="Quân Cờ Đen">
+      <data key="d2">FOUGHT_IN</data>
+      <data key="d3">Chủ lực trong trận phục kích Cầu Giấy năm 1883.</data>
+      <data key="d4">1.8</data>
+    </edge>
+    <edge source="Quân Cờ Đen" target="Lưu Vĩnh Phúc">
+      <data key="d2">LED_BY</data>
+      <data key="d3">Lực lượng chiến đấu dưới quyền Lưu Vĩnh Phúc.</data>
+      <data key="d4">1.9</data>
+    </edge>
+    <edge source="Hòa ước Quý Mùi (1883)" target="Hòa ước Giáp Thân (1884)">
+      <data key="d2">REPLACED_BY</data>
+      <data key="d3">Được điều chỉnh thành Hòa ước Patenôtre năm 1884.</data>
+      <data key="d4">1.9</data>
+    </edge>
+    <edge source="Hàm Nghi" target="Tôn Thất Thuyết">
+      <data key="d2">SUPPORTED</data>
+      <data key="d3">Đưa vua Hàm Nghi xuất bôn ra Tân Sở và ban Chiếu Cần Vương 1885.</data>
+      <data key="d4">2.0</data>
+    </edge>
+    <edge source="Hàm Nghi" target="Phong trào Cần Vương">
+      <data key="d2">INITIATED</data>
+      <data key="d3">Ban Chiếu Cần Vương kêu gọi toàn quốc kháng Pháp.</data>
+      <data key="d4">2.0</data>
+    </edge>
+    <edge source="Tôn Thất Thuyết" target="Phong trào Cần Vương">
+      <data key="d2">ORGANIZED</data>
+      <data key="d3">Tổ chức cuộc phản công kinh thành Huế và phát động phong trào.</data>
+      <data key="d4">1.8</data>
+    </edge>
+    <edge source="Phong trào Cần Vương" target="Phan Đình Phùng">
+      <data key="d2">LED</data>
+      <data key="d3">Thủ lĩnh tiêu biểu nhất của phong trào Cần Vương.</data>
+      <data key="d4">1.9</data>
+    </edge>
+    <edge source="Phong trào Cần Vương" target="Khởi nghĩa Hương Khê">
+      <data key="d2">PART_OF</data>
+      <data key="d3">Cuộc khởi nghĩa đỉnh cao và cuối cùng của phong trào Cần Vương.</data>
+      <data key="d4">1.9</data>
+    </edge>
+    <edge source="Phong trào Cần Vương" target="Khởi nghĩa Yên Thế">
+      <data key="d2">COOPERATED_WITH</data>
+      <data key="d3">Từng có liên hệ phối hợp với nghĩa quân Cần Vương ở Bắc Kỳ.</data>
+      <data key="d4">1.3</data>
+    </edge>
+    <edge source="Phan Đình Phùng" target="Khởi nghĩa Hương Khê">
+      <data key="d2">COMMANDED</data>
+      <data key="d3">Lãnh đạo nghĩa quân Hương Khê suốt 10 năm.</data>
+      <data key="d4">2.0</data>
+    </edge>
+    <edge source="Phan Đình Phùng" target="Cao Thắng">
+      <data key="d2">ASSISTED</data>
+      <data key="d3">Tướng tâm phúc của Phan Đình Phùng tại căn cứ Ngàn Trươi.</data>
+      <data key="d4">1.8</data>
+    </edge>
+    <edge source="Cao Thắng" target="Khởi nghĩa Hương Khê">
+      <data key="d2">FOUGHT_IN</data>
+      <data key="d3">Chế tạo vũ khí và trực tiếp chỉ huy nhiều trận đánh lớn.</data>
+      <data key="d4">1.8</data>
+    </edge>
+    <edge source="Khởi nghĩa Yên Thế" target="Hoàng Hoa Thám">
+      <data key="d2">COMMANDED</data>
+      <data key="d3">Lãnh đạo nông dân Yên Thế kháng chiến gần 30 năm.</data>
+      <data key="d4">2.0</data>
+    </edge>
+    <edge source="Hoàng Hoa Thám" target="Phan Bội Châu">
+      <data key="d2">CONTACTED</data>
+      <data key="d3">Từng lên Yên Thế liên hệ hợp tác cứu nước với Đề Thám.</data>
+      <data key="d4">1.4</data>
+    </edge>
+    <edge source="Phan Bội Châu" target="Phong trào Đông Du">
+      <data key="d2">INITIATED</data>
+      <data key="d3">Khởi xướng phong trào Đông Du đưa thanh niên sang Nhật học.</data>
+      <data key="d4">2.0</data>
+    </edge>
+    <edge source="Phan Bội Châu" target="Phan Châu Trinh">
+      <data key="d2">DEBATED</data>
+      <data key="d3">Hai xu hướng cứu nước tiêu biểu đầu thế kỷ XX (bạo động vs cải lương).</data>
+      <data key="d4">1.7</data>
+    </edge>
+    <edge source="Phong trào Đông Du" target="Phong trào Duy Tân">
+      <data key="d2">CONTEMPORARY_WITH</data>
+      <data key="d3">Diễn ra song song đầu thế kỷ XX trước khi chuyển sang phong trào mới.</data>
+      <data key="d4">1.4</data>
+    </edge>
+    <edge source="Phan Châu Trinh" target="Phong trào Duy Tân">
+      <data key="d2">INITIATED</data>
+      <data key="d3">Đề xướng cải cách dân chủ, mở trường học, chấn hưng thực nghiệp.</data>
+      <data key="d4">2.0</data>
+    </edge>
+  </graph>
+</graphml>

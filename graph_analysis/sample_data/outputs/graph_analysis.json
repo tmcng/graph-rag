@@ -1,0 +1,585 @@
+{
+  "metrics": {
+    "num_nodes": 58,
+    "num_edges": 92,
+    "avg_degree": 3.1724,
+    "max_degree": 11,
+    "isolated_nodes": 0,
+    "avg_clustering": 0.2887,
+    "density": 0.055656,
+    "num_connected_components": 1,
+    "largest_component_nodes": 58,
+    "largest_component_ratio": 1.0,
+    "community_algorithm": "leiden",
+    "num_communities": 7,
+    "modularity": 0.602,
+    "top_community_sizes": [
+      13,
+      13,
+      12,
+      6,
+      6,
+      4,
+      4
+    ]
+  },
+  "leiden": {
+    "algorithm": "leiden",
+    "num_communities": 9,
+    "modularity": 0.6001,
+    "node_to_community": {
+      "Tự Đức": 0,
+      "Chiến tranh Pháp – Đại Nam": 0,
+      "Chiến dịch Nam Kỳ": 0,
+      "Hòa ước Nhâm Tuất (1862)": 0,
+      "Nguyễn Tri Phương": 0,
+      "Trận thành Hà Nội (1873)": 0,
+      "Phan Thanh Giản": 0,
+      "Trận thành Hà Nội (1882)": 0,
+      "Hoàng Diệu": 0,
+      "Trương Định": 0,
+      "Hòa ước Giáp Tuất (1874)": 0,
+      "Nguyễn Trung Trực": 0,
+      "Nguyễn Trường Tộ": 0,
+      "Minh Mạng": 1,
+      "Nhà Nguyễn": 1,
+      "Thiệu Trị": 1,
+      "Lê Văn Duyệt": 1,
+      "Quốc sử quán (nhà Nguyễn)": 1,
+      "Cải cách hành chính 1831–1832": 1,
+      "Ngọ Môn": 1,
+      "Bảo Đại": 1,
+      "Khâm định Việt sử Thông giám cương mục": 1,
+      "Nông Văn Vân": 1,
+      "Đại Nam thực lục": 1,
+      "Phan Bá Vành": 1,
+      "Quần thể di tích Cố đô Huế": 2,
+      "Kinh thành Huế": 2,
+      "Hoàng thành Huế": 2,
+      "An Lăng (Lăng Dục Đức)": 2,
+      "Dục Đức": 2,
+      "Lăng Thiệu Trị": 2,
+      "Lăng Tự Đức": 2,
+      "Phan Bội Châu": 3,
+      "Hoàng Hoa Thám": 3,
+      "Khởi nghĩa Yên Thế": 3,
+      "Phan Châu Trinh": 3,
+      "Phong trào Duy Tân": 3,
+      "Phong trào Đông Du": 3,
+      "Phong trào Cần Vương": 4,
+      "Khởi nghĩa Hương Khê": 4,
+      "Phan Đình Phùng": 4,
+      "Tôn Thất Thuyết": 4,
+      "Cao Thắng": 4,
+      "Hàm Nghi": 4,
+      "Lưu Vĩnh Phúc": 5,
+      "Quân Cờ Đen": 5,
+      "Trận Cầu Giấy (1873)": 5,
+      "Trận Cầu Giấy (1883)": 5,
+      "Cuộc nổi dậy Lê Văn Khôi": 6,
+      "Chiến tranh Việt – Xiêm (1833–1834)": 6,
+      "Thành Phiên An": 6,
+      "Trương Minh Giảng": 6,
+      "Gia Long": 7,
+      "Hoàng Việt luật lệ": 7,
+      "Nguyễn Văn Thành": 7,
+      "Trịnh Hoài Đức": 7,
+      "Hòa ước Giáp Thân (1884)": 8,
+      "Hòa ước Quý Mùi (1883)": 8
+    },
+    "communities": [
+      {
+        "community_id": 0,
+        "size": 13,
+        "top_nodes": [
+          "Tự Đức",
+          "Chiến tranh Pháp – Đại Nam",
+          "Chiến dịch Nam Kỳ",
+          "Hòa ước Nhâm Tuất (1862)",
+          "Nguyễn Tri Phương",
+          "Trận thành Hà Nội (1873)",
+          "Phan Thanh Giản",
+          "Trận thành Hà Nội (1882)"
+        ]
+      },
+      {
+        "community_id": 1,
+        "size": 12,
+        "top_nodes": [
+          "Minh Mạng",
+          "Nhà Nguyễn",
+          "Thiệu Trị",
+          "Lê Văn Duyệt",
+          "Quốc sử quán (nhà Nguyễn)",
+          "Cải cách hành chính 1831–1832",
+          "Ngọ Môn",
+          "Bảo Đại"
+        ]
+      },
+      {
+        "community_id": 2,
+        "size": 7,
+        "top_nodes": [
+          "Quần thể di tích Cố đô Huế",
+          "Kinh thành Huế",
+          "Hoàng thành Huế",
+          "An Lăng (Lăng Dục Đức)",
+          "Dục Đức",
+          "Lăng Thiệu Trị",
+          "Lăng Tự Đức"
+        ]
+      },
+      {
+        "community_id": 3,
+        "size": 6,
+        "top_nodes": [
+          "Phan Bội Châu",
+          "Hoàng Hoa Thám",
+          "Khởi nghĩa Yên Thế",
+          "Phan Châu Trinh",
+          "Phong trào Duy Tân",
+          "Phong trào Đông Du"
+        ]
+      },
+      {
+        "community_id": 4,
+        "size": 6,
+        "top_nodes": [
+          "Phong trào Cần Vương",
+          "Khởi nghĩa Hương Khê",
+          "Phan Đình Phùng",
+          "Tôn Thất Thuyết",
+          "Cao Thắng",
+          "Hàm Nghi"
+        ]
+      },
+      {
+        "community_id": 5,
+        "size": 4,
+        "top_nodes": [
+          "Lưu Vĩnh Phúc",
+          "Quân Cờ Đen",
+          "Trận Cầu Giấy (1873)",
+          "Trận Cầu Giấy (1883)"
+        ]
+      },
+      {
+        "community_id": 6,
+        "size": 4,
+        "top_nodes": [
+          "Cuộc nổi dậy Lê Văn Khôi",
+          "Chiến tranh Việt – Xiêm (1833–1834)",
+          "Thành Phiên An",
+          "Trương Minh Giảng"
+        ]
+      },
+      {
+        "community_id": 7,
+        "size": 4,
+        "top_nodes": [
+          "Gia Long",
+          "Hoàng Việt luật lệ",
+          "Nguyễn Văn Thành",
+          "Trịnh Hoài Đức"
+        ]
+      },
+      {
+        "community_id": 8,
+        "size": 2,
+        "top_nodes": [
+          "Hòa ước Giáp Thân (1884)",
+          "Hòa ước Quý Mùi (1883)"
+        ]
+      }
+    ]
+  },
+  "degree_stats": {
+    "median": 2.5,
+    "p90": 5.6,
+    "max": 11,
+    "histogram": {
+      "1": 5,
+      "2": 24,
+      "3": 13,
+      "4": 7,
+      "5": 3,
+      "7": 4,
+      "10": 1,
+      "11": 1
+    }
+  },
+  "top_by_degree": [
+    {
+      "node": "Tự Đức",
+      "score": 11,
+      "degree": 11,
+      "community_id": 0,
+      "entity_type": "PERSON"
+    },
+    {
+      "node": "Minh Mạng",
+      "score": 10,
+      "degree": 10,
+      "community_id": 1,
+      "entity_type": "PERSON"
+    },
+    {
+      "node": "Chiến tranh Pháp – Đại Nam",
+      "score": 7,
+      "degree": 7,
+      "community_id": 0,
+      "entity_type": "EVENT"
+    },
+    {
+      "node": "Gia Long",
+      "score": 7,
+      "degree": 7,
+      "community_id": 7,
+      "entity_type": "PERSON"
+    },
+    {
+      "node": "Nhà Nguyễn",
+      "score": 7,
+      "degree": 7,
+      "community_id": 1,
+      "entity_type": "DYNASTY"
+    },
+    {
+      "node": "Thiệu Trị",
+      "score": 7,
+      "degree": 7,
+      "community_id": 1,
+      "entity_type": "PERSON"
+    },
+    {
+      "node": "Chiến dịch Nam Kỳ",
+      "score": 5,
+      "degree": 5,
+      "community_id": 0,
+      "entity_type": "EVENT"
+    },
+    {
+      "node": "Phong trào Cần Vương",
+      "score": 5,
+      "degree": 5,
+      "community_id": 4,
+      "entity_type": "MOVEMENT"
+    },
+    {
+      "node": "Quần thể di tích Cố đô Huế",
+      "score": 5,
+      "degree": 5,
+      "community_id": 2,
+      "entity_type": "LOCATION"
+    },
+    {
+      "node": "Cuộc nổi dậy Lê Văn Khôi",
+      "score": 4,
+      "degree": 4,
+      "community_id": 6,
+      "entity_type": "EVENT"
+    },
+    {
+      "node": "Hòa ước Nhâm Tuất (1862)",
+      "score": 4,
+      "degree": 4,
+      "community_id": 0,
+      "entity_type": "DOCUMENT"
+    },
+    {
+      "node": "Kinh thành Huế",
+      "score": 4,
+      "degree": 4,
+      "community_id": 2,
+      "entity_type": "LOCATION"
+    },
+    {
+      "node": "Lê Văn Duyệt",
+      "score": 4,
+      "degree": 4,
+      "community_id": 1,
+      "entity_type": "PERSON"
+    },
+    {
+      "node": "Nguyễn Tri Phương",
+      "score": 4,
+      "degree": 4,
+      "community_id": 0,
+      "entity_type": "PERSON"
+    },
+    {
+      "node": "Quốc sử quán (nhà Nguyễn)",
+      "score": 4,
+      "degree": 4,
+      "community_id": 1,
+      "entity_type": "ORGANIZATION"
+    }
+  ],
+  "top_by_pagerank": [
+    {
+      "node": "Tự Đức",
+      "score": 0.04853,
+      "degree": 11,
+      "community_id": 0,
+      "entity_type": "PERSON"
+    },
+    {
+      "node": "Minh Mạng",
+      "score": 0.04546,
+      "degree": 10,
+      "community_id": 1,
+      "entity_type": "PERSON"
+    },
+    {
+      "node": "Gia Long",
+      "score": 0.03392,
+      "degree": 7,
+      "community_id": 7,
+      "entity_type": "PERSON"
+    },
+    {
+      "node": "Nhà Nguyễn",
+      "score": 0.03242,
+      "degree": 7,
+      "community_id": 1,
+      "entity_type": "DYNASTY"
+    },
+    {
+      "node": "Chiến tranh Pháp – Đại Nam",
+      "score": 0.03224,
+      "degree": 7,
+      "community_id": 0,
+      "entity_type": "EVENT"
+    },
+    {
+      "node": "Thiệu Trị",
+      "score": 0.02905,
+      "degree": 7,
+      "community_id": 1,
+      "entity_type": "PERSON"
+    },
+    {
+      "node": "Phong trào Cần Vương",
+      "score": 0.0281,
+      "degree": 5,
+      "community_id": 4,
+      "entity_type": "MOVEMENT"
+    },
+    {
+      "node": "Chiến dịch Nam Kỳ",
+      "score": 0.02619,
+      "degree": 5,
+      "community_id": 0,
+      "entity_type": "EVENT"
+    },
+    {
+      "node": "Quần thể di tích Cố đô Huế",
+      "score": 0.02593,
+      "degree": 5,
+      "community_id": 2,
+      "entity_type": "LOCATION"
+    },
+    {
+      "node": "Cuộc nổi dậy Lê Văn Khôi",
+      "score": 0.02327,
+      "degree": 4,
+      "community_id": 6,
+      "entity_type": "EVENT"
+    },
+    {
+      "node": "Trận thành Hà Nội (1873)",
+      "score": 0.0223,
+      "degree": 4,
+      "community_id": 0,
+      "entity_type": "EVENT"
+    },
+    {
+      "node": "Phan Bội Châu",
+      "score": 0.02176,
+      "degree": 3,
+      "community_id": 3,
+      "entity_type": "PERSON"
+    },
+    {
+      "node": "Hòa ước Nhâm Tuất (1862)",
+      "score": 0.0207,
+      "degree": 4,
+      "community_id": 0,
+      "entity_type": "DOCUMENT"
+    },
+    {
+      "node": "Kinh thành Huế",
+      "score": 0.02027,
+      "degree": 4,
+      "community_id": 2,
+      "entity_type": "LOCATION"
+    },
+    {
+      "node": "Quốc sử quán (nhà Nguyễn)",
+      "score": 0.0201,
+      "degree": 4,
+      "community_id": 1,
+      "entity_type": "ORGANIZATION"
+    }
+  ],
+  "top_by_betweenness": [
+    {
+      "node": "Kinh thành Huế",
+      "score": 0.3532,
+      "degree": 4,
+      "community_id": 2,
+      "entity_type": "LOCATION"
+    },
+    {
+      "node": "Gia Long",
+      "score": 0.3183,
+      "degree": 7,
+      "community_id": 7,
+      "entity_type": "PERSON"
+    },
+    {
+      "node": "Tôn Thất Thuyết",
+      "score": 0.317,
+      "degree": 3,
+      "community_id": 4,
+      "entity_type": "PERSON"
+    },
+    {
+      "node": "Tự Đức",
+      "score": 0.2995,
+      "degree": 11,
+      "community_id": 0,
+      "entity_type": "PERSON"
+    },
+    {
+      "node": "Phong trào Cần Vương",
+      "score": 0.282,
+      "degree": 5,
+      "community_id": 4,
+      "entity_type": "MOVEMENT"
+    },
+    {
+      "node": "Chiến tranh Pháp – Đại Nam",
+      "score": 0.2448,
+      "degree": 7,
+      "community_id": 0,
+      "entity_type": "EVENT"
+    },
+    {
+      "node": "Thiệu Trị",
+      "score": 0.2248,
+      "degree": 7,
+      "community_id": 1,
+      "entity_type": "PERSON"
+    },
+    {
+      "node": "Nhà Nguyễn",
+      "score": 0.1984,
+      "degree": 7,
+      "community_id": 1,
+      "entity_type": "DYNASTY"
+    },
+    {
+      "node": "Minh Mạng",
+      "score": 0.1841,
+      "degree": 10,
+      "community_id": 1,
+      "entity_type": "PERSON"
+    },
+    {
+      "node": "Khởi nghĩa Yên Thế",
+      "score": 0.1629,
+      "degree": 2,
+      "community_id": 3,
+      "entity_type": "EVENT"
+    },
+    {
+      "node": "Hoàng Hoa Thám",
+      "score": 0.1328,
+      "degree": 2,
+      "community_id": 3,
+      "entity_type": "PERSON"
+    },
+    {
+      "node": "Quần thể di tích Cố đô Huế",
+      "score": 0.1216,
+      "degree": 5,
+      "community_id": 2,
+      "entity_type": "LOCATION"
+    },
+    {
+      "node": "Lê Văn Duyệt",
+      "score": 0.1133,
+      "degree": 4,
+      "community_id": 1,
+      "entity_type": "PERSON"
+    },
+    {
+      "node": "Trận thành Hà Nội (1873)",
+      "score": 0.1039,
+      "degree": 4,
+      "community_id": 0,
+      "entity_type": "EVENT"
+    },
+    {
+      "node": "Phan Bội Châu",
+      "score": 0.1018,
+      "degree": 3,
+      "community_id": 3,
+      "entity_type": "PERSON"
+    }
+  ],
+  "entity_type_counts": {
+    "PERSON": 26,
+    "EVENT": 10,
+    "LOCATION": 8,
+    "DOCUMENT": 7,
+    "MOVEMENT": 3,
+    "ORGANIZATION": 2,
+    "DYNASTY": 1,
+    "POLICY": 1
+  },
+  "paper_comparison": {
+    "HippoRAG2": {
+      "avg_degree_novel": 8.75,
+      "avg_degree_medical": 13.31,
+      "avg_clustering_novel": 0.657,
+      "avg_clustering_medical": 0.497,
+      "token_ratio_vs_rag": 1.1,
+      "algorithm": "Personalized PageRank"
+    },
+    "Fast-GraphRAG": {
+      "avg_degree_novel": 3.19,
+      "avg_degree_medical": 5.5,
+      "avg_clustering_novel": 0.324,
+      "avg_clustering_medical": 0.347,
+      "token_ratio_vs_rag": 4.8,
+      "algorithm": "PageRank"
+    },
+    "LightRAG": {
+      "avg_degree_novel": 2.1,
+      "avg_degree_medical": 2.58,
+      "avg_clustering_novel": 0.212,
+      "avg_clustering_medical": 0.139,
+      "token_ratio_vs_rag": 114.7,
+      "algorithm": "Đồ thị thực thể + quan hệ (2 mức)"
+    },
+    "HippoRAG": {
+      "avg_degree_novel": 1.73,
+      "avg_degree_medical": 2.06,
+      "avg_clustering_novel": 0.1,
+      "avg_clustering_medical": 0.087,
+      "token_ratio_vs_rag": 8.2,
+      "algorithm": "Personalized PageRank"
+    },
+    "MS-GraphRAG": {
+      "avg_degree_novel": 1.48,
+      "avg_degree_medical": 1.82,
+      "avg_clustering_novel": 0.315,
+      "avg_clustering_medical": 0.3,
+      "token_ratio_vs_rag": 44.0,
+      "token_ratio_global_vs_rag": 377.0,
+      "algorithm": "Leiden (Local / Global)"
+    }
+  }
+}
