@@ -10,7 +10,6 @@ from pathlib import Path
 from typing import Any, Optional
 
 import matplotlib.pyplot as plt
-import pandas as pd
 import streamlit as st
 import streamlit.components.v1 as components
 
@@ -25,10 +24,15 @@ from demo_app.adapters import (
     discover_graph_files,
     load_all_benchmark_questions,
 )
+from demo_app.dashboard_state import (
+    new_live_state,
+    normalized_question,
+    record_eligible_question,
+    top1_relevance,
+)
 from demo_app.theme import (
     inject_freehand_css,
     make_category_benchmark_figure,
-    make_cost_comparison_figure,
     make_degree_distribution_figure,
     render_booktabs_table,
     render_closing_quote,
@@ -94,25 +98,106 @@ def _render_community_legend(leiden_info: dict[str, Any], max_show: int = 8) -> 
         cid = comm["community_id"]
         color = COMMUNITY_PALETTE[cid % len(COMMUNITY_PALETTE)]
         badges.append(
-            f"<span style='display:inline-block;margin:2px 7px 4px 0;padding:2px 9px;"
+            f"<span style='display:inline-flex;align-items:center;flex:0 0 auto;"
+            f"padding:2px 8px;border-right:1px solid #d5d9df;"
+            f"font-family:var(--mono);font-size:11px;color:#25282e;white-space:nowrap;'>"
+            f"<b style='color:{color};margin-right:4px;'>● C{cid}</b> {comm['size']} đỉnh</span>"
+        )
+    st.markdown(
+        f"<div style='display:flex;flex-wrap:nowrap;gap:0;align-items:center;"
+        f"height:28px;overflow-x:auto;overflow-y:hidden;margin:0 0 4px;padding:0 6px;"
+        f"background:#fff;border:1px solid #e5e7eb;border-radius:3px;'>"
+        f"{''.join(badges)}</div>",
+        unsafe_allow_html=True,
+    )
+
+
+def _render_community_header(leiden_info: dict[str, Any]) -> None:
+    """Place a compact community key in Streamlit's top header, beside its toolbar."""
+    communities = leiden_info.get("communities", [])
+    if not communities:
+        return
+    badges = []
+    for comm in communities:
+        cid = comm["community_id"]
+        color = COMMUNITY_PALETTE[cid % len(COMMUNITY_PALETTE)]
+        badges.append(
+            f"<span style='display:inline-block;flex:0 0 auto;margin:2px 7px 4px 0;padding:2px 9px;"
             f"border-radius:999px;background:#ffffff;border:1px solid {color};"
-            f"font-family:var(--mono);font-size:11.5px;color:#25282e;'>"
+            f"font-family:JetBrains Mono,monospace;font-size:11.5px;color:#25282e;'>"
             f"<b style='color:{color};'>● C{cid}</b> ({comm['size']} đỉnh)</span>"
         )
-    st.markdown(f"<div style='margin-bottom:8px;'>{''.join(badges)}</div>", unsafe_allow_html=True)
+    st.markdown(
+        f"<style>.fh-community-header{{position:fixed!important;top:4px!important;right:125px!important;z-index:2147483000!important;"
+        "display:flex!important;flex-wrap:nowrap;align-items:center;width:max-content;max-width:calc(100vw - 420px);overflow:visible;"
+        "white-space:nowrap;scrollbar-width:none;background:#fff;padding:2px 4px;border-radius:3px;"
+        "box-shadow:0 0 0 1px #e5e7eb}}</style>"
+        f"<div class='fh-community-header'>{''.join(badges)}</div>",
+        unsafe_allow_html=True,
+    )
 
 
 def _render_sidebar() -> dict[str, Any]:
     baseline_adapter, graphrag_adapter = get_adapters()
-    st.sidebar.markdown("### 📓 Sổ tay cấu hình")
+    st.sidebar.markdown(
+        """
+        <div class="chatrag-brand">
+          <svg viewBox="0 0 40 40" aria-hidden="true">
+            <path d="M9 11 20 5l11 6v13L20 31 9 24zM9 11l11 7 11-7M20 18v13M9 24l11-6 11 6"
+              fill="none" stroke="#315d91" stroke-width="2.2" stroke-linejoin="round"/>
+            <circle cx="9" cy="11" r="2.5" fill="#315d91"/><circle cx="20" cy="5" r="2.5" fill="#315d91"/>
+            <circle cx="31" cy="11" r="2.5" fill="#315d91"/><circle cx="20" cy="18" r="2.5" fill="#d92a5e"/>
+            <circle cx="9" cy="24" r="2.5" fill="#315d91"/><circle cx="20" cy="31" r="2.5" fill="#315d91"/>
+            <circle cx="31" cy="24" r="2.5" fill="#315d91"/>
+          </svg>
+          <span>ChatRAG</span>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    page = st.sidebar.radio(
+        "",
+        ["Dashboard", "Hỏi đáp", "Khám phá đồ thị", "Phân tích đồ thị"],
+        key="demo_page",
+        label_visibility="collapsed",
+    )
+    graph_options = discover_graph_files(PROJECT_ROOT)
+    selected_label = st.session_state.get("sidebar_graph_select", graph_options[0][0])
+    selected_entry = next((item for item in graph_options if item[0] == selected_label), graph_options[0])
+    graph_path, is_sample_graph = selected_entry[1], selected_entry[2]
+    with st.sidebar.expander("📓 Sổ tay cấu hình", expanded=False):
+        _render_sidebar_settings()
 
-    st.sidebar.markdown("**1. Đồ thị tri thức (.graphml)**")
+    return st.session_state["sidebar_cfg"] | {"page": page}
+
+
+def _render_sidebar_settings() -> None:
+    baseline_adapter, graphrag_adapter = get_adapters()
+
+    st.sidebar.markdown("**RAG thường**")
+    rag_ready = baseline_adapter.is_index_available()
+    rag_mode_choice = st.sidebar.selectbox(
+        f"{'🟢' if rag_ready else '🟡'} Chế độ RAG thường",
+        ["auto", "live", "batch_cache", "demo_offline"],
+        format_func=lambda m: {
+            "auto": "Tự động (Live → Cache → Demo)",
+            "live": "Live BaselineRAG (FAISS + LLM)",
+            "batch_cache": "Batch Cache (JSON)",
+            "demo_offline": "Demo Offline (74 bài Wiki)",
+        }[m],
+        filter_mode=None,
+    )
+    use_rerank = st.sidebar.toggle("Bật Reranker (bge-reranker-v2-m3)", value=True)
+
+    st.sidebar.markdown("**GraphRAG**")
     graph_options = discover_graph_files(PROJECT_ROOT)
     option_labels = [item[0] for item in graph_options]
-    selected_label = st.sidebar.selectbox("Chọn file đồ thị", option_labels, index=0)
+    selected_label = st.sidebar.selectbox("Chọn file đồ thị", option_labels, index=0, key="sidebar_graph_select", filter_mode=None)
     selected_entry = next(item for item in graph_options if item[0] == selected_label)
     graph_path: Path = selected_entry[1]
     is_sample_graph: bool = selected_entry[2]
+    graph_dot = "🟡" if is_sample_graph else "🟢"
+    st.sidebar.markdown(f"**{graph_dot} Đồ thị tri thức**")
 
     uploaded_graph = st.sidebar.file_uploader(
         "Hoặc tải lên (.graphml / .gml / .json)",
@@ -126,21 +211,8 @@ def _render_sidebar() -> dict[str, Any]:
         graph_path = tmp_path
         is_sample_graph = False
 
-    st.sidebar.markdown("**2. Hai Pipeline đối chứng**")
-    rag_mode_choice = st.sidebar.selectbox(
-        "Chế độ RAG thường",
-        ["auto", "live", "batch_cache", "demo_offline"],
-        format_func=lambda m: {
-            "auto": "Tự động (Live → Cache → Demo)",
-            "live": "Live BaselineRAG (FAISS + LLM)",
-            "batch_cache": "Batch Cache (JSON)",
-            "demo_offline": "Demo Offline (74 bài Wiki)",
-        }[m],
-    )
-    use_rerank = st.sidebar.toggle("Bật Reranker (bge-reranker-v2-m3)", value=True)
-
     graphrag_mode_choice = st.sidebar.selectbox(
-        "Chế độ GraphRAG",
+        f"{'🟢' if graphrag_adapter.is_live_module_available() else '🟡'} Chế độ GraphRAG",
         ["auto", "live", "batch_cache", "demo_ppr"],
         format_func=lambda m: {
             "auto": "Tự động (Live → Cache → Demo PPR)",
@@ -148,32 +220,14 @@ def _render_sidebar() -> dict[str, Any]:
             "batch_cache": "Batch Cache (JSON)",
             "demo_ppr": "Demo Graph-PPR (trên đồ thị)",
         }[m],
+        filter_mode=None,
     )
 
-    st.sidebar.markdown("**3. Hiển thị đồ thị**")
     max_nodes = st.sidebar.slider("Số đỉnh tối đa (PyVis)", 25, 200, 80, step=5)
     hops = st.sidebar.radio("Độ sâu mở rộng (hops)", [1, 2], index=0, horizontal=True)
-    physics = st.sidebar.checkbox("Hiệu ứng vật lý (Physics)", value=True)
+    physics = True
 
-    st.sidebar.divider()
-    st.sidebar.markdown("**Trạng thái hệ thống**")
-    pills: list[tuple[str, str]] = [
-        (
-            "ok" if baseline_adapter.is_index_available() else "warn",
-            "● FAISS Index: Sẵn sàng" if baseline_adapter.is_index_available() else "○ FAISS: Demo Offline (74 Wiki)",
-        ),
-        (
-            "ok" if graphrag_adapter.is_live_module_available() else "rose",
-            "● GraphRAG: Module thật" if graphrag_adapter.is_live_module_available() else "○ GraphRAG: Demo Graph-PPR",
-        ),
-        (
-            "warn" if is_sample_graph else "ok",
-            f"○ Đồ thị: Mẫu Nhà Nguyễn" if is_sample_graph else f"● Đồ thị: {graph_path.name}",
-        ),
-    ]
-    render_status_pills(pills)
-
-    return {
+    st.session_state["sidebar_cfg"] = {
         "graph_path": graph_path,
         "is_sample_graph": is_sample_graph,
         "rag_mode": rag_mode_choice,
@@ -186,12 +240,18 @@ def _render_sidebar() -> dict[str, Any]:
 
 
 def _render_tab_qa(cfg: dict[str, Any], graph: Any, analysis: dict[str, Any]) -> None:
+    st.markdown(
+        "<style>.block-container{padding-top:2rem!important}.qa-section-heading{margin-top:-26px!important}</style>",
+        unsafe_allow_html=True,
+    )
     baseline_adapter, graphrag_adapter = get_adapters()
     questions = get_benchmark_questions()
+    benchmark_by_text = {normalized_question(q["question"]): q for q in questions}
 
-    render_section_heading(
-        "1. Hỏi đáp song song: RAG thường vs. GraphRAG",
-        "Chọn từ bộ 80 câu benchmark Nhà Nguyễn (5 loại) hoặc tự đặt câu hỏi để kiểm chứng sự khác biệt.",
+    st.markdown(
+        "<div class='fh-sec-head qa-section-heading'><h2 class='fh-h2'><span>Hỏi đáp song song: RAG thường vs. GraphRAG</span></h2>"
+        "<div class='fh-sec-sub'>Chọn từ bộ 80 câu benchmark Nhà Nguyễn (5 loại) hoặc tự đặt câu hỏi để kiểm chứng sự khác biệt.</div></div>",
+        unsafe_allow_html=True,
     )
 
     col_filter, col_select = st.columns([1, 2])
@@ -200,6 +260,7 @@ def _render_tab_qa(cfg: dict[str, Any], graph: Any, analysis: dict[str, Any]) ->
             "Lọc nhóm câu hỏi",
             list(CATEGORY_LABELS.keys()),
             format_func=lambda c: CATEGORY_LABELS[c],
+            filter_mode=None,
         )
 
     filtered_qs = (
@@ -211,33 +272,37 @@ def _render_tab_qa(cfg: dict[str, Any], graph: Any, analysis: dict[str, Any]) ->
     selected_q_obj: Optional[dict[str, Any]] = None
     with col_select:
         if filtered_qs:
-            q_labels = ["— Tự nhập câu hỏi tự do —"] + [
+            q_labels = [
                 f"[{q['id']} | {q['category']}] {q['question'][:90]}" for q in filtered_qs
             ]
             chosen_idx = st.selectbox(
                 "Chọn nhanh từ bộ câu hỏi benchmark",
                 range(len(q_labels)),
+                index=None,
                 format_func=lambda idx: q_labels[idx],
+                placeholder="Tìm kiếm dựa trên bộ lọc",
             )
-            if chosen_idx > 0:
-                selected_q_obj = filtered_qs[chosen_idx - 1]
+            if chosen_idx is not None:
+                selected_q_obj = filtered_qs[chosen_idx]
 
-    default_q = (
-        selected_q_obj["question"]
-        if selected_q_obj
-        else "Cuộc nổi dậy của Lê Văn Khôi năm 1833 bắt nguồn từ vụ án liên quan đến đại thần nào và dẫn đến thay đổi gì?"
+    default_q = selected_q_obj["question"] if selected_q_obj else ""
+    user_question = st.text_area(
+        "Câu hỏi kiểm thử",
+        value=default_q,
+        height=84,
+        placeholder="Nhập câu hỏi tự do hoặc chọn một câu trong bộ 80 ở phía trên",
     )
-    user_question = st.text_area("Câu hỏi kiểm thử", value=default_q, height=84)
     run_clicked = st.button("Chạy đối chứng RAG vs. GraphRAG", type="primary", use_container_width=True)
 
-    if run_clicked or "last_qa_result" not in st.session_state:
+    if run_clicked:
         if user_question.strip():
             with st.spinner("Đang truy xuất song song từ hai pipeline..."):
+                active_benchmark = benchmark_by_text.get(normalized_question(user_question))
                 rag_res = baseline_adapter.query(
                     question=user_question.strip(),
                     mode=cfg["rag_mode"],
                     use_rerank=cfg["use_rerank"],
-                    benchmark_item=selected_q_obj,
+                    benchmark_item=active_benchmark,
                 )
                 graph_res = graphrag_adapter.query(
                     question=user_question.strip(),
@@ -245,7 +310,7 @@ def _render_tab_qa(cfg: dict[str, Any], graph: Any, analysis: dict[str, Any]) ->
                     mode=cfg["graphrag_mode"],
                     hops=cfg["hops"],
                     max_nodes=min(40, cfg["max_nodes"]),
-                    benchmark_item=selected_q_obj,
+                    benchmark_item=active_benchmark,
                 )
                 sub_res = extract_query_subgraph(
                     graph=graph,
@@ -259,89 +324,56 @@ def _render_tab_qa(cfg: dict[str, Any], graph: Any, analysis: dict[str, Any]) ->
                     "rag": rag_res,
                     "graphrag": graph_res,
                     "subgraph": sub_res,
-                    "benchmark": selected_q_obj,
+                    "benchmark": active_benchmark,
                 }
+
+                if active_benchmark:
+                    decision_text = "Câu thuộc bộ 80; dashboard đánh giá cố định được giữ nguyên."
+                elif rag_res.error or graph_res.error:
+                    decision_text = "Chưa tính vào dashboard: một pipeline trả về lỗi."
+                else:
+                    decision = top1_relevance(rag_res.mode, rag_res.contexts)
+                    if not sub_res["query_matched_nodes"]:
+                        decision_text = (
+                            "Không tính vào dashboard: câu hỏi chưa khớp thực thể nào của đồ thị "
+                            f"đang chọn. {decision['reason']}"
+                        )
+                    elif not decision["eligible"]:
+                        decision_text = f"Không tính vào dashboard: {decision['reason']}"
+                    else:
+                        live_state = st.session_state.setdefault("live_dashboard", new_live_state())
+                        outcome = record_eligible_question(
+                            live_state,
+                            question=user_question.strip(),
+                            rag_tokens=rag_res.token_usage.get("total_tokens", 0),
+                            graph_tokens=graph_res.token_usage.get("total_tokens", 0),
+                            rag_latency=rag_res.latency_seconds,
+                            graph_latency=graph_res.latency_seconds,
+                        )
+                        if outcome == "duplicate":
+                            decision_text = f"Câu đã được tính trước đó; không đếm lại. {decision['reason']}"
+                        elif outcome == "published":
+                            decision_text = f"Đã đủ 5 câu hợp lệ; Dashboard vừa cập nhật. {decision['reason']}"
+                        else:
+                            decision_text = (
+                                f"Được tính vào nhóm chờ "
+                                f"({len(live_state['pending'])}/5). {decision['reason']}"
+                            )
+                st.session_state["last_dashboard_decision"] = decision_text
+        else:
+            st.warning("Hãy nhập một câu hỏi trước khi chạy đối chứng.")
 
     state = st.session_state.get("last_qa_result")
     if not state:
         return
 
+    st.caption(f"Kết quả cho: {state['question']}")
+    st.info(st.session_state.get("last_dashboard_decision", ""))
+
     rag_res = state["rag"]
     graph_res = state["graphrag"]
     sub_res = state["subgraph"]
     bench = state["benchmark"]
-
-    # Phần 2: Chi phí Token & Latency
-    render_section_heading(
-        "2. Chi phí Token & Thời gian phản hồi",
-        "So sánh trực tiếp tài nguyên tiêu thụ — bài báo ghi nhận GraphRAG có thể tốn gấp nhiều lần RAG thường.",
-    )
-    rag_tok = rag_res.token_usage.get("total_tokens", 0)
-    gr_tok = graph_res.token_usage.get("total_tokens", 0)
-    ratio = (gr_tok / rag_tok) if rag_tok > 0 else 0.0
-
-    render_kpi_strip(
-        [
-            {
-                "label": "Token — RAG thường",
-                "value": f"{rag_tok:,}",
-                "sub": f"Prompt {rag_res.token_usage.get('prompt_tokens', 0):,} · Comp {rag_res.token_usage.get('completion_tokens', 0):,}",
-            },
-            {
-                "label": "Token — GraphRAG",
-                "value": f"{gr_tok:,}",
-                "sub": f"×{ratio:.2f} so với RAG thường" if ratio > 0 else "",
-                "accent": True,
-                "rose_sub": True,
-            },
-            {
-                "label": "Thời gian — RAG thường",
-                "value": f"{rag_res.latency_seconds:.3f}s",
-                "sub": f"Chế độ: {rag_res.mode}",
-            },
-            {
-                "label": "Thời gian — GraphRAG",
-                "value": f"{graph_res.latency_seconds:.3f}s",
-                "sub": f"{len(sub_res['matched_nodes'])} đỉnh khớp · {len(sub_res['paths'])} quan hệ",
-                "accent": True,
-            },
-        ]
-    )
-
-    c_chart, c_tbl = st.columns([1.25, 1.0])
-    with c_chart:
-        fig_cost = make_cost_comparison_figure(
-            rag_prompt=rag_res.token_usage.get("prompt_tokens", 0),
-            rag_comp=rag_res.token_usage.get("completion_tokens", 0),
-            gr_prompt=graph_res.token_usage.get("prompt_tokens", 0),
-            gr_comp=graph_res.token_usage.get("completion_tokens", 0),
-            rag_lat=rag_res.latency_seconds,
-            gr_lat=graph_res.latency_seconds,
-        )
-        st.pyplot(fig_cost)
-        plt.close(fig_cost)
-
-    with c_tbl:
-        render_booktabs_table(
-            headers=["Hệ thống", "Prompt", "Comp.", "Tổng Token", "Latency"],
-            rows=[
-                [
-                    "RAG thường",
-                    f"{rag_res.token_usage.get('prompt_tokens', 0):,}",
-                    f"{rag_res.token_usage.get('completion_tokens', 0):,}",
-                    f"{rag_tok:,}",
-                    f"{rag_res.latency_seconds:.3f}s",
-                ],
-                [
-                    "GraphRAG",
-                    f"{graph_res.token_usage.get('prompt_tokens', 0):,}",
-                    f"{graph_res.token_usage.get('completion_tokens', 0):,}",
-                    f"{gr_tok:,}",
-                    f"{graph_res.latency_seconds:.3f}s",
-                ],
-            ],
-            highlight_rows={1},
-        )
 
     # Hai cột trả lời song song trên thẻ giấy trắng
     left_col, right_col = st.columns(2)
@@ -413,8 +445,7 @@ def _render_tab_qa(cfg: dict[str, Any], graph: Any, analysis: dict[str, Any]) ->
 
     # Đồ thị con tương tác ngay dưới câu hỏi
     render_section_heading(
-        "3. Vùng đồ thị tri thức được kích hoạt",
-        "Nút hồng san hô = thực thể khớp trực tiếp câu hỏi · Viền hồng = hàng xóm mở rộng · Nền ô ly = vở ghi chép.",
+        "2. Vùng đồ thị tri thức được kích hoạt",
     )
     _render_community_legend(analysis["leiden"])
 
@@ -434,13 +465,16 @@ def _render_tab_qa(cfg: dict[str, Any], graph: Any, analysis: dict[str, Any]) ->
 
 
 def _render_tab_graph_explorer(cfg: dict[str, Any], graph: Any, analysis: dict[str, Any]) -> None:
-    render_section_heading(
-        "Khám phá đồ thị: Cộng đồng Leiden & HippoRAG PPR",
-        "Chọn cộng đồng Leiden hoặc chọn 1–4 thực thể hạt giống để quan sát cơ chế lan truyền Personalized PageRank.",
+    st.markdown(
+        "<style>"
+        ".block-container{padding-top:2.45rem!important;padding-bottom:.25rem!important}"
+        "[data-testid='stMain']{overflow-y:hidden!important}"
+        "</style>",
+        unsafe_allow_html=True,
     )
     leiden = analysis["leiden"]
     node_to_comm = leiden["node_to_community"]
-    _render_community_legend(leiden, max_show=12)
+    _render_community_header(leiden)
 
     all_nodes = sorted(str(n) for n in graph.nodes())
     c1, c2 = st.columns([1, 1.8])
@@ -448,9 +482,9 @@ def _render_tab_graph_explorer(cfg: dict[str, Any], graph: Any, analysis: dict[s
         comm_options = ["Tất cả cộng đồng"] + [
             f"Cộng đồng C{c['community_id']} ({c['size']} đỉnh)" for c in leiden["communities"]
         ]
-        selected_comm_label = st.selectbox("Lọc theo cộng đồng Leiden", comm_options)
+        selected_comm_label = st.selectbox("Lọc theo cộng đồng Leiden", comm_options, filter_mode=None)
         seed_entities = st.multiselect(
-            "Thực thể hạt giống cho Personalized PageRank",
+            "Thực thể hạt giống",
             all_nodes,
             default=[all_nodes[0]] if all_nodes else [],
             max_selections=4,
@@ -471,7 +505,6 @@ def _render_tab_graph_explorer(cfg: dict[str, Any], graph: Any, analysis: dict[s
 
     with c2:
         if seed_entities and ppr_map:
-            st.markdown("**Top 8 thực thể nhận điểm Personalized PageRank cao nhất:**")
             render_booktabs_table(
                 headers=["Thực thể", "Điểm PPR", "Cụm", "Bậc"],
                 rows=[
@@ -479,15 +512,28 @@ def _render_tab_graph_explorer(cfg: dict[str, Any], graph: Any, analysis: dict[s
                     for n, s in list(ppr_map.items())[:8]
                 ],
                 highlight_rows=set(range(min(len(seed_entities), 8))),
+                fixed_height=120,
+                top_margin=26,
             )
         else:
             render_booktabs_table(
                 headers=["Cụm Leiden", "Số đỉnh", "Thực thể tiêu biểu"],
                 rows=[
                     [f"C{c['community_id']}", str(c["size"]), ", ".join(c["top_nodes"][:5])]
-                    for c in leiden["communities"][:8]
+                    for c in leiden["communities"]
                 ],
+                fixed_height=120,
+                top_margin=26,
             )
+
+    st.markdown("<div style='height:26px'></div>", unsafe_allow_html=True)
+    _, stats_col, _ = st.columns([1, 4, 1])
+    with stats_col:
+        stats = st.columns(4, gap="small")
+        stats[0].metric("Nodes", f"{analysis['metrics']['num_nodes']:,}")
+        stats[1].metric("Edges", f"{analysis['metrics']['num_edges']:,}")
+        stats[2].metric("Average Degree", f"{analysis['metrics']['avg_degree']:.2f}")
+        stats[3].metric("Communities", f"{leiden['num_communities']:,}")
 
     html_str = build_pyvis_html(
         graph=graph,
@@ -495,12 +541,12 @@ def _render_tab_graph_explorer(cfg: dict[str, Any], graph: Any, analysis: dict[s
         highlight_nodes=highlight_nodes,
         neighbor_nodes=neighbor_nodes,
         pagerank_scores=ppr_map,
-        height="610px",
+        height="400px",
         max_nodes=cfg["max_nodes"],
         physics=cfg["physics"],
         theme="light",
     )
-    components.html(html_str, height=630, scrolling=False)
+    components.html(html_str, height=420, scrolling=False)
 
 
 def _render_tab_data_mining(cfg: dict[str, Any], graph: Any, analysis: dict[str, Any]) -> None:
@@ -602,119 +648,74 @@ def _render_tab_data_mining(cfg: dict[str, Any], graph: Any, analysis: dict[str,
         )
 
 
-def _render_tab_benchmark() -> None:
-    render_section_heading(
-        "4. Bảng điểm Mini-Benchmark (80 câu Nhà Nguyễn)",
-        "Bảng tổng hợp chuẩn học thuật và phân tích hiệu năng theo 5 loại câu hỏi.",
-    )
-
+def _render_dashboard(graph_analysis: dict[str, Any]) -> None:
+    st.markdown("""
+    <style>
+      [data-testid="stMain"] {height:calc(100vh - 39px)!important;overflow:hidden!important;background:#F0F2F5!important;color:#202124!important;font-family:"Segoe UI",Arial,sans-serif!important}
+      [data-testid="stMain"] .block-container {max-width:none!important;height:100%!important;overflow:hidden!important;padding:58px 12px 6px!important}
+      [data-testid="stHeader"] {display:flex!important;align-items:center;height:39px!important;min-height:39px!important;background:#F0F2F5!important;padding:0 12px}
+      [data-testid="stHeader"]::after {content:"LightRAG Evaluation Dashboard  |  Benchmarking · Retrieval Quality · Live Monitoring";display:block;margin-left:12px;color:#24364b;font:600 15px "Segoe UI",Arial,sans-serif;white-space:nowrap}
+      [data-testid="stMain"] p, [data-testid="stMain"] label, [data-testid="stMain"] h1, [data-testid="stMain"] h2, [data-testid="stMain"] h3 {font-family:"Segoe UI",Arial,sans-serif!important}
+      [data-testid="stMain"] h1 {font-size:22px!important;margin:0 0 8px!important}
+      [data-testid="stMain"] [data-testid="stVerticalBlock"] {gap:4px!important}
+      [data-testid="stMain"] [data-testid="stHorizontalBlock"] {gap:6px!important}
+      [data-testid="stMain"] [data-testid="stMetric"] {background:#fff;border:1px solid #E5E7EB;border-radius:2px;padding:7px 10px}
+      [data-testid="stMain"] [data-testid="stMetricLabel"] p {font-size:12px!important;color:#5f6368!important}
+      [data-testid="stMain"] [data-testid="stMetricValue"] {font-size:25px!important;color:#244a78!important}
+      [data-testid="stMain"] [data-testid="stAlert"] {padding:6px 10px!important;border-radius:2px!important}
+      [data-testid="stMain"] [data-testid="stVerticalBlockBorderWrapper"] {background:#fff;border:1px solid #E5E7EB;border-radius:2px;padding:8px 10px}
+      [data-testid="stMain"] h2 {font-size:16px!important;margin:2px 0 4px!important}
+    </style>
+    """, unsafe_allow_html=True)
     report, is_sample = discover_eval_report(PROJECT_ROOT)
-    uploaded_eval = st.file_uploader(
-        "Tải lên file `eval_report.json` khác (tùy chọn)",
-        type=["json"],
-        key="eval_report_uploader",
-    )
-    if uploaded_eval is not None:
-        try:
-            loaded = json.loads(uploaded_eval.getvalue().decode("utf-8-sig"))
-            if isinstance(loaded, dict) and "overall_comparison" in loaded:
-                report = loaded
-                is_sample = bool(loaded.get("eval_info", {}).get("is_sample", False))
-        except Exception as exc:
-            st.error(f"File JSON không hợp lệ: {exc}")
 
-    if is_sample:
-        st.info(
-            "Chưa có `artifacts/evaluation/eval_report.json` từ bước đánh giá thật — "
-            "đang hiển thị dữ liệu mẫu minh họa theo xu hướng bài báo để kiểm thử giao diện."
-        )
-    else:
-        st.success("Đang hiển thị kết quả đánh giá thật từ `artifacts/evaluation/eval_report.json`.")
-
+    graph_metrics = graph_analysis["metrics"]
     overall = report.get("overall_comparison", {})
-    if overall:
-        rows = []
-        hl_rows: set[int] = set()
-        for idx, (sys_name, stats) in enumerate(overall.items()):
-            if any(k in sys_name.lower() for k in ("lightrag", "graph", "hippo")):
-                hl_rows.add(idx)
-            fmt_pct = lambda k: f"{stats[k] * 100:.1f}%" if stats.get(k) is not None else "—"
-            lat = f"{stats['latency_seconds']:.2f}s" if stats.get("latency_seconds") is not None else "—"
-            tok = f"{stats['total_tokens']:,.0f}" if stats.get("total_tokens") is not None else "—"
-            rows.append(
-                [
-                    sys_name,
-                    str(stats.get("count", 0)),
-                    fmt_pct("accuracy"),
-                    fmt_pct("faithfulness"),
-                    fmt_pct("evidence_coverage"),
-                    fmt_pct("rouge_l"),
-                    fmt_pct("evidence_recall"),
-                    fmt_pct("context_relevance"),
-                    fmt_pct("source_hit"),
-                    lat,
-                    tok,
-                ]
-            )
-        render_booktabs_table(
-            headers=["Hệ thống", "Số câu", "Accuracy", "Faithfulness", "Ev. Cov.", "ROUGE-L", "Ev. Recall", "Ctx. Rel.", "Source Hit", "Latency", "Token TB"],
-            rows=rows,
-            highlight_rows=hl_rows,
-        )
+    preferred = next((v for k, v in overall.items() if "light" in k.lower()), next(iter(overall.values()), {}))
+    kpis = [
+        ("Accuracy", f"{preferred['accuracy']:.1%}" if preferred.get("accuracy") is not None else "—"),
+        ("Faithfulness", f"{preferred['faithfulness']:.1%}" if preferred.get("faithfulness") is not None else "—"),
+        ("Evidence Recall", f"{preferred['evidence_recall']:.1%}" if preferred.get("evidence_recall") is not None else "—"),
+        ("Avg Latency", f"{preferred['latency_seconds']:.2f} s" if preferred.get("latency_seconds") is not None else "—"),
+        ("Avg Tokens / Query", f"{preferred['total_tokens']:,.0f}" if preferred.get("total_tokens") is not None else "—"),
+        ("Context Relevance", f"{preferred['context_relevance']:.1%}" if preferred.get("context_relevance") is not None else "—"),
+    ]
+    kpi_cols = st.columns(6, gap="small")
+    for col, (label, value) in zip(kpi_cols, kpis):
+        with col:
+            st.metric(label, value)
 
+    st.caption("DỮ LIỆU MẪU" if is_sample else "BÁO CÁO THẬT")
     by_cat = report.get("by_category", {})
     if by_cat:
-        metric_pick = st.selectbox(
-            "Chọn thước đo so sánh theo 5 nhóm câu hỏi",
-            ["accuracy", "evidence_recall", "faithfulness", "rouge_l", "total_tokens"],
-            format_func=lambda k: {
-                "accuracy": "Accuracy (%)",
-                "evidence_recall": "Evidence Recall (%)",
-                "faithfulness": "Faithfulness (%)",
-                "rouge_l": "ROUGE-L (%)",
-                "total_tokens": "Token trung bình mỗi câu",
-            }[k],
-        )
-        metric_labels = {
-            "accuracy": "Accuracy (%)",
-            "evidence_recall": "Evidence Recall (%)",
-            "faithfulness": "Faithfulness (%)",
-            "rouge_l": "ROUGE-L (%)",
-            "total_tokens": "Token trung bình",
-        }
-        fig_cat = make_category_benchmark_figure(by_cat, metric_pick, metric_labels[metric_pick])
-        st.pyplot(fig_cat)
-        plt.close(fig_cat)
-
-    g_metrics = report.get("graph_metrics", {})
-    if g_metrics:
-        render_section_heading("Chỉ số đồ thị đi kèm trong báo cáo đánh giá")
-        g_rows = [
-            [
-                g_name,
-                str(gm.get("num_nodes", "—")),
-                str(gm.get("num_edges", "—")),
-                f"{gm['avg_degree']:.2f}" if gm.get("avg_degree") is not None else "—",
-                f"{gm['avg_clustering']:.4f}" if gm.get("avg_clustering") is not None else "—",
-                str(gm.get("num_communities", "—")),
-                str(gm.get("community_algorithm", "—")),
-                f"{gm['modularity']:.4f}" if gm.get("modularity") is not None else "—",
-            ]
-            for g_name, gm in g_metrics.items()
-        ]
-        render_booktabs_table(
-            headers=["Đồ thị", "Đỉnh", "Cạnh", "Bậc TB", "Phân cụm TB", "Số cụm", "Thuật toán", "Modularity"],
-            rows=g_rows,
-        )
-
-    render_closing_quote()
-
+        st.markdown("#### Benchmark Performance by Question Type")
+        metrics = [("accuracy", "Accuracy (%)"), ("evidence_recall", "Evidence Recall (%)"),
+                   ("faithfulness", "Faithfulness (%)"), ("rouge_l", "ROUGE-L (%)")]
+        for row_start in (0, 2):
+            cols = st.columns(2)
+            for col, (metric_key, metric_label) in zip(cols, metrics[row_start:row_start + 2]):
+                with col:
+                    with st.container(border=True):
+                        fig_cat = make_category_benchmark_figure(by_cat, metric_key, metric_label)
+                        fig_cat.set_size_inches(6.0, 1.6)
+                        st.pyplot(fig_cat, width="stretch")
+                        plt.close(fig_cat)
 
 def main() -> None:
     inject_freehand_css()
     cfg = _render_sidebar()
-    render_masthead()
-    render_hero()
+
+    if cfg["page"] == "Dashboard":
+        try:
+            _, dashboard_analysis = load_and_analyze_graph(str(cfg["graph_path"]))
+            _render_dashboard(dashboard_analysis)
+        except Exception as exc:
+            st.error(f"Không tải được dữ liệu Dashboard: {exc}")
+        return
+
+    if cfg["page"] != "Khám phá đồ thị":
+        render_masthead()
+        render_hero()
 
     try:
         graph, analysis = load_and_analyze_graph(str(cfg["graph_path"]))
@@ -722,23 +723,12 @@ def main() -> None:
         st.error(f"Không đọc được file đồ thị `{cfg['graph_path']}`: {exc}")
         return
 
-    tab1, tab2, tab3, tab4 = st.tabs(
-        [
-            "⚖️ Hỏi đáp song song & Chi phí",
-            "🌐 Đồ thị tương tác (Leiden & PPR)",
-            "📊 Phân tích đồ thị (Data Mining)",
-            "🏆 Bảng điểm Mini-Benchmark",
-        ]
-    )
-
-    with tab1:
+    if cfg["page"] == "Hỏi đáp":
         _render_tab_qa(cfg, graph, analysis)
-    with tab2:
+    elif cfg["page"] == "Khám phá đồ thị":
         _render_tab_graph_explorer(cfg, graph, analysis)
-    with tab3:
+    else:
         _render_tab_data_mining(cfg, graph, analysis)
-    with tab4:
-        _render_tab_benchmark()
 
 
 if __name__ == "__main__":

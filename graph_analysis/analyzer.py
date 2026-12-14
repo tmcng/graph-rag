@@ -273,6 +273,7 @@ def extract_query_subgraph(
     if graph.number_of_nodes() == 0:
         return {
             "matched_nodes": [],
+            "query_matched_nodes": [],
             "neighbor_nodes": [],
             "subgraph": nx.Graph(),
             "ppr_scores": [],
@@ -286,19 +287,7 @@ def extract_query_subgraph(
 
     matched_scores: dict[str, float] = defaultdict(float)
 
-    # 1. Ưu tiên thực thể trả về trực tiếp từ GraphRAG nếu có
-    if retrieved_entities:
-        norm_to_node = {_normalize_text(str(n)): str(n) for n in graph.nodes()}
-        plain_to_node = {_strip_accents(_normalize_text(str(n))): str(n) for n in graph.nodes()}
-        for ent in retrieved_entities:
-            ent_norm = _normalize_text(str(ent))
-            ent_plain = _strip_accents(ent_norm)
-            if ent_norm in norm_to_node:
-                matched_scores[norm_to_node[ent_norm]] += 10.0
-            elif ent_plain in plain_to_node:
-                matched_scores[plain_to_node[ent_plain]] += 8.0
-
-    # 2. So khớp tên thực thể và mô tả với câu hỏi tiếng Việt
+    # So khớp trực tiếp câu hỏi trước khi thêm thực thể từ pipeline GraphRAG.
     for node, attrs in graph.nodes(data=True):
         node_str = str(node)
         node_norm = _normalize_text(node_str)
@@ -334,6 +323,21 @@ def extract_query_subgraph(
             common = q_tokens & desc_tokens
             if len(common) >= 2:
                 matched_scores[node_str] += min(2.5, 0.6 * len(common))
+
+    query_ranked = sorted(matched_scores.items(), key=lambda x: (-x[1], -graph.degree(x[0]), x[0]))
+    query_matched_nodes = [n for n, score in query_ranked if score >= 1.5][:8]
+
+    # Ưu tiên thêm thực thể trả về trực tiếp từ GraphRAG nếu có.
+    if retrieved_entities:
+        norm_to_node = {_normalize_text(str(n)): str(n) for n in graph.nodes()}
+        plain_to_node = {_strip_accents(_normalize_text(str(n))): str(n) for n in graph.nodes()}
+        for ent in retrieved_entities:
+            ent_norm = _normalize_text(str(ent))
+            ent_plain = _strip_accents(ent_norm)
+            if ent_norm in norm_to_node:
+                matched_scores[norm_to_node[ent_norm]] += 10.0
+            elif ent_plain in plain_to_node:
+                matched_scores[plain_to_node[ent_plain]] += 8.0
 
     ranked_matches = sorted(matched_scores.items(), key=lambda x: (-x[1], -graph.degree(x[0]), x[0]))
     matched_nodes = [n for n, score in ranked_matches if score >= 1.5][:8]
@@ -392,6 +396,7 @@ def extract_query_subgraph(
 
     return {
         "matched_nodes": matched_nodes,
+        "query_matched_nodes": query_matched_nodes,
         "neighbor_nodes": neighbor_nodes,
         "subgraph": subgraph,
         "ppr_scores": ppr_scores[:20],

@@ -24,7 +24,7 @@ jupyterlab>=4.2
 ipykernel>=6.29
 
 # Interactive demo and graph visualization
-streamlit>=1.38.0
+streamlit>=1.68.0
 pyvis>=0.3.2
 pandas>=2.2.0
 scipy>=1.13.0

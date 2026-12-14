@@ -42,14 +42,22 @@ Bài báo đánh giá đồ thị tri thức của các phương pháp GraphRAG 
 
 ### 2.1. Chạy Demo App ngay (Giai đoạn 1)
 ```bash
-# Chạy Web App Streamlit (dùng .venv đã cài đủ thư viện)
-.venv/bin/streamlit run demo_app/app.py
+# Chạy Web App Streamlit từ thư mục gốc dự án (Linux/macOS)
+.venv/bin/python -m streamlit run demo_app/app.py
 ```
+
+Trên Windows PowerShell: `.\.venv\Scripts\python.exe -m streamlit run demo_app/app.py`.
+
+Sidebar có mục **Dashboard** để xem kết quả bộ 80 câu hỏi và thống kê thử trực tiếp;
+**Hỏi đáp**, **Khám phá đồ thị** và **Phân tích đồ thị** là các trang thao tác riêng.
+Kết quả bộ 80 chỉ là dữ liệu minh họa cho đến khi có `artifacts/evaluation/eval_report.json` thật.
+Hỏi đáp không tự chạy khi mở trang. Câu hỏi tự do được trả lời ngay; thống kê thử trực tiếp
+chỉ công bố sau mỗi 5 câu khác nhau vượt ngưỡng điểm truy xuất top 1 và khớp thực thể đồ thị.
 
 ### 2.2. Tích hợp dữ liệu thật khi Cường & Hưng xong (Giai đoạn 2)
 1. **Đồ thị thật từ Cường**: Đặt file `.graphml` (ví dụ `graph_chunk_entity_relation.graphml`) vào `artifacts/graph_rag/`. Giao diện Streamlit và CLI sẽ **tự động nhận diện** với nhãn `[Thật]`.
 2. **Kết quả batch & đánh giá thật từ Hưng**:
-   - Đặt file kết quả đánh giá `eval_report.json` vào `artifacts/evaluation/eval_report.json` (theo đúng script `evaluation/evaluate.py`). Tab 4 sẽ tự động chuyển từ dữ liệu mẫu sang dữ liệu thật.
+   - Đặt file kết quả đánh giá `eval_report.json` vào `artifacts/evaluation/eval_report.json` (theo đúng script `evaluation/evaluate.py`). Dashboard sẽ tự động chuyển từ dữ liệu mẫu sang dữ liệu thật.
    - Nếu có file batch `artifacts/rag_baseline/*.json` hoặc `artifacts/graph_rag/*.json`, Adapter sẽ tự đọc để trả lời nhanh khi demo.
 3. **Tích hợp hàm query trực tiếp của Cường (nếu chạy live)**:
    - Tạo package `graph_rag/__init__.py` cung cấp hàm `query_graph_rag(question: str) -> dict` (trả về `answer`, `contexts`, `entities`, `relations`, `latency_seconds`, `token_usage`), Adapter trong `demo_app/adapters.py` sẽ tự động phát hiện.
@@ -72,16 +80,16 @@ Bài báo đánh giá đồ thị tri thức của các phương pháp GraphRAG 
 Quay màn hình ở độ phân giải 1080p để dự phòng khi thuyết trình mất mạng hoặc hết quota API:
 
 1. **0:00 – 0:30 | Giới thiệu giao diện & cấu hình**:
-   - Mở `demo_app/app.py`, chỉ vào Sidebar (nguồn đồ thị Nhà Nguyễn, 2 pipeline song song, tham số PyVis).
+   - Mở Dashboard, chỉ rõ nhãn dữ liệu minh họa hoặc báo cáo thật; giới thiệu cấu hình ở sidebar.
 2. **0:30 – 1:20 | Ca 1 — Câu hỏi tra cứu đơn giản (`fact_retrieval`, mã `Q001`)**:
    - Chọn câu `Q001` (*"Trong bộ Hoàng Việt luật lệ (Luật Gia Long), tổng cộng có bao nhiêu điều luật..."*).
-   - Bấm chạy so sánh: chỉ ra câu trả lời của RAG thường ngắn gọn, chính xác và chi phí token thấp hơn hẳn GraphRAG $\rightarrow$ minh họa **Kết quả 1 & 4** của bài báo.
+   - Bấm chạy so sánh hai câu trả lời; mở Dashboard để đối chiếu chi phí token của bộ 80 câu $\rightarrow$ minh họa **Kết quả 1 & 4** của bài báo.
 3. **1:20 – 2:20 | Ca 2 — Câu hỏi suy luận nhiều bước (`complex_reasoning`, mã `Q013`)**:
    - Chọn câu `Q013` (*"Cuộc nổi dậy của Lê Văn Khôi ở thành Phiên An năm 1833 bắt nguồn trực tiếp từ vụ án liên quan đến vị đại thần nào..."*).
    - Bấm chạy: mở expander đường đi đồ thị (`Lê Văn Duyệt` $\leftrightarrow$ `Minh Mạng` $\leftrightarrow$ `Cuộc nổi dậy Lê Văn Khôi` $\leftrightarrow$ `Thành Phiên An` $\leftrightarrow$ `Thiệu Trị`), phóng to vùng đồ thị highlight màu vàng bên dưới $\rightarrow$ minh họa **Kết quả 2** (GraphRAG nối thông tin đa đoạn).
 4. **2:20 – 3:00 | Khám phá Leiden, Personalized PageRank & Bảng điểm**:
-   - Chuyển sang **Tab 2**: chọn 2 hạt giống (ví dụ `Lê Văn Duyệt` + `Thành Phiên An`) để demo lan truyền Personalized PageRank kiểu HippoRAG.
-   - Chuyển sang **Tab 3 & Tab 4**: lướt qua bảng chỉ số đồ thị đối chiếu với bài báo và biểu đồ theo 5 loại câu hỏi.
+   - Chuyển sang **Khám phá đồ thị**: chọn 2 hạt giống (ví dụ `Lê Văn Duyệt` + `Thành Phiên An`) để demo lan truyền Personalized PageRank kiểu HippoRAG.
+   - Chuyển sang **Phân tích đồ thị** và **Dashboard**: lướt qua bảng chỉ số đồ thị đối chiếu với bài báo và biểu đồ theo 5 loại câu hỏi.
 
 ---
 

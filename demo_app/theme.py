@@ -79,14 +79,26 @@ def inject_freehand_css() -> None:
           }
 
           [data-testid="stHeader"] {
+            height: 39px !important;
+            min-height: 39px !important;
             background: rgba(255, 255, 255, 0.88) !important;
             backdrop-filter: blur(4px);
             border-bottom: 1px solid var(--grid);
+            padding-top: 0 !important;
+            padding-bottom: 0 !important;
           }
 
           [data-testid="stSidebar"] {
             background-color: #fbfcfe !important;
             border-right: 1px solid var(--hair) !important;
+          }
+          [data-testid="stSidebarContent"] {
+            height: 100vh !important;
+            overflow-y: hidden !important;
+          }
+          [data-testid="stSidebarUserContent"] {
+            overflow-y: hidden !important;
+            padding-top: 0 !important;
           }
           [data-testid="stSidebar"] p,
           [data-testid="stSidebar"] label,
@@ -101,6 +113,80 @@ def inject_freehand_css() -> None:
             font-family: var(--hand) !important;
             color: var(--ink) !important;
           }
+          [data-testid="stSidebar"] .chatrag-brand {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            margin: -8px 0 8px;
+            padding: 2px 4px 8px;
+            color: #172b46;
+            font-family: "Segoe UI", Arial, sans-serif;
+            font-size: 22px;
+            font-weight: 650;
+            letter-spacing: -0.4px;
+          }
+          [data-testid="stSidebar"] .chatrag-brand svg {
+            display: block;
+            width: 34px;
+            height: 34px;
+            flex: 0 0 34px;
+          }
+
+          /* Điều hướng sidebar dễ nhìn và dễ bấm hơn */
+          [data-testid="stSidebar"] [data-testid="stRadio"] label {
+            min-height: 30px;
+            padding: 3px 7px;
+            margin: 1px 0;
+            border: 1px solid transparent;
+            border-radius: 6px;
+            background: transparent;
+            font-size: 14px !important;
+            font-weight: 500;
+            line-height: 1.2;
+          }
+          [data-testid="stSidebar"] [data-testid="stRadio"] label:has(input:checked) {
+            color: var(--fh) !important;
+            border-color: var(--fh);
+            background: #fff5f7;
+          }
+          [data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] {
+            display: grid !important;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 3px !important;
+          }
+          [data-testid="stSidebar"] [data-testid="stRadio"] > label {
+            font-size: 12px !important;
+            margin-bottom: 2px;
+          }
+          [data-testid="stSidebar"] .st-key-demo_page > label {
+            display: none !important;
+          }
+          [data-testid="stSidebar"] [data-testid="stExpander"] summary {
+            min-height: 30px;
+            padding-top: 4px;
+            padding-bottom: 4px;
+            font-size: 13px;
+          }
+          [data-testid="stSidebar"] [data-testid="stVerticalBlock"] {
+            gap: 0.3rem;
+          }
+          [data-testid="stSidebar"] .fh-pill {
+            display: inline-flex;
+            align-items: center;
+            width: 100%;
+            box-sizing: border-box;
+            margin: 1px 0;
+            padding: 3px 7px;
+            border-radius: 5px;
+            font-size: 11px;
+            line-height: 1.2;
+          }
+          [data-testid="stSidebar"] [data-testid="stRadio"] label {
+            min-height: 28px;
+            padding: 3px 6px;
+            margin: 0;
+            font-size: 12px !important;
+          }
 
           .block-container {
             max-width: 1120px !important;
@@ -114,6 +200,12 @@ def inject_freehand_css() -> None:
             color: var(--ink);
             font-size: 16.5px;
             line-height: 1.55;
+          }
+          [data-testid="stWidgetLabel"],
+          [data-testid="stWidgetLabel"] p {
+            font-size: 17.5px !important;
+            font-weight: 600 !important;
+            line-height: 1.35 !important;
           }
           code, pre {
             font-family: var(--mono) !important;
@@ -215,6 +307,7 @@ def inject_freehand_css() -> None:
           .fh-hero {
             text-align: center;
             padding: 12px 10px 18px 10px;
+            margin-top: -26px;
           }
           .fh-h1 {
             font-family: var(--hand);
@@ -490,7 +583,7 @@ def render_hero() -> None:
           </h1>
           <p class="fh-subtitle">
             Đối chứng thực nghiệm giữa <b>RAG thường (FAISS + Rerank)</b> và <b>GraphRAG</b>
-            trên dữ liệu lịch sử Nhà Nguyễn tiếng Việt — từ độ chính xác, chi phí token đến cấu trúc cộng đồng Leiden.
+            trên dữ liệu lịch sử Nhà Nguyễn tiếng Việt.
           </p>
           <svg class="fh-rainbow-line" viewBox="0 0 220 14" fill="none" aria-hidden="true">
             <path d="M6 9 C 58 2, 155 12, 214 5" stroke="url(#fh-rainbow)" stroke-width="5.5" stroke-linecap="round"/>
@@ -538,6 +631,9 @@ def render_booktabs_table(
     headers: list[str],
     rows: list[list[Any]],
     highlight_rows: Optional[set[int]] = None,
+    max_height: Optional[int] = None,
+    fixed_height: Optional[int] = None,
+    top_margin: Optional[int] = None,
 ) -> None:
     """Bảng học thuật Booktabs (kẻ ngang mảnh, không kẻ dọc, highlight hàng bằng #d92a5e)."""
     hl = highlight_rows or set()
@@ -547,8 +643,16 @@ def render_booktabs_table(
         tr_cls = " class='fh-hl-row'" if idx in hl else ""
         tds = "".join(f"<td>{html.escape(str(cell))}</td>" for cell in row)
         body_rows.append(f"<tr{tr_cls}>{tds}</tr>")
+    style_parts = []
+    if fixed_height:
+        style_parts.extend([f"height:{fixed_height}px", "overflow-y:auto", "box-sizing:border-box"])
+    if max_height:
+        style_parts.extend([f"max-height:{max_height}px", "overflow-y:auto"])
+    if top_margin:
+        style_parts.append(f"margin-top:{top_margin}px")
+    scroll_style = f" style='{';'.join(style_parts)};'" if style_parts else ""
     st.markdown(
-        f"<div class='fh-table-wrap'><table class='fh-booktabs'>"
+        f"<div class='fh-table-wrap'{scroll_style}><table class='fh-booktabs'>"
         f"<thead><tr>{th_html}</tr></thead>"
         f"<tbody>{''.join(body_rows)}</tbody>"
         f"</table></div>",
@@ -679,7 +783,7 @@ def make_category_benchmark_figure(
     metric_label: str,
 ) -> plt.Figure:
     """Biểu đồ nhóm cột theo 5 loại câu hỏi kiểu FreeHand (baselines xám vs GraphRAG coral-pink)."""
-    fig, ax = plt.subplots(figsize=(10.2, 4.1), dpi=160, facecolor="#ffffff")
+    fig, ax = plt.subplots(figsize=(6.0, 2.45), dpi=140, facecolor="#ffffff")
     _style_ax(ax)
 
     categories = list(by_category.keys())
@@ -728,7 +832,7 @@ def make_category_benchmark_figure(
             label=sys_name,
             color=color,
             edgecolor=INK,
-            linewidth=1.3 if is_graph_sys else 1.1,
+            linewidth=0.5,
         )
         for bar, v in zip(bars, vals):
             if v > 0:
@@ -739,17 +843,20 @@ def make_category_benchmark_figure(
                     lbl,
                     ha="center",
                     va="bottom",
-                    fontsize=7.5,
-                    fontweight="bold" if is_graph_sys else "normal",
-                    color=FH_MAGENTA if is_graph_sys else MUTED,
+                    fontsize=6.5,
+                    fontweight="medium",
+                    color=INK,
                 )
 
     short_labels = [c.replace("_", "\n") for c in categories]
     ax.set_xticks(x)
-    ax.set_xticklabels(short_labels, fontsize=9.5, color=INK)
-    ax.set_ylabel(metric_label, color=INK)
-    ax.set_ylim(0, max(max_val * 1.18, 10.0))
-    ax.set_title(f"So sánh theo 5 nhóm câu hỏi — {metric_label}", fontsize=11.5, fontweight="bold", color=INK)
-    ax.legend(frameon=True, facecolor="#ffffff", edgecolor=HAIR, ncol=len(all_systems), loc="upper right", fontsize=8.5)
-    fig.tight_layout()
+    ax.set_xticklabels(short_labels, fontsize=7, color=INK)
+    ax.set_ylabel(metric_label, fontsize=7, color=INK)
+    ax.set_ylim(0, max(max_val * 1.2, 10.0))
+    ax.set_title(metric_label, loc="left", fontsize=9, fontweight="medium", color=INK, pad=4)
+    ax.legend(frameon=False, ncol=len(all_systems), loc="upper center", bbox_to_anchor=(0.5, -0.22), fontsize=6.5)
+    ax.tick_params(colors=INK, labelsize=7, pad=2)
+    ax.grid(axis="y", color="#E5E7EB", linewidth=0.55)
+    ax.set_axisbelow(True)
+    fig.subplots_adjust(left=0.1, right=0.99, top=0.88, bottom=0.28)
     return fig
