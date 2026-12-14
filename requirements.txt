@@ -1,0 +1,24 @@
+# Text splitting, local embedding models, and reranking
+langchain-text-splitters>=0.3.0
+sentence-transformers>=3.0.0
+transformers>=4.44.0
+torch>=2.2.0
+
+# Vector search and numerical operations
+faiss-cpu>=1.8.0
+numpy>=1.26.0
+
+# Gemini and other OpenAI-compatible APIs, plus .env configuration
+openai>=1.40.0
+python-dotenv>=1.0.1
+
+# Batch progress and graph evaluation
+tqdm>=4.66.0
+networkx>=3.2
+python-igraph>=0.11
+leidenalg>=0.10
+
+# Benchmark notebook and visualization
+matplotlib>=3.8
+jupyterlab>=4.2
+ipykernel>=6.29

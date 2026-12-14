@@ -24,14 +24,15 @@ rag_baseline/
 ## 1. Cài đặt thư viện
 
 ```powershell
-python -m pip install -r rag_baseline/requirements.txt
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
 ---
 
 ## 2. Cấu hình file `.env`
 
-Copy file mẫu `rag_baseline/.env.example` thành `rag_baseline/.env` và chỉ cần sửa 3 dòng `BASE_URL`, `API_KEY`, `MODEL_NAME`:
+Copy file mẫu `rag_baseline/.env.example` thành `rag_baseline/.env` và cấu hình `BASE_URL`, `API_KEY`, `MODEL_NAME`:
 
 **Cách A — Chạy miễn phí trên máy với Ollama:**
 ```powershell
@@ -59,6 +60,8 @@ MODEL_NAME=gpt-4o-mini
 # BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai/
 # API_KEY=AIzaSyxxxxxxxxxxxxxx
 # MODEL_NAME=gemini-2.5-flash
+# EMBEDDING_PROVIDER=api
+# EMBEDDING_MODEL=gemini-embedding-001
 ```
 
 ---
