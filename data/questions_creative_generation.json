@@ -1,0 +1,199 @@
+[
+  {
+    "id": "Q031",
+    "category": "creative_generation",
+    "question": "Hãy viết một đoạn thuyết minh ngắn (khoảng 150–200 từ) dành cho khách tham quan Quần thể di tích Cố đô Huế giới thiệu lộ trình kết nối ba công trình: Kinh thành Huế, Hoàng thành Huế (Ngọ Môn) và An Lăng (Lăng Dục Đức), đảm bảo lồng ghép chính xác các mốc thời gian và nhân vật lịch sử liên quan.",
+    "ground_truth": "Đoạn thuyết minh cần nêu chính xác: Kinh thành Huế do Gia Long khảo sát năm 1803, khởi công 1805 và hoàn chỉnh năm 1832 dưới triều Minh Mạng; bên trong là Hoàng thành Huế mặt bằng gần vuông mỗi bề khoảng 600 m với 4 cửa trong đó cổng chính phía Nam là Ngọ Môn xây năm Minh Mạng 14 (1834), nơi từng diễn ra lễ Duyệt Binh, Truyền Lô, Ban Sóc; và bên ngoài là An Lăng (lăng Dục Đức) tại An Cựu do Thành Thái xây dựng cho cha, nơi an táng cả 3 vua Dục Đức, Thành Thái (1954) và Duy Tân (1987) — trong tổng thể Quần thể di tích Cố đô Huế được UNESCO công nhận Di sản Văn hóa Thế giới ngày 11/12/1993.",
+    "source_titles": [
+      "Kinh thành Huế",
+      "Hoàng thành Huế",
+      "Quần thể di tích Cố đô Huế"
+    ],
+    "evidences": [
+      "Kinh thành Huế được vua Gia Long tiến hành khảo sát từ năm 1803, khởi công xây dựng từ 1805 và hoàn chỉnh vào năm 1832 dưới triều vua Minh Mạng.",
+      "Ngọ Môn là cổng chính phía nam của Hoàng thành Huế được xây dựng vào năm Minh Mạng 14 (1834).",
+      "Ngọ Môn, cửa chính của Hoàng thành - nơi tổ chức lễ Duyệt Binh, lễ Truyền Lô (đọc tên các Tiến sĩ tân khoa), lễ Ban Sóc (ban lịch năm mới).",
+      "Lăng Dục Đức tên chữ An Lăng tọa lạc tại thôn Tây Nhất, làng An Cựu, xưa thuộc huyện Hương Thủy, nay thuộc phường An Cựu, thành phố Huế, cách trung tâm thành phố chưa đầy 2 km; là nơi an táng của 3 vua nhà Nguyễn: Dục Đức, Thành Thái và Duy Tân.",
+      "Ngày 11 tháng 12 năm 1993, tại kỳ họp thứ 17 Uỷ ban Di sản Thế giới của Tổ chức Giáo dục, Khoa học và Văn hoá của Liên hợp quốc UNESCO đã chính thức công nhận Quần thể di tích Cố đô Huế là Di sản Văn hoá Thế giới theo tiêu chí (iv) của Công ước Di sản."
+    ]
+  },
+  {
+    "id": "Q032",
+    "category": "creative_generation",
+    "question": "Giả sử bạn là sử quan tại Quốc sử quán triều Nguyễn đang lập hồ sơ tổng kết hai vụ thất thủ thành Hà Nội (1873 và 1882). Hãy viết một bản báo cáo đối chiếu nêu rõ chỉ huy hai bên, lực lượng/công tác chuẩn bị và thái độ của triều đình Huế trước hai sự kiện này.",
+    "ground_truth": "Báo cáo đối chiếu cần nêu đúng: (1) Năm 1873, đại úy Francis Garnier được thống đốc Dupré phái ra Hà Nội lấy cớ vụ Jean Dupuis rồi hợp binh đánh thành ngày 20/11/1873 đối đầu Tổng chỉ huy Nguyễn Tri Phương; (2) Năm 1882, đại tá Henri Rivière đem quân tới Đồn Thủy lấy cớ vụ quân Cờ Đen và gửi tối hậu thư lúc 5 giờ sáng ngày 25/4/1882, nổ súng lúc 8:15 và chiếm thành lúc 11 giờ; phía Việt Nam do Tổng đốc Hà Ninh Hoàng Diệu cùng Lãnh binh Hồ Văn Phong chỉ huy dù trước đó Hoàng Diệu đã 2–3 lần dâng sớ xin Huế chi viện nhưng không nhận được hồi âm.",
+    "source_titles": [
+      "Trận thành Hà Nội (1873)",
+      "Trận thành Hà Nội (1882)"
+    ],
+    "evidences": [
+      "Trận thành Hà Nội 1873 hay còn gọi là trận thành Hà Nội lần thứ nhất là một phần của cuộc chiến tranh Pháp Việt (1858-1884), diễn ra vào ngày 20 tháng 11 năm 1873.",
+      "Lên đến Hà Nội, đại úy Garnier vào thành ra gặp Nguyễn Tri Phương, và đòi đem quân ra đóng ở trong thành.",
+      "Từ năm 1880 đến 1882, ông đã hai ba lần dâng sớ xin triều đình chi viện để củng cố phòng tuyến chống giặc tại Hà Nội, nhưng không nhận được hồi âm từ Huế.",
+      "Ngày 8 tháng 3 (âm lịch) năm Nhâm Ngọ tức 25 tháng 4 năm 1882, vào lúc 5 giờ sáng. H.Rivière gởi tối hậu thư đến Tổng đốc Hoàng Diệu hạn đến 8 giờ sáng thì trong thành phải giải giáp và các quan lại phải đến trình diện tại Đồn Thủy nếu không Rivière sẽ chiếm thành.",
+      "Đúng 8:15, các pháo thuyền Fanfare, Surprise, Massue và Carbine từ bờ sông Hồng bắn đại bác vào thành. Tới 10:45, quân Pháp đổ bộ tấn công vào thành. Vào lúc 11 giờ thì quân Pháp chiếm được thành. Thiếu tá Berthe des Villers và 3 binh sĩ Pháp bị thương. Trong thành Hà Nội, Hoàng Diệu cùng lãnh binh Hồ Văn Phong chỉ huy phòng thủ cửa Bắc, đề đốc Lê Văn Trinh giữ của Đông, lãnh binh Lê Trực giữ cửa Tây và lãnh binh Nguyễn Đình Đường giữ cửa Nam."
+    ]
+  },
+  {
+    "id": "Q033",
+    "category": "creative_generation",
+    "question": "Hãy soạn một bài giới thiệu chân dung ngắn cho triển lãm lịch sử về \"Nghệ thuật và lưu đày\" xoay quanh hai vị vua yêu nước Hàm Nghi và Thành Thái trong thời gian bị an trí ở nước ngoài.",
+    "ground_truth": "Bài giới thiệu cần bám sát sự kiện thực tế: Vua Hàm Nghi bị bắt năm 1888 sau phong trào Cần Vương và bị đưa đi an trí ở Alger (Algérie), qua đời tại đây năm 1944; tại nơi lưu đày ông trở thành họa sĩ dưới nghệ danh Xuân Tử, từng có bức tranh 'Déclin du jour' (Chiều tà) bán đấu giá ở Paris năm 2010 và triển lãm 'Nghệ thuật lưu đày' tại Nice năm 2022 do chắt gái Amandine Dabat thực hiện. Vua Thành Thái bị đưa đi quản thúc ở Bạch Dinh (Vũng Tàu) rồi năm 1916 bị đày sang đảo Réunion cùng con trai Duy Tân; ở Saint Denis ông tự dạy các con tiếng Việt và nhạc cụ dân tộc (đàn cò, sáo) trước khi được trở về Việt Nam năm 1947.",
+    "source_titles": [
+      "Hàm Nghi",
+      "Thành Thái"
+    ],
+    "evidences": [
+      "Phong trào này kéo dài đến năm 1888 thì Hàm Nghi bị bắt. Sau đó, ông bị đem an trí ở Alger (thủ đô xứ Algérie) và qua đời tại đây năm 1944 vì bệnh ung thư dạ dày.",
+      "Bức tranh Déclin du jour (Chiều tà) của cựu hoàng phát hiện được dưới nghệ danh Xuân Tử khi bán đấu giá ở Paris ngày 24 tháng 11 năm 2010 đã bán được với giá 8.800 euro.",
+      "Tháng 3/2022, ở Bảo tàng Nghệ thuật châu Á tại Nice (Pháp) diễn ra cuộc triển lãm “Nghệ thuật lưu đày” (ảnh trên) với hơn 150 tranh tượng, hiện vật lịch sử của vua Hàm Nghi.",
+      "Thành Thái và Hoàng phi Chí Lạc dạy các con tiếng Việt và cả những nhạc cụ dân tộc như đàn cò, sáo... Ông tự phân công cho tất cả những người con từ nhỏ đến lớn đảm nhận công việc trong gia đình."
+    ]
+  },
+  {
+    "id": "Q034",
+    "category": "creative_generation",
+    "question": "Đóng vai một nhà sử học đánh giá bi kịch cải cách thời Tự Đức, hãy viết một đoạn bình luận đối chiếu nghịch lý giữa tầm nhìn của Nguyễn Trường Tộ và thái độ của triều đình Huế giai đoạn 1858–1871.",
+    "ground_truth": "Đoạn bình luận cần nêu đúng: Nguyễn Trường Tộ từng học tiếng Pháp và khoa học thường thức phương Tây từ Giám mục Gauthier (Ngô Gia Hậu) ở Xã Đoài, rồi đi Hương Cảng năm 1859; trong giai đoạn 1861–1871 ông kiên trì gửi hàng loạt bản điều trần (58 bản được tập hợp) đề cập nhiều vấn đề chiến lược ở tầm \"quốc sách\" nhằm duy tân, tự cường. Tuy nhiên, do sự trì trệ bảo thủ, dị ứng với chủ trương duy tân và sự nghi ngờ dai dẳng của triều đình Tự Đức đối với người theo Công giáo, đa số quan chức và sĩ phu không ý thức được sự cấp bách nên Tự Đức đã không quyết tâm thực hiện các đề xuất này.",
+    "source_titles": [
+      "Nguyễn Trường Tộ",
+      "Nhà Nguyễn"
+    ],
+    "evidences": [
+      "Tại đây, ông được Giám mục người Pháp tên là Gauthier (tên Việt là Ngô Gia Hậu, về Xã Đoài nhận nhiệm vụ từ năm 1846) dạy cho học tiếng Pháp và giúp ông có một số hiểu biết về các môn khoa học thường thức của phương Tây.",
+      "Yêu nước nhưng không được giúp nước vượt qua đại họa ngoại xâm; thực sự có tài năng xuất chúng nhưng vấp phải vật cản quá lớn – sự trì trệ bảo thủ, dị ứng với chủ trương duy tân, tự cường của triều đình Tự Đức và sự nghi ngờ dai dẳng của họ với những người tin theo Công giáo.",
+      "Từ thập niên 1850, một nhóm trí thức Việt Nam, tiêu biểu là Nguyễn Trường Tộ, đã nhận ra sự trì trệ của đất nước và yêu cầu học hỏi phương Tây để phát triển công nghiệp – thương mại, cải cách quân sự – ngoại giao, nhưng họ chỉ là thiểu số, còn đa số quan chức triều Nguyễn và giới sĩ phu không ý thức được sự cần thiết của việc cải cách và mở cửa đất nước nên Tự Đức không quyết tâm thực hiện những đề xuất này."
+    ]
+  },
+  {
+    "id": "Q035",
+    "category": "creative_generation",
+    "question": "Hãy viết một kịch bản ngắn dạng tường thuật phát thanh lịch sử tái hiện hai chiến công tiêu biểu chống Pháp ở Nam Bộ của Trương Định và Nguyễn Trung Trực trong thập niên 1860, nêu đúng địa danh và bối cảnh thất thủ/kháng chiến.",
+    "ground_truth": "Kịch bản cần tái hiện chính xác: (1) Sau khi Đại đồn Chí Hòa (25/2/1861) và thành Định Tường (12/4/1861) thất thủ, Nguyễn Trung Trực về Tân An và tổ chức đánh chìm tiểu hạm L'Espérance (Hi Vọng) trên sông vàm Nhật Tảo, sau đó vào sáng 19/6/1868 dẫn quân từ Tà Niên đánh úp đồn Kiên Giang do Trung úy Sauterne chỉ huy; (2) Sau Hòa ước 1862, Trương Định rút về Gò Công lập căn cứ, được tôn làm Bình Tây Đại Nguyên soái cho đến khi bị Huỳnh Công Tấn phản bội dẫn đường cho Pháp đánh úp bản doanh Đám lá tối trời ngày 19/8/1864.",
+    "source_titles": [
+      "Trương Định",
+      "Nguyễn Trung Trực"
+    ],
+    "evidences": [
+      "Sau khi Đại đồn Chí Hòa thất thủ ngày 25 tháng 2 năm 1861, Nguyễn Trung Trực về Tân An. Đến ngày 12 tháng 4 năm 1861, thành Định Tường thất thủ, quân Pháp kiểm soát vùng Mĩ Tho, thường cho những tàu chiến vừa chạy tuần tra vừa làm đồn nổi di động. Một trong số đó là chiếc tiểu hạm L'Espérance (Hi Vọng), án ngữ nơi vàm Nhật Tảo",
+      "vào 4 giờ sáng ngày 19 tháng 6 năm 1868, Nguyễn Trung Trực bất ngờ dẫn quân từ Tà Niên (nay là xã Vĩnh Hòa Hiệp, huyện Châu Thành, tỉnh Kiên Giang) đánh úp đồn Kiên Giang (nay là khu vực UBND tỉnh Kiên Giang), do Trung úy Sauterne chỉ huy.",
+      "Ngày 19 tháng 8 năm 1864, Huỳnh Công Tấn phản bội dẫn đường cho quân Pháp bất ngờ bao vây đánh úp. Bản doanh Đám lá tối trời thất thủ, Trương Định bị trọng thương (gãy xương sống)."
+    ]
+  },
+  {
+    "id": "Q036",
+    "category": "creative_generation",
+    "question": "Hãy soạn một bảng tổng kết dạng ghi chú biên niên (bullet points) cho bảo tàng về số phận nhiều biến động của ba nhân vật: Nguyễn Công Trứ, Lê Văn Duyệt và Phan Thanh Giản trước đánh giá của triều đình và hậu thế.",
+    "ground_truth": "Ghi chú cần bám đúng dữ liệu: (1) Nguyễn Công Trứ làm quan qua 4 đời vua Gia Long, Minh Mạng, Thiệu Trị, Tự Đức; lập công khai hoang và quân sự tới chức thượng thư, tổng đốc nhưng nhiều lần bị giáng 3–4 cấp (1841 bị án trảm giam hậu rồi tha, 1843 bị cách làm lính thú), năm 1848 về hưu ở chức Phủ doãn phủ Thừa Thiên; (2) Lê Văn Duyệt lập đại công dưới thời Gia Long và làm Tổng trấn Gia Định thành, nhưng sau khi mất bị truy xét năm 1835 do liên quan cuộc nổi dậy của con nuôi Lê Văn Khôi, bị tước sắc phong và san bằng mộ, từ thời Thiệu Trị người thân được giảm tha rồi đến thời Tự Đức án cũ được xóa bỏ và truy phục chức hàm; (3) Phan Thanh Giản là tiến sĩ đầu tiên của Nam Kỳ (1826), ký Hòa ước 1862 và tuyệt thực mất năm 1867 khi mất 3 tỉnh miền Tây, đến nay vẫn có nhiều đánh giá trái chiều (từng bị sử gia Trần Huy Liệu chỉ trích năm 1963).",
+    "source_titles": [
+      "Nguyễn Công Trứ",
+      "Lê Văn Duyệt",
+      "Phan Thanh Giản"
+    ],
+    "evidences": [
+      "Ông được thăng thưởng quan tước nhiều lần vì những thành tích, chiến công trong quân sự và kinh tế, tới chức thượng thư, tổng đốc; nhưng cũng nhiều lần bị giáng phạt, nhiều lần giáng liền 3-4 cấp như năm 1841 bị kết án trảm giam hậu rồi lại được tha, năm 1843 còn bị cách tuột làm lính thú,...",
+      "Sau khi Lê Văn Duyệt mất, Minh Mạng giải thể Gia Định thành và chia địa bàn này thành sáu tỉnh. Năm 1833, người con nuôi Lê Văn Khôi nổi dậy chống triều đình. Sau khi cuộc nổi dậy bị dập tắt năm 1835, triều đình truy xét, nghị án Lê Văn Duyệt và san bằng mộ ông. Từ thời Thiệu Trị, những người thân bị liên lụy bắt đầu được giảm tha; dưới triều Tự Đức, án cũ của ông được xóa bỏ, con cháu được sửa mộ và nối việc thờ tự.",
+      "Vai trò và trách nhiệm của ông trong các sự kiện này vẫn còn được đánh giá khác nhau.",
+      "Năm 1963, hành động giao nộp ba tỉnh miền Tây của ông đã bị sử gia Trần Huy Liệu đem ra chỉ trích, và ông bị kết tội là kẻ bán nước."
+    ]
+  },
+  {
+    "id": "Q071",
+    "category": "creative_generation",
+    "question": "Hãy viết một đoạn văn ngắn (khoảng 150 từ) cho sách giáo khoa lịch sử tóm lược sự chuyển tiếp giữa Võ Tánh – Ngô Tùng Châu ở thành Quy Nhơn với chiến thắng Phú Xuân năm 1801 của Nguyễn Ánh.",
+    "ground_truth": "Đoạn văn cần nêu đúng: Trong giai đoạn quyết định cuộc chiến với Tây Sơn (1800–1802), hai danh tướng Tây Sơn là Trần Quang Diệu và Vũ Văn Dũng vây chặt thành Quy Nhơn (Bình Định). Dù Nguyễn Ánh nhắn Võ Tánh mở đường máu thoát ra, Võ Tánh cùng Ngô Tùng Châu vẫn quyết tâm tử thủ suốt hơn một năm để cầm chân tinh binh Tây Sơn. Nhờ vậy, tháng 5 năm 1801 Nguyễn Ánh đưa chủ lực vượt biển đánh chiếm được kinh đô Phú Xuân. Đầu năm 1802 khi thành Quy Nhơn thất thủ, Võ Tánh và Ngô Tùng Châu đều tự vẫn để xin tha mạng cho binh sĩ, mở đường cho việc thống nhất đất nước và lập ra nhà Nguyễn.",
+    "source_titles": [
+      "Nhà Nguyễn",
+      "Võ Tánh",
+      "Ngô Tùng Châu"
+    ],
+    "evidences": [
+      "Thấy thế Tây Sơn vây Quy Nhơn còn mạnh, Nguyễn Ánh cho người lẻn mang thư đến bảo tướng quân Nguyễn giữ thành là Võ Tánh mở đường máu mà trốn ra nhưng Võ Tánh quyết tử thủ để tạo điều kiện cho Nguyễn Ánh đánh Phú Xuân, việc này khiến thời gian hai danh tướng Tây Sơn bị cầm chân lên hơn một năm.",
+      "Đầu năm 1802, Tây Sơn mới chiếm lại thành Quy Nhơn, Võ Tánh tự vẫn để xin tha mạng cho binh sĩ.",
+      "Cùng với Võ Tánh, ông đã ra sức cố thủ thành Bình Định trong nhiều tháng dài, cầm chân được đội quân hùng mạnh của nhà Tây Sơn, tạo cơ hội cho chúa Nguyễn vượt biển đánh lấy được kinh đô Phú Xuân, hoàn thành công cuộc thống nhất Việt Nam."
+    ]
+  },
+  {
+    "id": "Q072",
+    "category": "creative_generation",
+    "question": "Đóng vai biên tập viên bảo tàng lịch sử, hãy viết một đoạn giới thiệu (khoảng 150 từ) đặt cạnh bảng đồ họa về cuộc đời Hoàng thái hậu Từ Dụ (1810–1901) gắn với các triều vua nhà Nguyễn và di sản tên gọi ngày nay.",
+    "ground_truth": "Đoạn giới thiệu cần nêu chính xác: Nghi Thiên Chương Hoàng hậu (1810–1901), thường gọi là Từ Dụ Thái hậu, là phi tần của vua Thiệu Trị và thân mẫu vua Tự Đức. Bà trở thành Hoàng thái hậu từ năm 1847 dưới triều Tự Đức và là biểu tượng của triều đình Huế suốt hơn nửa thế kỷ cho đến khi băng hà năm 1901 dưới thời Thành Thái. Trong biến cố năm 1883, hai phụ chính Nguyễn Văn Tường và Tôn Thất Thuyết từng vào tâu với bà để lập vua Kiến Phúc thay vua Hiệp Hòa. Ngày nay, danh hiệu của bà được đặt cho bệnh viện phụ sản lớn nhất tại TP.HCM là Bệnh viện Từ Dũ.",
+    "source_titles": [
+      "Từ Dụ",
+      "Hiệp Hòa"
+    ],
+    "evidences": [
+      "Nghi Thiên Chương Hoàng hậu (chữ Hán: 儀天章皇后; 20 tháng 6 năm 1810 - 22 tháng 5 năm 1901) thường gọi Từ Dụ Thái hậu (慈裕太后), là phi tần của Hoàng đế Thiệu Trị, thân mẫu của Hoàng đế Tự Đức trong lịch sử Việt Nam.",
+      "Bà là biểu tượng triều đình tại kinh thành Huế từ lúc trở thành Hoàng thái hậu dưới triều vua Tự Đức năm 1847 cho đến khi băng hà vào năm 1901 dưới thời Thành Thái.",
+      "Danh hiệu của bà được đặt cho bệnh viện phụ sản lớn nhất ở Thành phố Hồ Chí Minh là Bệnh viện Từ Dũ."
+    ]
+  },
+  {
+    "id": "Q073",
+    "category": "creative_generation",
+    "question": "Hãy soạn một bản tóm tắt ngắn dạng hồ sơ nhân vật đối chiếu hai lãnh tụ khởi nghĩa nông dân – Cần Vương ở Bắc Bộ là Nguyễn Thiện Thuật (Bãi Sậy) và Hoàng Hoa Thám (Yên Thế).",
+    "ground_truth": "Hồ sơ đối chiếu cần nêu đúng: (1) Nguyễn Thiện Thuật (1844–1926, tự Mạnh Hiếu, còn gọi Tán Thuật) quê Đường Hào (Hưng Yên), từng rút lên Tuyên Quang phối hợp với Nguyễn Quang Bích giữ thành rồi lên Lạng Sơn (1885) trước khi sang Long Châu (Trung Quốc) chuẩn bị lực lượng cho Khởi nghĩa Bãi Sậy (1883–1892) đánh phá vùng Thanh Trì, Thường Tín, Hải Dương; (2) Hoàng Hoa Thám (Đề Thám) lãnh đạo Khởi nghĩa Yên Thế chống Pháp tại vùng Yên Thế Thượng và Thái Nguyên, từng đánh thắng ở Cao Thượng (11/1890) và đánh bại 3 đợt tấn công của Pháp vào Hố Chuối (12/1890), kéo dài đến năm 1913 mới bị dập tắt.",
+    "source_titles": [
+      "Nguyễn Thiện Thuật",
+      "Khởi nghĩa Bãi Sậy",
+      "Khởi nghĩa Yên Thế",
+      "Phong trào Đông Du"
+    ],
+    "evidences": [
+      "Nguyễn Thiện Thuật (23 tháng 3 năm 1844 – 25 tháng 5 năm 1926), tên tự là Mạnh Hiếu, còn gọi là Tán Thuật (do từng giữ chức Tán tương), lãnh tụ cuộc khởi nghĩa Bãi Sậy, một trong các cuộc khởi nghĩa của phong trào Cần Vương chống Pháp cuối thế kỷ 19.",
+      "Tháng 9 năm 1885 nghĩa quân vượt sông Hồng sang đánh phá các huyện Thanh Trì, Thường Tín, Phú Xuyên, Ứng Hòa. Đêm 28 rạng ngày 29 tháng 9, quân Bãi Sậy tấn công thành Hải Dương, quân Pháp phải điều hai pháo hạm tuần tiễu trên sông Thái Bình để bảo vệ.",
+      "Tháng 11-1890, nghĩa quân Đề Thám đã giành thắng lợi trong trận chống càn ở Cao Thượng. Từ đầu đến cuối tháng 12-1890, ba lần quân Pháp tấn công vào Hố Chuối, nhưng cả ba lần chúng đều bị nghĩa quân Đề Thám đánh bại.",
+      "Cuộc khởi nghĩa Yên Thế của Đề Thám chỉ còn hoạt động ở diện hẹp (bị dập tắt vào năm 1913)."
+    ]
+  },
+  {
+    "id": "Q074",
+    "category": "creative_generation",
+    "question": "Giả sử bạn viết bài phát biểu kỷ niệm ngày 17/5/1916 tại Huế, hãy soạn đoạn tưởng niệm hai nhà yêu nước Thái Phiên và Trần Cao Vân gắn với cuộc vận động khởi nghĩa của vua Duy Tân.",
+    "ground_truth": "Đoạn tưởng niệm cần nêu chính xác: Từ năm 1914, Thái Phiên cùng Lê Ngung họp các nhà yêu nước tại Đà Nẵng, rồi cùng Trần Cao Vân nhiều lần cử người sang Trung Quốc, Xiêm La liên hệ theo chủ trương Việt Nam Quang Phục Hội (chuyển từ Duy Tân hội của Phan Bội Châu). Hai ông đã bí mật liên lạc với vua Duy Tân để chuẩn bị khởi nghĩa chống Pháp tại Trung Kỳ năm 1916. Khi kế hoạch bại lộ, vua Duy Tân bị bắt (6/5/1916) và đày ra đảo Réunion, còn Thái Phiên và Trần Cao Vân (cùng Nguyễn Quang Siêu, Tôn Thất Đề...) bị xử chém ngày 17/5/1916 tại cống Chém (An Hòa, Huế) và chôn chung một hố.",
+    "source_titles": [
+      "Thái Phiên",
+      "Trần Cao Vân",
+      "Duy Tân"
+    ],
+    "evidences": [
+      "Năm 1914, Thái Phiên cùng Lê Ngung tổ chức một cuộc họp các nhà yêu nước tại thành phố Đà Nẵng, Trung Kỳ. Thái Phiên và Trần Cao Vân nhiều lần cử người sang Trung Quốc, Xiêm La để đặt kế hoạch phối hợp.",
+      "Ngày 17 - 5 - 1916, cùng với hai chiến hữu của mình là Nguyễn Quang Siêu, Tôn Thất Đề và một số người khác, ông bị thực dân Pháp và Nam triều xử chém tại cống Chém (An Hòa, thành phố Huế), chôn lấp cùng một hố với Trần Cao Vân.",
+      "Tuy nhiên, dự định bại lộ và Duy Tân bị bắt ngày 6 tháng 5 và đến ngày 3 tháng 11 năm 1916 ông bị đem an trí trên đảo Réunion ở Ấn Độ Dương."
+    ]
+  },
+  {
+    "id": "Q075",
+    "category": "creative_generation",
+    "question": "Hãy viết một đoạn thuyết minh ngắn cho phim tài liệu về hai bước ngoặt lớn của Hà Nội và triều Nguyễn: trận Cầu Giấy (1873 & 1883) và trận đóng cửa Đông Kinh Nghĩa Thục (1907–1908).",
+    "ground_truth": "Đoạn thuyết minh cần bám sát dữ liệu: Tại Cầu Giấy (lộ Phủ Hoài), Quân Cờ Đen hai lần giáng đòn mạnh vào quân Pháp trong hai chiến dịch xâm lược Bắc Kỳ (1873 và 1883), tiêu diệt cả Francis Garnier lẫn Henri Rivière. Hơn hai thập kỷ sau, khi cả nước rơi vào ách Pháp thuộc, sĩ phu yêu nước tại Hà Nội lập ra Đông Kinh Nghĩa Thục để truyền bá tư tưởng duy tân; nhưng đến tháng 11/1907 trường bị buộc giải tán và sau các sự kiện năm 1908, Pháp thẳng tay bắt giáo viên, đóng cửa Đăng Cổ Tùng Báo; tên phong trào sau này được đặt cho một quảng trường tại Hà Nội.",
+    "source_titles": [
+      "Trận Cầu Giấy (1873)",
+      "Trận Cầu Giấy (1883)",
+      "Đông Kinh Nghĩa Thục"
+    ],
+    "evidences": [
+      "Khoảng 500, 600 quân Cờ đen xuất hiện, đứng đầy trên đường lộ Phủ Hoài. Cách xa ở phía sau nhóm quân Cờ đen là quan binh triều đình Huế.",
+      "Đến 9 giờ 30 thì tàn quân Pháp rút về tới thành Hà Nội trong sự truy đuổi ráo riết của quân Cờ Đen.",
+      "vào tháng 11 năm 1907 trường bị chính quyền thực dân buộc phải giải tán và đầu năm 1908, ra lệnh cấm việc hội họp diễn thuyết ở miền Trung.",
+      "Tên của phong trào sau này được đặt tên cho một quảng trường tại Hà Nội."
+    ]
+  },
+  {
+    "id": "Q076",
+    "category": "creative_generation",
+    "question": "Hãy soạn một bảng ghi chú ngắn giới thiệu về sự chuyển dịch từ 'Đại Nam' của nhà Nguyễn sang cấu trúc 'Liên bang Đông Dương' (Đông Pháp) dưới thời Pháp thuộc.",
+    "ground_truth": "Ghi chú cần nêu đúng: Sau Hòa ước Giáp Thân (6/6/1884), Việt Nam bị chia cắt làm 3 xứ với 3 chế độ cai trị riêng (thuộc địa Nam Kỳ, bảo hộ Bắc Kỳ và Trung Kỳ), mở đầu thời kỳ Pháp thuộc hoàn toàn. Tiếp đó, thực dân Pháp gom cả 3 xứ Việt Nam cùng Cao Miên (Campuchia), Ai Lao (Lào) và nhượng địa Quảng Châu Loan vào Liên bang Đông Dương (tiếng Pháp: Union indochinoise, gọi tắt Đông Pháp); đến giai đoạn 1947–1954 đổi tên thành Liên đoàn Đông Dương (Fédération indochinoise).",
+    "source_titles": [
+      "Hòa ước Giáp Thân (1884)",
+      "Pháp thuộc",
+      "Liên bang Đông Dương"
+    ],
+    "evidences": [
+      "Chia nước Việt Nam ra làm ba xứ: Bắc Kỳ (Tonkin), Trung Kỳ (Annam), Nam Kỳ (Cochinchine) dưới ba chế độ khác nhau; mỗi kỳ có một chế độ cai trị riêng như là ba nước riêng biệt.",
+      "Hòa ước Giáp Thân (1884), ký kết giữa nhà Nguyễn và Pháp, mở đầu thời Pháp thuộc hoàn toàn của Việt Nam.",
+      "Cao Miên (Campuchia), Ai Lao cũng chịu sự cai trị của Pháp, và nhượng địa Quảng Châu Loan tiếp theo bị gom vào Liên bang Đông Dương.",
+      "Trong giai đoạn 1947-1954, Union indochinoise (Liên bang Đông Dương trong tiếng Pháp) được đổi tên thành Fédération indochinoise (Liên đoàn Đông Dương)."
+    ]
+  }
+]

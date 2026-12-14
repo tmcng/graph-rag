@@ -1,0 +1,296 @@
+[
+  {
+    "id": "Q001",
+    "category": "fact_retrieval",
+    "question": "Trong bộ Hoàng Việt luật lệ (Luật Gia Long), tổng cộng có bao nhiêu điều luật, chia làm mấy chương và riêng chương Hình luật chiếm bao nhiêu điều?",
+    "ground_truth": "Bộ luật Gia Long gồm 398 điều, chia làm 7 chương (chép trong 22 cuốn), trong đó chương Hình luật chiếm 166 điều.",
+    "source_titles": [
+      "Nhà Nguyễn"
+    ],
+    "evidences": [
+      "Bộ luật Gia Long gồm 398 điều chia làm 7 chương và chép trong một bộ sách gồm 22 cuốn, được in phát ra khắp mọi nơi.",
+      "Chương \"Hình luật\" chiếm tỉ lệ lớn, đến 166 điều trong khi những chương khác như \"Hộ luật\" chỉ có 66 điều còn \"Công luật\" chỉ có 10 điều."
+    ]
+  },
+  {
+    "id": "Q002",
+    "category": "fact_retrieval",
+    "question": "Theo Việt Nam sử lược được trích dẫn trong bài về vua Minh Mạng, mỗi vệ quân kỵ binh gồm bao nhiêu đội, bao nhiêu người mỗi đội và được trang bị những vũ khí gì?",
+    "ground_truth": "Mỗi doanh có 5 vệ, mỗi vệ có 10 đội, mỗi đội có 50 người; vũ khí của mỗi vệ gồm 2 khẩu thần công, 200 khẩu điểu thương và 21 ngọn cờ.",
+    "source_titles": [
+      "Minh Mạng"
+    ],
+    "evidences": [
+      "Mỗi doanh có 5 vệ, mỗi vệ có 10 đội, mỗi đội có 50 người, có đội trưởng và suất đội cai quản. Vũ khí của mỗi vệ gồm 2 khẩu thần công, 200 khẩu điểu thương và 21 ngọn cờ."
+    ]
+  },
+  {
+    "id": "Q003",
+    "category": "fact_retrieval",
+    "question": "Vì sao trong trận cửa biển Đà Nẵng năm 1847, triều đình vua Thiệu Trị lại ra lệnh cấm tàu của nước Phật Lan Tây cập cảng nhưng không cấm tàu của nước Phú Lãng Sa?",
+    "ground_truth": "Vì triều đình nhà Nguyễn lúc đó không biết nước Phật Lan Tây thực chất là nước Pháp, trước đó chỉ biết nước Pháp qua tên gọi Phú Lãng Sa.",
+    "source_titles": [
+      "Thiệu Trị"
+    ],
+    "evidences": [
+      "Đáng lưu ý, triều đình nhà Nguyễn không biết nước Phật Lan Tây là nước nào. Nước Pháp từ trước đến giờ chỉ được hiểu là nước Phú Lãng Sa. Do đó, bên cạnh việc ra lệnh tiếp tục cấm đạo Thiên chúa, triều đình cũng cấm tàu của nước Phật Lan Tây cập cảng (các nước Tây dương khác, kể cả Phú Lãng Sa, không bị ảnh hưởng)."
+    ]
+  },
+  {
+    "id": "Q004",
+    "category": "fact_retrieval",
+    "question": "Vì lý do gì bộ sử Đại Nam thật lục lại bị đổi chữ và đọc thành Đại Nam thực lục dưới triều vua Thiệu Trị?",
+    "ground_truth": "Vì chữ \"實\" (thật) kỵ húy với tên chính thất của vua Minh Mạng là Tá Thiên Hoàng hậu (Hồ Thị Hoa), thân mẫu của vua Thiệu Trị, nên bị đổi thành chữ \"寔\" và đọc là \"thực\".",
+    "source_titles": [
+      "Đại Nam thực lục"
+    ],
+    "evidences": [
+      "Ban đầu, bộ sách mang tên \"Đại Nam thật lục\" (chữ Hán: 大南實錄). Tới đời vua Thiệu Trị, chữ \"實\" bị đổi thành \"寔\", và đọc là \"thực\", vì chữ \"實\" kỵ húy với tên của chính thất của vua Minh Mạng là Tá Thiên Hoàng hậu, thân mẫu của vua Thiệu Trị."
+    ]
+  },
+  {
+    "id": "Q005",
+    "category": "fact_retrieval",
+    "question": "Dưới triều vua Tự Đức vào tháng 10 năm 1857, công trình nào được xây thêm ở phía sau tòa nhà chính của Quốc sử quán và nhằm mục đích gì?",
+    "ground_truth": "Vua Tự Đức cho xây thêm Tàng bản đường nằm phía sau tòa nhà chính để chứa các tài liệu biên soạn và in ấn.",
+    "source_titles": [
+      "Quốc sử quán (nhà Nguyễn)"
+    ],
+    "evidences": [
+      "Tháng 10 năm 1857, vua Tự Đức cho xây thêm Tàng bản đường nằm ở phía sau tòa nhà chính để đáp ứng nhu cầu chứa các tài liệu biên soạn và in ấn."
+    ]
+  },
+  {
+    "id": "Q006",
+    "category": "fact_retrieval",
+    "question": "Theo bài về Quần thể di tích Cố đô Huế, lăng của vị vua nào là lăng duy nhất quay mặt về hướng Tây Bắc và ban đầu lăng Tự Đức có tên gọi là gì trước khi đổi thành Khiêm Cung?",
+    "ground_truth": "Lăng Thiệu Trị (Xương Lăng) là lăng duy nhất quay mặt về hướng Tây Bắc; còn lăng Tự Đức lúc mới xây dựng có tên là Vạn Niên Cơ trước khi đổi thành Khiêm Cung sau cuộc nổi loạn Chày Vôi.",
+    "source_titles": [
+      "Quần thể di tích Cố đô Huế"
+    ],
+    "evidences": [
+      "Đây là lăng duy nhất quay mặt về hướng Tây Bắc, một hướng ít được dùng trong kiến trúc cung điện và lăng tẩm thời Nguyễn.",
+      "Lúc mới xây dựng, lăng có tên là Vạn Niên Cơ, sau cuộc nổi loạn Chày Vôi, Tự Đức bèn đổi tên thành Khiêm Cung."
+    ]
+  },
+  {
+    "id": "Q007",
+    "category": "fact_retrieval",
+    "question": "Hoàng thành Huế có kích thước mặt bằng, chiều cao tường thành và 4 cửa ra vào ở bốn hướng như thế nào?",
+    "ground_truth": "Hoàng thành có mặt bằng gần vuông mỗi bề khoảng 600 mét, tường gạch cao 4m, dày 1m; có 4 cửa: Ngọ Môn (phía Nam), Hiển Nhơn (phía Đông), Chương Đức (phía Tây) và Hòa Bình (phía Bắc).",
+    "source_titles": [
+      "Hoàng thành Huế"
+    ],
+    "evidences": [
+      "Hoàng thành có mặt bằng gần vuông, mỗi bề khoảng 600 mét, xây bằng gạch, cao 4m, dày 1m, xung quanh có hào bảo vệ, có 4 cửa để ra vào: Cửa chính (phía Nam) là Ngọ Môn, phía Đông có cửa Hiển Nhơn, phía Tây có cửa Chương Đức, phía Bắc có cửa Hòa Bình."
+    ]
+  },
+  {
+    "id": "Q008",
+    "category": "fact_retrieval",
+    "question": "Theo Hòa ước Nhâm Tuất năm 1862, ngoài việc nhượng ba tỉnh miền Đông Nam Kỳ và Côn Đảo, triều đình Huế phải bồi thường chiến phí bao nhiêu và trả trong thời hạn mấy năm?",
+    "ground_truth": "Triều đình Huế phải bồi thường chiến phí lên đến 4 triệu franc Pháp (tương đương 2.880.000 lạng bạc) trong vòng 10 năm theo điều 8 của hòa ước.",
+    "source_titles": [
+      "Hòa ước Nhâm Tuất (1862)"
+    ],
+    "evidences": [
+      "Hiệp ước Nhâm Tuất (1862) gồm 12 điều, hai nội dung quan trọng và nặng nề nhất là triều đình Huế phải nhượng cho Pháp ba tỉnh miền Đông Nam kỳ và Côn Đảo với tất cả chủ quyền (điều 3), và bồi thường chiến phí với số tiền lên đến 4 triệu franc Pháp (tương đương 2.880.000 lạng bạc) trong vòng 10 năm (điều 8)."
+    ]
+  },
+  {
+    "id": "Q009",
+    "category": "fact_retrieval",
+    "question": "Trong trận đánh chìm tàu L'Espérance tại vàm Nhật Tảo, nghĩa quân của Nguyễn Trung Trực đã tiêu diệt được bao nhiêu quân địch và có bao nhiêu người phía địch trốn thoát?",
+    "ground_truth": "Quân của Nguyễn Trung Trực diệt 17 lính và 20 cộng sự người Việt; chỉ có 8 người phía địch trốn thoát (gồm 2 lính Pháp và 6 lính Tagal / Ma Ní).",
+    "source_titles": [
+      "Nguyễn Trung Trực"
+    ],
+    "evidences": [
+      "Trận này quân của Nguyễn Trung Trực đã diệt 17 lính và 20 cộng sự người Việt, chỉ có tám người trốn thoát (2 lính Pháp và 6 lính Tagal, tức lính đánh thuê Philippines, cũng còn gọi là lính Ma Ní) (bên ta có 4 chiến sĩ hy sinh được triều đình truy tặng và làng Nhật Tảo được trợ cấp vì bị quân địch đốt cháy)."
+    ]
+  },
+  {
+    "id": "Q010",
+    "category": "fact_retrieval",
+    "question": "Cao Thắng đã khắc phục hạn chế của mẫu súng nhồi thuốc đầu nòng ban đầu và chế tạo súng trường kiểu Pháp cho nghĩa quân Hương Khê bằng cách nào?",
+    "ground_truth": "Nghĩa quân phục kích một toán lính áp tải bạc ở đồn Phố Châu, thu được 17 khẩu súng trường Pháp và hơn 600 viên đạn; từ mẫu súng thu được đó, Cao Thắng tập trung thợ rèn giỏi nghiên cứu và rèn đúc theo mẫu (khoảng 500 khẩu kiểu súng Pháp năm 1874).",
+    "source_titles": [
+      "Cao Thắng"
+    ],
+    "evidences": [
+      "Một hôm, nghĩa quân phục kích, tiêu diệt một toán lính gồm hai viên quan Pháp và 15 lính nguỵ Việt mang súng áp tải một hòm bạc để phát lương cho lính đóng ở đồn Phố Châu. Thu được 17 khẩu súng trường, hơn 600 viên đạn và mấy nghìn đồng bạc. Có súng Pháp, Cao Thắng đã tập trung những thợ rèn giỏi nghiên cứu và rèn đúc theo mẫu."
+    ]
+  },
+  {
+    "id": "Q011",
+    "category": "fact_retrieval",
+    "question": "Lễ đăng quang của vua Thành Thái năm 1889 có điểm gì khác biệt lớn so với các đời vua trước về bảo ấn và di chiếu?",
+    "ground_truth": "Lễ đăng quang của vua Thành Thái không có Truyền quốc bảo tỷ ấn ngọc (do vua Hàm Nghi mang theo khi rời Huế và đánh mất tại Quảng Bình) và cũng không có di chiếu truyền ngôi.",
+    "source_titles": [
+      "Thành Thái"
+    ],
+    "evidences": [
+      "Triều Thành Thái khác các triều trước ở chỗ lễ đǎng quang không có Truyền quốc bảo tỷ ấn ngọc. Lúc trước, khi rời khỏi Kinh thành Huế, vua Hàm Nghi đã mang theo và đánh mất tại tỉnh Quảng Bình. Cho nên lúc tại vị vua Đồng Khánh đã phải dùng một ấn ngọc khác. Ngoài ra, di chiếu cũng không có."
+    ]
+  },
+  {
+    "id": "Q012",
+    "category": "fact_retrieval",
+    "question": "Trong giai đoạn 1861–1871, Linh mục Trương Bá Cần đã tập hợp được bao nhiêu bản điều trần của Nguyễn Trường Tộ gửi lên vua Tự Đức và triều đình Huế?",
+    "ground_truth": "Linh mục Trương Bá Cần đã tập hợp được 58 bản điều trần của Nguyễn Trường Tộ và công bố trong tập 'Nguyễn Trường Tộ – con người và di thảo'.",
+    "source_titles": [
+      "Nguyễn Trường Tộ"
+    ],
+    "evidences": [
+      "Trong vòng 10 năm (1861 – 1871), Nguyễn Trường Tộ liên tục gửi đến vua Tự Đức và triều đình Huế rất nhiều bản điều trần. Riêng Linh mục Trương Bá Cần đã tập hợp được 58 bản và công bố trong tập Nguyễn Trường Tộ – con người và di thảo."
+    ]
+  },
+  {
+    "id": "Q041",
+    "category": "fact_retrieval",
+    "question": "Trước khi theo chúa Nguyễn Phúc Ánh năm 1788, Võ Tánh cùng anh là Võ Nhàn đã lập nghĩa quân tên gì tại Vườn Trầu (Hóc Môn) và đắp thành nào ở Gò Công?",
+    "ground_truth": "Ông lập Nghĩa quân Kiến Hòa (Kiến Hòa Đạo), giương cờ Khổng Tước Nguyên Võ rồi kéo quân chiếm giữ vùng Gò Công và đắp thành Vạn Thắng để chống Tây Sơn.",
+    "source_titles": [
+      "Võ Tánh"
+    ],
+    "evidences": [
+      "Vì không chịu thần phục nhà Tây Sơn, từ năm 1783 đến năm 1788, ông cùng với người anh là Võ Nhàn tập hợp lực lượng nổi dậy tại thôn Vườn Trầu (Hóc Môn), tự xưng là Nghĩa quân Kiến Hòa (sử gọi là Kiến Hòa Đạo), giương ngọn cờ Khổng Tước Nguyên Võ (Khổng Tước Nguyên là tên chữ của Gò Công), rồi kéo quân chiếm giữ cả vùng Gò Công, đắp thành Vạn Thắng để chiến đấu chống Tây Sơn."
+    ]
+  },
+  {
+    "id": "Q042",
+    "category": "fact_retrieval",
+    "question": "Khi theo học thầy Võ Trường Toản tại Hòa Hưng, Trịnh Hoài Đức có hai người bạn học nổi tiếng nào về sau cũng trở thành công thần của nhà Nguyễn?",
+    "ground_truth": "Hai người bạn học đó là Ngô Tùng Châu và Lê Quang Định.",
+    "source_titles": [
+      "Trịnh Hoài Đức"
+    ],
+    "evidences": [
+      "Trong số bạn học của ông lúc bấy giờ, có Ngô Tùng Châu và Lê Quang Định, về sau cũng đều là công thần của nhà Nguyễn."
+    ]
+  },
+  {
+    "id": "Q043",
+    "category": "fact_retrieval",
+    "question": "Năm 1832, Trương Minh Giảng cùng Thượng thư bộ Lễ Phan Huy Thực biên soạn bộ sử nào và giữ chức vụ gì tại Quốc sử quán?",
+    "ground_truth": "Năm 1832, ông cùng Phan Huy Thực biên soạn bộ Liệt Thánh Thực Lục và giữ chức Tổng tài Quốc sử quán, chủ trì việc biên soạn bộ Đại Nam thực lục chính biên.",
+    "source_titles": [
+      "Trương Minh Giảng"
+    ],
+    "evidences": [
+      "Năm 1832, ông cùng với Thượng thư bộ Lễ Phan Huy Thực biên soạn bộ Liệt Thánh Thực Lục. Cũng thời gian này, ông giữ chức Tổng tài Quốc sử quán, chủ trì việc biên soạn bộ Đại Nam thực lục chính biên."
+    ]
+  },
+  {
+    "id": "Q044",
+    "category": "fact_retrieval",
+    "question": "Cuộc khởi nghĩa nông dân do Phan Bá Vành lãnh đạo nổ ra vào thời gian nào và diễn ra trên địa bàn những tỉnh thành nào thuộc Đồng bằng sông Hồng?",
+    "ground_truth": "Khởi nghĩa nổ ra vào tháng 2 năm Bính Tuất 1826 tại Đồng bằng sông Hồng, thuộc địa bàn các tỉnh Hải Dương, Thái Bình, Hải Phòng và Nam Định ngày nay.",
+    "source_titles": [
+      "Phan Bá Vành"
+    ],
+    "evidences": [
+      "Vào tháng 2 năm Bính Tuất 1826, Phan Bá Vành nổi dậy tại Đồng bằng sông Hồng thuộc các tỉnh Hải Dương,tỉnh Thái Bình,Thành phố Hải Phòng và tỉnh Nam Định ngày nay."
+    ]
+  },
+  {
+    "id": "Q045",
+    "category": "fact_retrieval",
+    "question": "Hòa ước Giáp Thân (Hòa ước Patenôtre) ngày 6/6/1884 gồm bao nhiêu điều khoản và những ai là đại diện ký kết của hai phía nhà Nguyễn và Pháp?",
+    "ground_truth": "Hòa ước Giáp Thân 1884 gồm 19 điều khoản; đại diện nhà Nguyễn là Phạm Thận Duật (Toàn quyền đại thần), Tôn Thất Phan (Phó Toàn quyền đại thần), Nguyễn Văn Tường (Phụ chính đại thần), còn đại diện Pháp là Jules Patenôtre (Sứ thần Cộng hòa Pháp).",
+    "source_titles": [
+      "Hòa ước Giáp Thân (1884)"
+    ],
+    "evidences": [
+      "Hòa ước Giáp Thân 1884 hay còn có tên là Hòa ước Patenôtre (phiên âm: Hòa ước Pa-tơ-nốt), là hòa ước cuối cùng nhà Nguyễn ký với thực dân Pháp vào ngày 6 tháng 6 năm 1884 tại kinh đô Huế gồm có 19 điều khoản. Đại diện nhà Nguyễn là Phạm Thận Duật - Toàn quyền đại thần, Tôn Thất Phan - Phó Toàn quyền đại thần, Nguyễn Văn Tường - Phụ chính đại thần và đại diện của Pháp là Jules Patenôtre - Sứ thần Cộng hoà Pháp."
+    ]
+  },
+  {
+    "id": "Q046",
+    "category": "fact_retrieval",
+    "question": "Sau khi Francis Garnier tử trận cuối năm 1873, chính phủ Pháp đã cử ai đi thu hồi các thành mà Garnier chiếm trái phép ở Bắc Kỳ để đưa quân về Sài Gòn?",
+    "ground_truth": "Chính phủ Pháp cử trung úy Paul Philastre đi đuổi người của Garnier khỏi các thành mà họ chiếm đóng và đưa họ trở về Sài Gòn vào tháng 2 năm 1874.",
+    "source_titles": [
+      "Quân Cờ Đen"
+    ],
+    "evidences": [
+      "Tuy nhiên, chính phủ Pháp không chấp thuận cuộc chinh phạt trái phép, trung úy Paul Philastre được cử đi đuổi người của Garnier khỏi các thành mà họ chiếm đóng và đưa họ trở về Sài Gòn vào tháng 2 năm 1874."
+    ]
+  },
+  {
+    "id": "Q047",
+    "category": "fact_retrieval",
+    "question": "Lãnh tụ khởi nghĩa Bãi Sậy Nguyễn Thiện Thuật còn có tên tự và tên gọi khác là gì, và quê ông ở đâu?",
+    "ground_truth": "Nguyễn Thiện Thuật có tên tự là Mạnh Hiếu, còn gọi là Tán Thuật (do từng giữ chức Tán tương); ông quê ở làng Xuân Dục, huyện Đường Hào (nay là làng Xuân Đào, phường Đường Hào, tỉnh Hưng Yên).",
+    "source_titles": [
+      "Nguyễn Thiện Thuật"
+    ],
+    "evidences": [
+      "Nguyễn Thiện Thuật (23 tháng 3 năm 1844 – 25 tháng 5 năm 1926), tên tự là Mạnh Hiếu, còn gọi là Tán Thuật (do từng giữ chức Tán tương), lãnh tụ cuộc khởi nghĩa Bãi Sậy, một trong các cuộc khởi nghĩa của phong trào Cần Vương chống Pháp cuối thế kỷ 19.",
+      "Nguyễn Thiện Thuật sinh năm Giáp Thìn (1844), quê làng Xuân Dục huyện Đường Hào (nay là làng Xuân Đào, phường Đường Hào, tỉnh Hưng Yên), là con cả của một gia đình nhà nho nghèo, thuộc dòng họ hậu duệ của Nguyễn Trãi."
+    ]
+  },
+  {
+    "id": "Q048",
+    "category": "fact_retrieval",
+    "question": "Trước khi lãnh đạo khởi nghĩa chống Pháp ở vùng Tây Bắc, Nguyễn Quang Bích từng đỗ học vị gì vào năm 1869 dưới thời Tự Đức và giữ chức vụ gì tại Quốc tử giám Huế?",
+    "ground_truth": "Năm Kỷ Tỵ (1869) thời Tự Đức, Nguyễn Quang Bích đỗ Đệ nhị giáp tiến sĩ đình nguyên (Hoàng giáp) và từng giữ chức Tế tửu Quốc tử giám Huế.",
+    "source_titles": [
+      "Nguyễn Quang Bích"
+    ],
+    "evidences": [
+      "Năm Kỷ Tỵ (1869), thời Tự Đức, ông đỗ Đệ nhị giáp tiến sĩ đình nguyên (tức Hoàng giáp). Sau đó ông được cử làm Tri phủ tại phủ Lâm Thao (tỉnh Phú Thọ ngày nay), rồi Tri phủ Diên Khánh (tỉnh Khánh Hòa ngày nay) và lần lượt làm Án sát tỉnh Sơn Tây, Tế tửu Quốc tử giám Huế, Án sát tỉnh Bình Định."
+    ]
+  },
+  {
+    "id": "Q049",
+    "category": "fact_retrieval",
+    "question": "Hưởng ứng dụ Cần Vương tháng 7 năm 1885, Tống Duy Tân được vua Hàm Nghi phong chức gì và sau đó ông lãnh đạo cuộc khởi nghĩa nào?",
+    "ground_truth": "Tống Duy Tân được vua Hàm Nghi phong làm Chánh sứ sơn phòng Thanh Hóa, tham gia xây dựng chiến khu Ba Đình và sau đó là thủ lĩnh cuộc khởi nghĩa Hùng Lĩnh (1887–1892).",
+    "source_titles": [
+      "Tống Duy Tân"
+    ],
+    "evidences": [
+      "Tống Duy Tân (chữ Hán: 宋維新; 1837 - 1892) là thủ lĩnh cuộc khởi nghĩa Hùng Lĩnh (1887 - 1892) trong lịch sử Việt Nam.",
+      "Tháng 7 năm 1885, hưởng ứng dụ Cần Vương, Tống Duy Tân được vua Hàm Nghi phong làm Chánh sứ sơn phòng Thanh Hóa. Sau đó, ông tham gia xây dựng chiến khu Ba Đình."
+    ]
+  },
+  {
+    "id": "Q050",
+    "category": "fact_retrieval",
+    "question": "Trong Khởi nghĩa Yên Thế cuối năm 1890, nghĩa quân Đề Thám đã giành những thắng lợi nổi bật nào tại Cao Thượng và Hố Chuối?",
+    "ground_truth": "Tháng 11/1890 nghĩa quân Đề Thám thắng trận chống càn ở Cao Thượng; từ đầu đến cuối tháng 12/1890, quân Pháp ba lần tấn công vào Hố Chuối đều bị nghĩa quân Đề Thám đánh bại.",
+    "source_titles": [
+      "Khởi nghĩa Yên Thế"
+    ],
+    "evidences": [
+      "Tháng 11-1890, nghĩa quân Đề Thám đã giành thắng lợi trong trận chống càn ở Cao Thượng. Từ đầu đến cuối tháng 12-1890, ba lần quân Pháp tấn công vào Hố Chuối, nhưng cả ba lần chúng đều bị nghĩa quân Đề Thám đánh bại."
+    ]
+  },
+  {
+    "id": "Q051",
+    "category": "fact_retrieval",
+    "question": "Năm 1907–1908, trường Đông Kinh Nghĩa Thục bị chính quyền thực dân Pháp đàn áp qua những biện pháp cụ thể nào?",
+    "ground_truth": "Tháng 11/1907 trường bị buộc giải tán; đầu năm 1908 Pháp cấm hội họp diễn thuyết ở miền Trung; sau vụ chống thuế Trung Kỳ (3/1908) và đầu độc lính Pháp ở Hà Nội (6/1908), Pháp bắt hầu hết giáo viên, giải tán hội buôn và đóng cửa Đăng Cổ Tùng Báo.",
+    "source_titles": [
+      "Đông Kinh Nghĩa Thục"
+    ],
+    "evidences": [
+      "Ban đầu, chính quyền Pháp cho phép cho Đông Kinh Nghĩa Thục hoạt động hợp pháp, về sau nhận thấy đây có thể là một mối nguy đối với chế độ thuộc địa, vào tháng 11 năm 1907 trường bị chính quyền thực dân buộc phải giải tán và đầu năm 1908, ra lệnh cấm việc hội họp diễn thuyết ở miền Trung.",
+      "Sau vụ chống thuế Trung kỳ (tháng 3 năm 1908) và vụ đầu độc lính Pháp ở Hà Nội (tháng 6 năm 1908), chế độ thuộc địa của Pháp nhân đó quy trách nhiệm cho sĩ phu duy tân và thẳng tay đàn áp, bắt hầu hết giáo viên, giải tán hội buôn, đóng cửa Đăng Cổ Tùng Báo, cấm diễn thuyết, nói chuyện, cấm lưu hành và tàng trữ"
+    ]
+  },
+  {
+    "id": "Q052",
+    "category": "fact_retrieval",
+    "question": "Trước khi kết hôn với vua Bảo Đại, Nam Phương Hoàng hậu (Nguyễn Hữu Thị Lan) từng theo học tại trường nào ở Pháp và trở về nước trên con tàu nào năm 1932?",
+    "ground_truth": "Năm 12 tuổi bà theo học trường Couvent des Oiseaux ở Paris rồi chuyển sang trường nội trú Dòng Đức Bà tại Verneuil-sur-Seine; tháng 9/1932 sau khi đỗ tú tài Pháp, bà về nước trên con tàu D'Artagnan của hãng Messagerie Maritime (cùng chuyến tàu với vua Bảo Đại hồi loan).",
+    "source_titles": [
+      "Nam Phương Hoàng hậu"
+    ],
+    "evidences": [
+      "Năm 12 tuổi, Marie-Thérèse Nguyễn Hữu Thị Lan được gửi sang Paris, Pháp theo học trường Couvent des Oiseaux, Paris trên đường rue de Ponthieu, sau đó chuyển đến trường nội trú được điều hành bởi Dòng Đức Bà theo luật Thánh Augustin tại xã Verneuil-sur-Seine, tỉnh Yvelines.",
+      "Tháng 9 năm 1932, sau khi hoàn thành tú tài Pháp (tương đương với tốt nghiệp trung học), Nguyễn Hữu Thị Lan về nước trên con tàu D'Artagnan của hãng Messagerie Maritime. Vua Bảo Đại hồi loan cũng đi cùng chuyến tàu đó nhưng hai người không gặp nhau."
+    ]
+  }
+]

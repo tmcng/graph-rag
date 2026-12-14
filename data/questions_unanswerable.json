@@ -1,0 +1,66 @@
+[
+  {
+    "id": "Q037",
+    "category": "unanswerable",
+    "question": "Sân bay Phú Bài tại Huế được chính quyền bảo hộ Pháp khởi công xây dựng vào năm nào và đường băng ban đầu dài bao nhiêu mét?",
+    "ground_truth": "Bộ tài liệu Wikipedia được cung cấp không đề cập đến thông tin khởi công hay chiều dài đường băng của Sân bay Phú Bài.",
+    "source_titles": [],
+    "evidences": []
+  },
+  {
+    "id": "Q038",
+    "category": "unanswerable",
+    "question": "Bưu điện Sài Gòn được kiến trúc sư người Pháp nào thiết kế và khánh thành vào năm nào dưới thời Pháp thuộc?",
+    "ground_truth": "Bộ tài liệu Wikipedia được cung cấp không đề cập đến Bưu điện Sài Gòn hay kiến trúc sư thiết kế công trình này.",
+    "source_titles": [],
+    "evidences": []
+  },
+  {
+    "id": "Q039",
+    "category": "unanswerable",
+    "question": "Bệnh viện Trung ương Huế ban đầu được xây dựng với quy mô bao nhiêu giường bệnh và sử dụng nguồn ngân sách nào của triều đình?",
+    "ground_truth": "Bộ tài liệu Wikipedia được cung cấp không có thông tin về Bệnh viện Trung ương Huế hay quy mô giường bệnh của bệnh viện này.",
+    "source_titles": [],
+    "evidences": []
+  },
+  {
+    "id": "Q040",
+    "category": "unanswerable",
+    "question": "Nhà hát Lớn Hà Nội được khởi công xây dựng vào năm nào và có sức chứa bao nhiêu chỗ ngồi?",
+    "ground_truth": "Bộ tài liệu Wikipedia được cung cấp không đề cập đến Nhà hát Lớn Hà Nội hay sức chứa của công trình này.",
+    "source_titles": [],
+    "evidences": []
+  },
+  {
+    "id": "Q077",
+    "category": "unanswerable",
+    "question": "Cảng Hải Phòng được chính quyền thực dân Pháp đầu tư nạo vét luồng tàu với tổng kinh phí bao nhiêu franc vào năm 1900?",
+    "ground_truth": "Bộ tài liệu Wikipedia được cung cấp không đề cập đến Cảng Hải Phòng hay kinh phí nạo vét cảng vào năm 1900.",
+    "source_titles": [],
+    "evidences": []
+  },
+  {
+    "id": "Q078",
+    "category": "unanswerable",
+    "question": "Chợ Bến Thành mới tại Sài Gòn được khởi công xây dựng vào ngày tháng năm nào và có tất cả bao nhiêu cửa chính?",
+    "ground_truth": "Bộ tài liệu Wikipedia được cung cấp không đề cập đến Chợ Bến Thành hay thông tin xây dựng công trình này.",
+    "source_titles": [],
+    "evidences": []
+  },
+  {
+    "id": "Q079",
+    "category": "unanswerable",
+    "question": "Nhà máy điện Yên Phụ tại Hà Nội được đưa vào vận hành năm nào và có công suất phát điện ban đầu là bao nhiêu MW?",
+    "ground_truth": "Bộ tài liệu Wikipedia được cung cấp không đề cập đến Nhà máy điện Yên Phụ hay công suất phát điện của nhà máy này.",
+    "source_titles": [],
+    "evidences": []
+  },
+  {
+    "id": "Q080",
+    "category": "unanswerable",
+    "question": "Thảo Cầm Viên Sài Gòn được nhà thực vật học người Pháp nào thành lập và ban đầu có diện tích bao nhiêu hecta?",
+    "ground_truth": "Bộ tài liệu Wikipedia được cung cấp không đề cập đến Thảo Cầm Viên Sài Gòn hay diện tích ban đầu của công viên này.",
+    "source_titles": [],
+    "evidences": []
+  }
+]

@@ -1,0 +1,205 @@
+[
+  {
+    "id": "Q025",
+    "category": "contextual_summarization",
+    "question": "Hãy tóm tắt cuộc cải cách hành chính quy mô lớn của vua Minh Mạng năm 1831–1832: xóa bỏ thiết chế cũ nào, chia cả nước thành bao nhiêu đơn vị hành chính ở 3 kỳ và bố trí hệ thống quan lại đứng đầu tỉnh ra sao?",
+    "ground_truth": "Năm 1831–1832, vua Minh Mạng bãi bỏ chức Tổng trấn Bắc Thành và Gia Định Thành, đổi các dinh, trấn thành tỉnh (lần đầu tiên có đơn vị tỉnh ở Việt Nam). Đến năm 1832 cả nước có 31 đơn vị gồm phủ Thừa Thiên trực thuộc Trung ương và 30 tỉnh (sau chia rõ Bắc Kỳ 13 tỉnh, Trung Kỳ 11 tỉnh + phủ Thừa Thiên, Nam Kỳ 6 tỉnh). Đứng đầu tỉnh là Tổng đốc (tỉnh lớn) hoặc Tuần phủ (tỉnh nhỏ), riêng Thừa Thiên là Phủ doãn, cùng Bố chính sứ (thuế khóa, hộ khẩu, hành chính), Án sát sứ (an ninh, luật pháp) và Lãnh binh (quân sự). Ở vùng thượng du, năm 1829 ông còn bỏ chế độ thế tập của Thổ ti và đặt chức lưu quan.",
+    "source_titles": [
+      "Nhà Nguyễn",
+      "Minh Mạng"
+    ],
+    "evidences": [
+      "Đến thời Minh Mạng, để nhất thể hóa các đơn vị hành chính trong cả nước, năm 1831–1832, nhà vua thực hiện một cuộc cải cách hành chính lớn, theo đó bỏ các tổng trấn, đổi các dinh, trấn thành tỉnh. Đây là lần đầu tiên, đơn vị hành chính tỉnh xuất hiện ở Việt Nam.",
+      "Từ cuối năm 1831, Minh Mạng cho bỏ các dinh, trấn mà thành lập các tỉnh. Năm 1832 cả nước có 31 tỉnh, gồm:",
+      "Bắc Kỳ (từ này đặt ra từ năm 1834) có 13 tỉnh: Hà Nội, Sơn Tây, Hưng Hóa, Tuyên Quang, Cao Bằng, Lạng Sơn, Quảng Yên, Hải Dương, Bắc Ninh, Hưng Yên, Nam Định, Ninh Bình, Thái Nguyên.",
+      "Trung Kỳ (từ này đặt ra từ năm 1834) có 11 tỉnh và phủ Thừa Thiên, 11 tỉnh gồm: Thanh Hóa, Nghệ An, Hà Tĩnh, Quảng Bình, Quảng Trị, Quảng Nam, Quảng Ngãi, Bình Định, Phú Yên, Khánh Hòa, Bình Thuận.",
+      "Nam Kỳ (từ này đặt ra từ năm 1834) có 6 tỉnh: Phiên An (năm 1836 đổi tên thành Gia Định), Biên Hòa, Định Tường, Vĩnh Long, An Giang, Hà Tiên.",
+      "Minh Mạng đặt các quan Tổng đốc (đối với tỉnh lớn) hoặc Tuần phủ (đối với tỉnh nhỏ), riêng Phủ Thừa Thiên là Phủ doãn; và các quan Bố Chính sứ, Án sát cùng Lãnh binh để trông coi mọi việc tại từng tỉnh."
+    ]
+  },
+  {
+    "id": "Q026",
+    "category": "contextual_summarization",
+    "question": "Tóm tắt nguyên nhân và những biện pháp tài chính mà vua Tự Đức phải thực hiện trong giai đoạn 1861–1869 để xoay xở trả khoản chiến phí nặng nề theo Hòa ước Nhâm Tuất 1862.",
+    "ground_truth": "Do ngân khố hoàng gia kiệt quệ khi phải trả chiến phí 4 triệu franc Pháp trong Hòa ước 1862, vua Tự Đức đã dùng hàng loạt biện pháp: cho phép phạm nhân nộp tiền chuộc tự do (1861); bán chức tước phẩm hàm (1864: 1.000 quan chức cửu phẩm, 10.000 quan chức lục phẩm); sai quan tìm và khai thác mỏ khoáng sản (1864–1865); thu hồi vàng bạc ở đồ thờ trong cung điện được 72.000 lượng bạc nhưng vẫn không đủ; phái Trương Văn Uyển vào thu vét bạc vàng ở ngân khố 3 tỉnh miền Tây; và lập thuế người Minh hương, cho người Hoa đóng 302.000 quan để làm đại lý thuốc phiện ở các tỉnh phía Bắc Quảng Bình (1869).",
+    "source_titles": [
+      "Hòa ước Nhâm Tuất (1862)"
+    ],
+    "evidences": [
+      "Theo tiến sĩ Nguyễn Xuân Thọ, ngân khố hoàng gia kiệt quệ khiến Tự Đức gặp khó khăn trong việc thanh toán việc bồi thường chiến phí đã quy định trong Hiệp ước 1862, nhà vua phải dùng mọi biện pháp xoay xở tài chính.",
+      "Năm 1861, nhà vua cho phép các phạm nhân được trả tiền mặt để chuộc lấy tự do. Năm 1864, nhà vua lại cho phép bỏ tiền ra mua chức tước và phẩm hàm: 1.000 quan chức cửu phẩm, 10.000 quan cho chức lục phẩm (1 quan lúc đó tương đương 1 francs). Năm 1864-1865, nhà vua sai các quan lại đi tìm và khai thác mỏ khoáng sản. Năm 1865, nhà vua ra lệnh cho Thượng thư Bộ Lại và Bộ Lễ thu hồi vàng bạc ở các đồ thờ trong cung điện: 72.000 lượng bạc góp được qua việc thu hồi này, trị giá 100.000 đồng (450.000 francs) vẫn chưa đủ để trả nợ.",
+      "Năm 1869, nhà vua thiết lập khoản “thuế người Minh hương”. Nhà vua cho người Tàu đóng 302.000 quan để làm đại lý thuốc phiện ở các tỉnh phía Bắc Quảng Bình, trong khi dưới các triều vua trước có lệnh cấm tuyệt đối không được mang thuốc phiện vào Việt Nam, ai vi phạm lệnh cấm sẽ bị tử hình."
+    ]
+  },
+  {
+    "id": "Q027",
+    "category": "contextual_summarization",
+    "question": "Tóm tắt nguyên nhân suy giảm sức mạnh quân sự của triều Nguyễn dưới thời Tự Đức so với thời Gia Long – Minh Mạng và hệ quả của sự chênh lệch này khi Pháp nổ súng xâm lược năm 1858.",
+    "ground_truth": "Dưới thời Gia Long – Minh Mạng, quân đội nhà Nguyễn có tổ chức chính quy, trang bị hỏa khí mua từ phương Tây, tàu hơi nước và thuê sĩ quan phương Tây huấn luyện nên được xem là tân tiến nhất Đông Á. Sang thời Tự Đức, do khó khăn tài chính và tư duy bảo thủ quay lại binh pháp cổ, vũ khí và tàu hơi nước gần như không được đóng mới hay bảo trì tốt; 50 bộ binh mới có 5 súng, mỗi năm chỉ tập bắn 1 lần 6 viên đạn, lương thực lính bị ăn bớt khiến tinh thần chiến đấu sút kém. Hậu quả là khi Pháp xâm lược năm 1858, khoảng cách trang bị giữa hai bên đã quá xa.",
+    "source_titles": [
+      "Nhà Nguyễn"
+    ],
+    "evidences": [
+      "Có thể nói, quân đội nhà Nguyễn thời Minh Mạng là lực lượng quân sự tân tiến hiện đại nhất ở khu vực Đông Á, vượt trội các nước láng giềng như Trung Hoa, Thái Lan, Campuchia.",
+      "Sang thời Tự Đức, công tác quốc phòng của nhà Nguyễn bị sa sút và có sự tương phản rõ rệt với các triều vua trước. Một trong các lý do khiến tình hình quân đội suy sút là vấn đề tài chính. Vũ khí và trang thiết bị làm mới gần như không có. Trang bị bộ binh rất lạc hậu: 50 người mới có 5 súng, mỗi năm chỉ tập bắn 1 lần 6 viên đạn. Vũ khí được bảo trì cũng kém. Về thủy binh, không tàu hơi nước nào được đóng mới, thủy quân thậm chí không đủ khả năng bảo vệ bờ biển chống hải tặc.",
+      "Việc không bắt kịp với thành tựu mới của khoa học phương Tây thời Tự Đức khiến quân sự Việt Nam bị lạc hậu nhiều. Do đó, khi người Pháp vào xâm lược Việt Nam (1858), khoảng cách về trang thiết bị giữa quân đội nhà Nguyễn và quân Pháp đã khá xa."
+    ]
+  },
+  {
+    "id": "Q028",
+    "category": "contextual_summarization",
+    "question": "Hãy tóm tắt quá trình hình thành, phát triển các hạng mục kiến trúc và những công trình sử học – địa lý lớn của Quốc sử quán triều Nguyễn từ năm 1820 đến năm 1945.",
+    "ground_truth": "Quốc sử quán được xây dựng vào tháng 7/1820 tại phường Phú Văn trong Kinh thành Huế và hoạt động từ 1821 đến Cách mạng Tháng Tám 1945. Thời Minh Mạng cho cải tạo hai dãy nhà làm việc; tháng 11/1841 vua Thiệu Trị xây thêm hai tòa nhà phụ là Công thự (bên trái) và Giải vũ đài (bên phải); tháng 10/1857 vua Tự Đức xây Tàng bản đường phía sau để lưu trữ tài liệu; năm 1884 xây thêm dãy nhà 7 gian 2 chái; đến năm 1902 được trùng tu lớn. Về thành tựu, cơ quan này biên soạn các bộ sử và địa chí lớn như Đại Nam thực lục (584 quyển), Đại Nam nhất thống chí (thời Tự Đức) và Đồng Khánh địa dư chí lược (1886–1896).",
+    "source_titles": [
+      "Quốc sử quán (nhà Nguyễn)",
+      "Đại Nam thực lục"
+    ],
+    "evidences": [
+      "Quốc sử quán (chữ Hán: 國史館) là cơ quan biên soạn lịch sử chính thức của triều Nguyễn hoạt động từ năm 1821 tới năm 1945.",
+      "Tháng 7 năm 1820, Quốc Sử quán bắt đầu được xây dựng và hoàn tất sau đó 1 tháng, tọa lạc tại phường Phú Văn trong Kinh thành Huế (nay thuộc phường Phú Xuân, thành phố Huế).",
+      "Đến tháng 11 năm 1841, Quốc Sử Quán có thêm hai tòa nhà phụ nữa nằm ở hai bên do vua Thiệu Trị xây: tòa nằm bên trái dành cho các toản tu tên là Công thự, bên phải dành cho các biên tu tên là Giải vũ đài. Tháng 10 năm 1857, vua Tự Đức cho xây thêm Tàng bản đường nằm ở phía sau tòa nhà chính để đáp ứng nhu cầu chứa các tài liệu biên soạn và in ấn. Đến tháng 2 năm 1884, một dãy nhà ngói 7 gian 2 chái được xây thêm để dùng cho việc viên soạn Đại Nam thực lục chính biên kỷ thứ tư.",
+      "Sau cách mạng tháng Tám năm 1945, Quốc sử quán ngưng hoạt động hoàn toàn.",
+      "Đại Nam thực lục gồm 584 quyển, viết bằng chữ Hán thể văn ngôn và ghi chép các sự kiện lịch sử tới năm 1925 (không bao gồm vua Bảo Đại).",
+      "Đại Nam nhất thống chí do Hoàng Hữu Xứng, Nguyễn Hữu Độ, Phan Đình Bình, Nguyễn Thuật, Hoàng Hữu Thường soạn thời Tự Đức. Viết về từng tỉnh trong cả Việt Nam và một số lãnh thổ kề cận bấy giờ."
+    ]
+  },
+  {
+    "id": "Q029",
+    "category": "contextual_summarization",
+    "question": "Tóm tắt chính sách ngoại giao với các nước phương Tây (Anh, Pháp, Mỹ, Tây Ban Nha) xuyên suốt 4 triều vua đầu nhà Nguyễn từ Gia Long đến Tự Đức và những hệ lụy ngoại giao đầu tiên.",
+    "ground_truth": "Vua Gia Long giữ thái độ thận trọng, từ chối yêu cầu mở thương điếm của Anh năm 1803 và bác bỏ đòi hỏi thi hành điều ước 1787 của tàu Cybèle (Pháp) năm 1817, dù vẫn đãi ngộ các người Pháp từng giúp mình và hứa tạo thuận lợi cho thương gia Mỹ John White (1819). Đến Minh Mạng, Thiệu Trị và Tự Đức, triều đình duy trì chính sách đóng cửa, lạnh nhạt ngoại giao, khước từ lập quan hệ chính thức với Pháp, từ chối quốc thư thông thương của Mỹ (1850) cũng như Anh, Pháp, Tây Ban Nha (1855) và cấm đạo quyết liệt. Chỉ khi Gia Định mất vào tay Pháp, Tự Đức mới lập Bình Chuẩn Ty và Thương Bạc Viện để giao dịch nhưng không đạt kết quả.",
+    "source_titles": [
+      "Nhà Nguyễn",
+      "Chiến dịch Nam Kỳ"
+    ],
+    "evidences": [
+      "Năm 1803, Anh Quốc sai sứ là Robert sang xin cho mở cửa hàng buôn bán ở Trà Sơn, thuộc Quảng Nam. Vua Gia Long không nhận đồ, và cũng không cho mở cửa hàng.",
+      "Năm 1817, chính phủ Pháp phái tới Việt Nam chiếc tàu Cybèle để thăm dò bang giao. Thuyền trưởng là Achille De Kergariou nói rằng vua Louis XVIII sai sang xin thi hành những điều ước do Bá Đa Lộc ký năm 1787 về việc nhường cửa Đà Nẵng và đảo Côn Lôn. Vua Gia Long sai quan ra trả lời rằng những điều ước ấy nước Pháp trước đã không thi hành thì nay bỏ, không nói đến nữa.",
+      "Minh Mạng cho Chaigneau hay rằng không cần phải ký thương ước giữa hai chính phủ, người Việt Nam vẫn đối xử tốt đẹp với người Pháp là đủ, ông chỉ thỏa thuận mua bán với người Pháp nhưng không chấp nhận xây dựng đặt quan hệ ngoại giao chính thức với nước Pháp, quốc thư của Pháp xin cho ông Chaigneau làm Lãnh sự Pháp ở Việt Nam không được nhà vua đếm xỉa đến.",
+      "Cũng theo đường lối của hai triều Minh Mạng và Thiệu Trị, vua Tự Đức khước từ mọi việc giao thiệp với các nước ngoài, dầu việc giao thiệp chỉ nhằm phục vụ thương mại. Năm 1850 có tàu của nước Mỹ vào cửa Hàn có quốc thư xin thông thương nhưng không được tiếp nhận.",
+      "Từ năm 1855 các nước Anh, Pháp, Tây Ban Nha nhiều lần có tàu vào cửa Hàn, cửa Thị Nại và Quảng Yên xin thông thương cũng không được. Sau khi Gia Định bị người Pháp chiếm, việc ngoại giao giữa triều đình với các nước phương Tây khó khăn, Tự Đức mới thay đổi chính sách, đặt ra Bình Chuẩn Ty để lo buôn bán và Thương Bạc Viện để giao dịch với người nước ngoài nhưng không có kết quả vì những người được ủy thác vào các việc này không được học gì về ngoại giao."
+    ]
+  },
+  {
+    "id": "Q030",
+    "category": "contextual_summarization",
+    "question": "Tóm tắt diễn biến chính của biến cố triều đình Huế giai đoạn 1883–1885 dẫn đến việc bùng nổ Phong trào Cần Vương và đỉnh cao là Khởi nghĩa Hương Khê.",
+    "ground_truth": "Sau khi Tự Đức mất (7/1883), triều đình chia rẽ sâu sắc thành phe chủ chiến (đứng đầu là Tôn Thất Thuyết) và phe chủ hòa; hai phụ chính Nguyễn Văn Tường và Tôn Thất Thuyết liên tiếp phế Dục Đức, ép chết Hiệp Hòa (sau Hòa ước Quý Mùi 1883) và thay Kiến Phúc (sau Hòa ước Giáp Thân 1884) để đưa Hàm Nghi lên ngôi (7/1884). Khi quân Pháp tăng quân vào Mang Cá và Tướng De Courcy khiêu khích đòi nộp chiến phí, ngày 5/7/1885 Tôn Thất Thuyết tấn công quân Pháp nhưng thất bại, đưa Hàm Nghi chạy ra Tân Sở (Quảng Trị) và hạ chiếu Cần Vương ngày 13/7/1885. Phong trào lan rộng nhiều nơi, đạt đỉnh cao là Khởi nghĩa Hương Khê (1885–1896) kéo dài 10 năm ở 4 tỉnh Bắc Trung Bộ dưới sự lãnh đạo của Phan Đình Phùng và Cao Thắng.",
+    "source_titles": [
+      "Phong trào Cần Vương",
+      "Tôn Thất Thuyết",
+      "Khởi nghĩa Hương Khê"
+    ],
+    "evidences": [
+      "Tại triều đình Huế, sau khi vua Tự Đức mất (tháng 7 năm 1883) thì sự phân hóa trong nội bộ đình thần, quan lại nhà Nguyễn càng sâu sắc, triều đình phân hóa thành 2 phe rõ rệt – phe chủ chiến và phe chủ hòa.",
+      "Do âm mưu bắt Tôn Thất Thuyết không thành, De Courcy liền đưa yêu sách là đòi triều đình Huế nội trong ba ngày phải nộp tiền chiến phí. Sự khiêu khích của Pháp đối với triều đình Hàm Nghi đã đến cực điểm.",
+      "Sáng mùng 5 tháng 7, Tôn Thất Thuyết đã đưa vua Hàm Nghi cùng đoàn tùy tùng rời kinh đô Huế chạy ra sơn phòng Tân Sở (Quảng Trị). Tại đây, ngày 13 tháng 7 năm 1885, Tôn Thất Thuyết, lấy danh nghĩa vua Hàm Nghi, đã hạ chiếu Cần Vương lần thứ nhất.",
+      "Khởi nghĩa Hương Khê là đỉnh cao nhất của phong trào Cần vương cuối thế kỷ 19, kéo dài suốt 10 năm, có quy mô rộng lớn, có tổ chức tương đối chặt chẽ, lập được nhiều chiến công và gây cho quân Pháp tổn thất nặng nề."
+    ]
+  },
+  {
+    "id": "Q065",
+    "category": "contextual_summarization",
+    "question": "Hãy tóm tắt bức tranh các cuộc khởi nghĩa tiêu biểu hưởng ứng Phong trào Cần Vương ở Bắc Kỳ và Bắc Trung Bộ (Ba Đình, Bãi Sậy, Hùng Lĩnh, Hương Khê) về thời gian, địa bàn và lãnh tụ chính.",
+    "ground_truth": "Sau chiếu Cần Vương (7/1885), nhiều cuộc khởi nghĩa lớn nổ ra: (1) Khởi nghĩa Bãi Sậy (1883–1892) do Nguyễn Thiện Thuật lãnh đạo ở Hưng Yên và đồng bằng Bắc Bộ (từng đánh sang Thanh Trì, Thường Tín, Hải Dương); (2) Khởi nghĩa Ba Đình (1886–1887) do Đinh Công Tráng (cùng Tống Duy Tân tham gia) xây dựng tại Nga Sơn, Thanh Hóa; (3) Khởi nghĩa Hùng Lĩnh (1887–1892) do Tống Duy Tân lãnh đạo ở Thanh Hóa; và (4) Khởi nghĩa Hương Khê (1885–1896) — đỉnh cao kéo dài 10 năm ở 4 tỉnh Thanh Hóa, Nghệ An, Hà Tĩnh, Quảng Bình dưới sự chỉ huy của Phan Đình Phùng và Cao Thắng.",
+    "source_titles": [
+      "Khởi nghĩa Ba Đình",
+      "Khởi nghĩa Bãi Sậy",
+      "Tống Duy Tân",
+      "Khởi nghĩa Hương Khê"
+    ],
+    "evidences": [
+      "Khởi nghĩa Ba Đình là một trong các cuộc khởi nghĩa của phong trào Cần Vương cuối thế kỷ 19 của nhân dân Việt Nam chống lại ách đô hộ của thực dân Pháp, diễn ra vào năm 1886-1887 tại Ba Đình, huyện Nga Sơn, tỉnh Thanh Hóa.",
+      "Khởi nghĩa Bãi Sậy là một trong các cuộc khởi nghĩa của phong trào Cần Vương cuối thế kỷ XIX của nhân dân Đại Nam chống lại ách đô hộ của thực dân Pháp, diễn ra từ năm 1883 và kéo dài đến năm 1892 mới tan rã.",
+      "Tống Duy Tân (chữ Hán: 宋維新; 1837 - 1892) là thủ lĩnh cuộc khởi nghĩa Hùng Lĩnh (1887 - 1892) trong lịch sử Việt Nam.",
+      "Khởi nghĩa Hương Khê (1885 - 1896) là đỉnh cao của phong trào Cần vương, và thất bại của công cuộc này cũng đã đánh dấu sự kết thúc sứ mạng lãnh đạo 10 năm chống thực dân Pháp của tầng lớp sĩ phu phong kiến Việt Nam."
+    ]
+  },
+  {
+    "id": "Q066",
+    "category": "contextual_summarization",
+    "question": "Tóm tắt diễn biến chuỗi 3 bản hòa ước lớn (Nhâm Tuất 1862, Giáp Tuất 1874, Giáp Thân 1884) phản ánh quá trình nhà Nguyễn từng bước mất chủ quyền về tay thực dân Pháp.",
+    "ground_truth": "Quá trình mất chủ quyền diễn ra qua các mốc hòa ước nối tiếp: (1) Hòa ước Nhâm Tuất (5/6/1862) buộc triều Tự Đức nhượng 3 tỉnh miền Đông Nam Kỳ, Côn Đảo và bồi thường 4 triệu franc; sau khi Pháp chiếm nốt 3 tỉnh miền Tây (1867) và đánh ra Bắc Kỳ (1873), (2) Hòa ước Giáp Tuất (1874) được ký thay thế với các điều khoản có lợi hơn cho Pháp; đến năm 1883–1884, sau Hòa ước Quý Mùi (Harmand 1883), (3) Hòa ước Giáp Thân (6/6/1884, 19 điều khoản) chia Việt Nam thành 3 xứ (Nam Kỳ thuộc địa, Bắc Kỳ và Trung Kỳ bảo hộ), chính thức mở đầu thời kỳ Pháp thuộc hoàn toàn.",
+    "source_titles": [
+      "Hòa ước Nhâm Tuất (1862)",
+      "Hòa ước Giáp Tuất (1874)",
+      "Hòa ước Giáp Thân (1884)",
+      "Pháp thuộc"
+    ],
+    "evidences": [
+      "Hiệp ước Nhâm Tuất (1862) gồm 12 điều, hai nội dung quan trọng và nặng nề nhất là triều đình Huế phải nhượng cho Pháp ba tỉnh miền Đông Nam kỳ và Côn Đảo với tất cả chủ quyền (điều 3), và bồi thường chiến phí với số tiền lên đến 4 triệu franc Pháp (tương đương 2.880.000 lạng bạc) trong vòng 10 năm (điều 8).",
+      "Tình hình diễn ra ở Bắc Kỳ cũng như sự chiếm đóng các tỉnh Tây Nam Kỳ dẫn tới vi phạm vào bản Hiệp ước Nhâm Tuất 1862 mà hai bên đã ký, và dẫn tới việc Pháp thay thế hiệp ước mới bằng bản Hoà ước Giáp Tuất 1874 có lợi hơn cho Pháp.",
+      "Chia nước Việt Nam ra làm ba xứ: Bắc Kỳ (Tonkin), Trung Kỳ (Annam), Nam Kỳ (Cochinchine) dưới ba chế độ khác nhau; mỗi kỳ có một chế độ cai trị riêng như là ba nước riêng biệt.",
+      "Hòa ước Giáp Thân (1884), ký kết giữa nhà Nguyễn và Pháp, mở đầu thời Pháp thuộc hoàn toàn của Việt Nam."
+    ]
+  },
+  {
+    "id": "Q067",
+    "category": "contextual_summarization",
+    "question": "Tóm tắt các phong trào yêu nước theo khuynh hướng mới đầu thế kỷ XX (Đông Du, Duy Tân, Đông Kinh Nghĩa Thục, khởi nghĩa Việt Nam Quang Phục Hội 1916) từ bối cảnh ra đời đến kết cục chung.",
+    "ground_truth": "Đầu thế kỷ XX, khi Cần Vương thất bại và Khởi nghĩa Yên Thế thu hẹp (tắt năm 1913), các sĩ phu chuyển sang đường lối mới: (1) Phan Bội Châu lập Duy Tân hội phát động Phong trào Đông Du (1905–1909) đưa thanh niên sang Nhật học, sau chuyển thành Việt Nam Quang Phục Hội phối hợp với Thái Phiên, Trần Cao Vân và vua Duy Tân chuẩn bị khởi nghĩa năm 1916 nhưng bị lộ; (2) Phan Châu Trinh phát động Phong trào Duy Tân (1906–1908) ở Trung Kỳ theo hướng bất bạo động, nâng cao dân trí, mở trường – lập hội buôn; (3) Tại Hà Nội có trường Đông Kinh Nghĩa Thục (bị giải tán 11/1907). Kết cục chung các phong trào đều bị thực dân Pháp thẳng tay đàn áp sau các biến cố 1908 và 1916.",
+    "source_titles": [
+      "Phong trào Đông Du",
+      "Phong trào Duy Tân",
+      "Đông Kinh Nghĩa Thục",
+      "Thái Phiên"
+    ],
+    "evidences": [
+      "Sau khi phong trào Cần vương và phong trào Văn thân thất bại, nhiều cuộc đấu tranh chống thực dân Pháp ở Việt Nam lại tiếp tục nổ ra, nhưng theo hướng mới. Trong số đó, theo đường lối duy tân (theo cái mới), nổi bật có Duy Tân hội cùng phong trào Đông Du (1905–1909) do Phan Bội Châu đề xướng và Phong trào Duy Tân do Phan Châu Trinh phát động tại miền Trung Việt Nam.",
+      "vào tháng 11 năm 1907 trường bị chính quyền thực dân buộc phải giải tán và đầu năm 1908, ra lệnh cấm việc hội họp diễn thuyết ở miền Trung.",
+      "Chủ trương của Phan Bội Châu chuyển Duy tân hội sang tổ chức Việt Nam Quang Phục Hội. Năm 1914, Thái Phiên cùng Lê Ngung tổ chức một cuộc họp các nhà yêu nước tại thành phố Đà Nẵng, Trung Kỳ."
+    ]
+  },
+  {
+    "id": "Q068",
+    "category": "contextual_summarization",
+    "question": "Tóm tắt các cuộc nội loạn lớn dưới triều vua Minh Mạng ở cả miền Bắc lẫn miền Nam (Phan Bá Vành, Lê Văn Khôi, Nông Văn Vân) và tác động qua lại của chúng với cuộc Chiến tranh Việt – Xiêm (1833–1834).",
+    "ground_truth": "Dưới thời Minh Mạng (1820–1841), do đời sống nhân dân khó khăn và chính sách hà khắc nên nổ ra nhiều cuộc nổi dậy lớn: ở miền Bắc có Phan Bá Vành (bùng phát tháng 2/1826 tại Hải Dương, Thái Bình, Hải Phòng, Nam Định); ở miền Nam năm 1833 có Lê Văn Khôi chiếm thành Phiên An và 6 tỉnh Nam Kỳ; kéo theo anh vợ của Khôi là tri châu Bảo Lạc Nông Văn Vân nổi dậy từ 2/7/1833 ở Tuyên Quang, Cao Bằng, Hà Giang, Lạng Sơn, Thái Nguyên. Khi yếu thế, Lê Văn Khôi cầu viện Xiêm La, châm ngòi cho Chiến tranh Việt – Xiêm (1833–1834) với hai đợt quân Xiêm tấn công nhưng đều bị quân Minh Mạng đánh bại.",
+    "source_titles": [
+      "Minh Mạng",
+      "Phan Bá Vành",
+      "Cuộc nổi dậy Lê Văn Khôi",
+      "Chiến tranh Việt – Xiêm (1833–1834)"
+    ],
+    "evidences": [
+      "Vào tháng 2 năm Bính Tuất 1826, Phan Bá Vành nổi dậy tại Đồng bằng sông Hồng thuộc các tỉnh Hải Dương,tỉnh Thái Bình,Thành phố Hải Phòng và tỉnh Nam Định ngày nay.",
+      "Cuộc nổi dậy Lê Văn Khôi (1833-1835) là một cuộc nổi dậy xảy ra vào thời Minh Mạng ở các tỉnh miền Nam Đại Nam. Năm 1833, Lê Văn Khôi (vốn là con nuôi của Tả quân Lê Văn Duyệt) chiếm thành Phiên An và toàn bộ 6 tỉnh miền Nam",
+      "Cuộc nổi loạn diễn ra từ ngày 2 tháng 7 năm 1833. Nông Văn Vân lập căn cứ ở Bảo Lạc, được nhiều tù trưởng và người dân tộc trong vùng hưởng ứng.",
+      "Lê Văn Khôi yếu thế, bèn nhờ giáo sĩ phương Tây đi sang cầu viện Xiêm La. Xiêm La nhân muốn lấn chiếm Đại Nam bèn nhận lời giúp, dẫn đến Chiến tranh Việt – Xiêm (1833–1834)."
+    ]
+  },
+  {
+    "id": "Q069",
+    "category": "contextual_summarization",
+    "question": "Tóm tắt đóng góp của nhóm các khai quốc công thần và danh thần đầu triều Nguyễn gồm Võ Tánh, Ngô Tùng Châu, Trịnh Hoài Đức và Trương Minh Giảng trên các mặt trận quân sự, hành chính và sử học.",
+    "ground_truth": "Võ Tánh (từng lập Nghĩa quân Kiến Hòa, đắp thành Vạn Thắng) và Ngô Tùng Châu là hai khai quốc công thần cùng tử thủ thành Quy Nhơn (Bình Định) suốt nhiều tháng giúp Nguyễn Ánh đánh lấy Phú Xuân (1801) và đều tự vẫn năm 1802 khi thành thất thủ. Trịnh Hoài Đức (bạn học của Ngô Tùng Châu dưới thầy Võ Trường Toản) đỗ khoa 1788, làm Tri huyện kiêm Điền Tuấn khai khẩn Gia Định, đi sứ nhà Thanh và là nhà thơ, nhà văn, sử gia nổi tiếng. Trương Minh Giảng (đỗ cử nhân 1819) là danh thần văn võ song toàn thời Minh Mạng: vừa cầm quân đánh Lê Văn Khôi, giữ đồn bảo hộ Chân Lạp, vừa làm Tổng tài Quốc sử quán chủ trì biên soạn Liệt Thánh Thực Lục và Đại Nam thực lục chính biên (1832).",
+    "source_titles": [
+      "Võ Tánh",
+      "Ngô Tùng Châu",
+      "Trịnh Hoài Đức",
+      "Trương Minh Giảng"
+    ],
+    "evidences": [
+      "Cùng với Võ Tánh, ông đã ra sức cố thủ thành Bình Định trong nhiều tháng dài, cầm chân được đội quân hùng mạnh của nhà Tây Sơn, tạo cơ hội cho chúa Nguyễn vượt biển đánh lấy được kinh đô Phú Xuân, hoàn thành công cuộc thống nhất Việt Nam.",
+      "Trịnh Hoài Đức (1765 - 1825), còn có tên là An (安), tự Chỉ Sơn, hiệu Cấn Trai; là một công thần của triều Nguyễn, là một nhà thơ, nhà văn và là một sử gia nổi tiếng của Việt Nam trong thế kỷ 18-19.",
+      "Ông được đánh giá là một người \"văn võ song toàn\", là công thần bậc nhất của nhà Nguyễn, vừa là một võ tướng vừa là một sử gia, từng giữ chức Tổng tài Quốc sử quán triều Nguyễn."
+    ]
+  },
+  {
+    "id": "Q070",
+    "category": "contextual_summarization",
+    "question": "Tóm tắt vai trò của Quân Cờ Đen và Lưu Vĩnh Phúc trong cuộc đối đầu với quân Pháp tại Bắc Kỳ giai đoạn 1873–1883.",
+    "ground_truth": "Quân Cờ Đen (một nhánh quân gốc Thái Bình Thiên Quốc dưới quyền Lưu Vĩnh Phúc) ngăn trở giao thông sông Hồng của Pháp và phối hợp với quan quân triều Nguyễn chống Pháp tại Bắc Kỳ. Năm 1873, Quân Cờ Đen xuất hiện ở Phủ Hoài / Cầu Giấy giao chiến khiến Francis Garnier tử trận. Đến năm 1882–1883, lấy cớ nhà Nguyễn dung túng Quân Cờ Đen, Henri Rivière đánh chiếm thành Hà Nội (25/4/1882), rồi bị Quân Cờ Đen khiêu chiến và phục kích giết chết tại trận Cầu Giấy (1883), đẩy tàn quân Pháp phải rút vào thành Hà Nội cố thủ. Sau đó tháng 8/1883 Quân Cờ Đen tiếp tục giữ vững vị trí ở trận Phủ Hoài trước khi rút lui ở trận Palan (1/9/1883).",
+    "source_titles": [
+      "Quân Cờ Đen",
+      "Lưu Vĩnh Phúc",
+      "Trận Cầu Giấy (1873)",
+      "Trận Cầu Giấy (1883)"
+    ],
+    "evidences": [
+      "Khoảng 500, 600 quân Cờ đen xuất hiện, đứng đầy trên đường lộ Phủ Hoài. Cách xa ở phía sau nhóm quân Cờ đen là quan binh triều đình Huế.",
+      "Quân Cờ đen cắt đầu Rivière và những lính Pháp bị giết, bêu trên cọc đem khoe ở các làng xung quanh.",
+      "Trong trận Phủ Hoài (ngày 15 tháng 8 năm 1883), quân Cờ Đen đã bảo vệ thành công các vị trí của mình trước cuộc tấn công của quân Pháp do tướng Alexandre-Eugène Bouët phát động, mặc dù thương vong cao hơn quân Pháp đáng kể. Trong trận Palan (ngày 1 tháng 9 năm 1883) quân Cờ đen hoạt động kém hiệu quả hơn khi bị đánh đuổi khỏi vị trí then chốt trên sông Đáy."
+    ]
+  }
+]

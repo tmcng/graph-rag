@@ -1,0 +1,372 @@
+[
+  {
+    "id": "Q013",
+    "category": "complex_reasoning",
+    "question": "Cuộc nổi dậy của Lê Văn Khôi ở thành Phiên An năm 1833 bắt nguồn trực tiếp từ vụ án liên quan đến vị đại thần nào và đã dẫn đến hai thay đổi lớn nào đối với thành trì Gia Định cũng như mộ phần của vị đại thần đó dưới các triều vua Minh Mạng và Thiệu Trị?",
+    "ground_truth": "Cuộc nổi dậy bắt nguồn từ việc Bạch Xuân Nguyên đến Phiên An truy xét việc riêng của Tả quân Lê Văn Duyệt và trị tội bọn tôi tớ của ông, khiến con nuôi ông là Lê Văn Khôi nổi dậy. Sau khi dẹp xong, vua Minh Mạng phá hủy Thành Bát Quái (Phiên An) xây Thành Gia Định nhỏ hơn, đồng thời nghị án Lê Văn Duyệt, tước sắc phong, san bằng và xiềng xích mồ mả ông; từ đời Thiệu Trị người thân bị liên lụy được giảm tha, và đến đời Tự Đức án cũ được xóa bỏ và truy phục chức hàm.",
+    "source_titles": [
+      "Lê Văn Duyệt",
+      "Cuộc nổi dậy Lê Văn Khôi"
+    ],
+    "evidences": [
+      "Sau khi Lê Văn Duyệt mất, Minh Mạng giải thể Gia Định thành và chia địa bàn này thành sáu tỉnh. Năm 1833, người con nuôi Lê Văn Khôi nổi dậy chống triều đình. Sau khi cuộc nổi dậy bị dập tắt năm 1835, triều đình truy xét, nghị án Lê Văn Duyệt và san bằng mộ ông. Từ thời Thiệu Trị, những người thân bị liên lụy bắt đầu được giảm tha; dưới triều Tự Đức, án cũ của ông được xóa bỏ, con cháu được sửa mộ và nối việc thờ tự.",
+      "Theo sách Việt Nam sử lược của Trần Trọng Kim, thì: vốn là người tham lam, tàn ác; nên khi đến làm bố chính ở Phiên An, Bạch Xuân Nguyên nói rằng phụng mật chỉ truy xét việc riêng của Lê Văn Duyệt, rồi đòi hỏi chứng cớ, trị tội bọn tôi tớ của ông Duyệt ngày trước.",
+      "Cuộc nổi dậy này đã khiến vua Minh Mạng phá hủy tòa thành kiên cố cũ là Thành Bát Quái và cho xây tòa thành nhỏ hơn, ít kiên cố hơn là Thành Gia Định (hay Phượng Thành, Phụng Thành)."
+    ]
+  },
+  {
+    "id": "Q014",
+    "category": "complex_reasoning",
+    "question": "Khi ký Hòa ước Nhâm Tuất năm 1862, triều đình Huế đã cử ai làm Chánh sứ ký kết, người đó sau này đã nỗ lực chuộc lại 3 tỉnh miền Đông bằng dự thảo hòa ước nào và cuối cùng kết cục cuộc đời ông ra sao khi mất nốt 3 tỉnh miền Tây?",
+    "ground_truth": "Triều đình cử Phan Thanh Giản làm Chánh sứ ký Hòa ước Nhâm Tuất 1862; sau đó ông dẫn sứ bộ sang Pháp năm 1863 và đàm phán ký dự thảo Hòa ước Aubaret năm 1864 để chuộc lại 3 tỉnh nhưng bị chính phủ Pháp hủy bỏ. Đến năm 1867, khi để mất 3 tỉnh miền Tây, Phan Thanh Giản tuyệt thực và uống thuốc độc qua đời tại Vĩnh Long.",
+    "source_titles": [
+      "Phan Thanh Giản",
+      "Hòa ước Nhâm Tuất (1862)"
+    ],
+    "evidences": [
+      "Ông giữ nhiều chức vụ quan trọng, và là đại diện triều đình ký Hoà ước Nhâm Tuất 1862, trong đó triều Nguyễn nhượng ba tỉnh miền Đông Nam Kỳ cho Pháp. Việc mất ba tỉnh miền Tây năm 1867 dẫn đến việc ông tuyệt thực và qua đời.",
+      "Dự thảo Hòa ước Aubaret đã được ký kết giữa Aubaret và Phan Thanh Giản. Theo bản dự thảo này, Pháp trả lại cho Đại Nam 3 tỉnh đã cắt nhượng trước đó là Biên Hoà, Gia Định và Định Tường, bù lại, Nhà Nguyễn để Pháp bảo hộ 6 tỉnh Nam Kỳ, bồi thường chiến phí 80 triệu franc... Sau khi dự thảo của hoà ước được ký 5 ngày thì Aubaret nhận được thư từ Paris, yêu cầu ông huỷ bảng hoà ước mới kỳ."
+    ]
+  },
+  {
+    "id": "Q015",
+    "category": "complex_reasoning",
+    "question": "Cùng phản đối Hòa ước Nhâm Tuất năm 1862 nhưng phản ứng của võ quan Trương Định ở Nam Kỳ và sĩ tử Hoàng Diệu khi còn làm Tri huyện Hương Trà (qua vụ án Hồng Tập) có điểm gì liên quan đến tinh thần chống hòa nghị của triều đình?",
+    "ground_truth": "Ở Nam Kỳ, Trương Định bất chấp chiếu lệnh bãi binh do Phan Thanh Giản truyền vào, từ chối thư dụ hàng của Bonard và rút về Gò Công lập căn cứ kháng chiến, được tôn làm Bình Tây Đại Nguyên soái. Ở Huế, Hoàng Diệu khi chứng kiến hành quyết Hồng Tập (người bị xử chém vì tức giận hòa nghị) đã nghe lời trăn trối và sau đó tham gia vụ \"tẩy oan\" cho Hồng Tập.",
+    "source_titles": [
+      "Trương Định",
+      "Hoàng Diệu"
+    ],
+    "evidences": [
+      "Trên thực tế, ông đã từ chối thư dụ hàng của tướng Pháp là Bonard, bất chấp chiếu vua ra lệnh bãi binh do Phan Thanh Giản truyền vào và rút quân về Gò Công, xưng là Trung thiên tướng quân, và được nhân dân tôn là Bình Tây Đại Nguyên soái, lấy nơi này làm bản doanh, xây dựng các căn cứ địa kháng chiến.",
+      "Hoàng Diệu đến nhậm chức Tri huyện Hương Trà thay Tôn Thất Thanh bị đổi đi nơi khác, bấy giờ có mặt trong lúc hành quyết đã nghe Hồng Tập nói: \"Vì tức giận về hòa nghị mới bị tội, xin chớ ghép vào tội phản nghịch\". Sau đó các quan Phan Huy Kiệm, Trần Gi",
+      "Được phục chức sau vụ \"tẩy oan\" Hồng Tập, Hoàng Diệu lần đầu ra Bắc năm 1868, làm Tri phủ Đa Phúc, rồi Tri phủ Lạng Giang (Bắc Giang), Án sát Nam Định, Bố chính Bắc Ninh."
+    ]
+  },
+  {
+    "id": "Q016",
+    "category": "complex_reasoning",
+    "question": "So sánh bối cảnh dẫn đến hai lần thất thủ thành Hà Nội (1873 và 1882): viên chỉ huy Pháp ở mỗi lần lấy cái cớ gì để tiến đánh và kết cục của hai vị tổng chỉ huy phía nhà Nguyễn (Nguyễn Tri Phương và Hoàng Diệu) có điểm gì giống và khác nhau?",
+    "ground_truth": "Năm 1873, Francis Garnier lấy cớ giải quyết tranh chấp giữa tay lái buôn Jean Dupuis với chính quyền nhà Nguyễn rồi hợp binh với Dupuis đánh thành; Nguyễn Tri Phương bị thương nặng, bị Pháp bắt và từ chối cứu chữa rồi cự tuyệt ăn uống mà mất. Năm 1882, Henri Rivière lấy cớ Việt Nam không tôn trọng hiệp ước 1873, giao thiệp với Trung Hoa và dung túng quân Cờ Đen; thành thất thủ sau vài giờ nổ súng và Tổng đốc Hoàng Diệu tự vẫn. Cả hai vị đều chọn cái chết tuẫn tiết chứ không đầu hàng.",
+    "source_titles": [
+      "Trận thành Hà Nội (1873)",
+      "Nguyễn Tri Phương",
+      "Trận thành Hà Nội (1882)"
+    ],
+    "evidences": [
+      "Năm 1873, Soái phủ Nam Kỳ phái Francis Garnier đem quân ra Hà Nội, lấy cớ giúp thương nghị sự tranh cãi giữa tay lái buôn Jean Dupuis và chính quyền nhà Nguyễn ở Bắc kỳ.",
+      "Thành Hà Nội thất thủ, ông bị thương nặng và bị quân Pháp bắt giữ, lính Pháp đã đề nghị cứu chữa cho ông nhưng ông đã từ chối và cự tuyệt",
+      "Đầu năm 1882, lấy cớ Việt Nam không tôn trọng hiệp ước năm 1873 mà lại đi giao thiệp với Trung Hoa, dung túng quân Cờ Đen (một nhánh quân của Thái Bình Thiên Quốc) ngăn trở việc giao thông trên sông Hồng của người Pháp, Đại tá Henri Rivière của Hải quân Pháp cho tàu chiến cùng hơn 400 quân đóng trại tại Đồn Thủy",
+      "Kết quả thành Hà Nội thất thủ nhanh chóng chỉ sau vài giờ nổ súng, Tổng đốc Hoàng Diệu tự vẫn."
+    ]
+  },
+  {
+    "id": "Q017",
+    "category": "complex_reasoning",
+    "question": "Từ cái chết của vua Tự Đức (1883) đến khi ký Hòa ước Quý Mùi (Harmand) tháng 8/1883, hai vị phụ chính Nguyễn Văn Tường và Tôn Thất Thuyết đã liên tiếp phế truất và đưa những vị vua nào lên ngôi, dẫn tới hậu quả gì cho chính vua Hiệp Hòa?",
+    "ground_truth": "Sau khi Tự Đức mất, hai phụ chính hạch tội phế bỏ Dục Đức (chỉ ở ngôi 3 ngày rồi bị bỏ đói chết) và đưa Hiệp Hòa lên ngôi. Dưới sức ép của Pháp sau sự rối ren triều chính, Hiệp Hòa buộc phải ký Hòa ước Quý Mùi (Harmand) ngày 25/8/1883 công nhận sự bảo hộ của Pháp và sáp nhập Bình Thuận vào Nam Bộ; không lâu sau, do bất đồng và nghi kỵ với hai phụ chính, Hiệp Hòa cũng bị phế và ép uống thuốc độc chết sau hơn 4 tháng tại vị.",
+    "source_titles": [
+      "Hiệp Hòa",
+      "Hòa ước Quý Mùi, 1883"
+    ],
+    "evidences": [
+      "Theo di chiếu, người con nuôi là Nguyễn Phúc Ưng Chân (tức vua Dục Đức) lên nối ngôi nhưng chỉ 3 ngày, thậm chí chưa kịp đặt niên hiệu, thì Ưng Chân bị hai Phụ chính Đại thần là Tôn Thất Thuyết và Nguyễn Văn Tường hạch tội để phế bỏ và bị bỏ đói đến chết vào ngày 06/10/1883.",
+      "Năm 1883, Hiệp Hòa buộc phải ký Hiệp ước Harmand với Pháp với những điều khoản nặng nề, như nước Nam phải chấp nhận sự bảo hộ của Pháp và Pháp có quyền kiểm soát quan hệ của nước Nam với các quốc gia khác, kể cả Trung Hoa; và tỉnh Bình Thuận phải nhập vào Nam Bộ do Pháp chiếm làm thuộc địa.",
+      "Hai người thấy vua có lòng nghi, sợ để lâu thành vạ, bèn vào tâu với bà Từ Dụ Thái hậu để lập ông Dưỡng Thiện là con nuôi thứ ba của vua Dực Tông [vua Tự Đức], rồi bắt vua Hiệp Hòa đem ra phủ ông Dục Đức cho uống thuốc độc chết. Vua Hiệp Hòa làm vua được hơn 4 tháng, sử gọi là Phế Đế.",
+      "Bản Hòa ước được hai bên ký kết ngày 23 Tháng Bảy âm lịch triều Hiệp Hòa, tức ngày 25 tháng 8 năm 1883."
+    ]
+  },
+  {
+    "id": "Q018",
+    "category": "complex_reasoning",
+    "question": "Sau Hòa ước Giáp Thân (1884) dưới triều Kiến Phúc, vì sao hai phụ chính Nguyễn Văn Tường và Tôn Thất Thuyết lại bỏ qua ông hoàng lớn tuổi là Chánh Mông (sau là Đồng Khánh) để lập Ưng Lịch (vua Hàm Nghi) khi vua Kiến Phúc qua đời?",
+    "ground_truth": "Theo sử liệu, hai ông sợ lập người lớn tuổi thì dễ mất quyền lực (và lại cho rằng nếu vua Kiến Phúc không còn thì Hòa ước Giáp Thân 1884 sẽ mất hiệu lực), nên đã bỏ qua ông hoàng Chánh Mông để lập công tử Ưng Lịch mới 12–14 tuổi lên ngôi, lấy hiệu là Hàm Nghi.",
+    "source_titles": [
+      "Kiến Phúc",
+      "Phong trào Cần Vương"
+    ],
+    "evidences": [
+      "Thắng thế, ngày 13 tháng 5 (âm lịch) năm đó (tức ngày 6 tháng 6 năm 1884), đại diện Pháp Jules Patenôtre ký tờ hòa ước mới với triều đình nhà Nguyễn. Đó là Hòa ước Giáp Thân (1884), công nhận cuộc bảo hộ của Pháp và chia nước Việt ra làm hai khu vực là Trung Kỳ và Bắc Kỳ.",
+      "Theo Trần Trọng Kim, hai ông Tường và Thuyết sợ lập người lớn tuổi, mình dễ mất quyền, nên mới bỏ qua ông hoàng Chánh Mông mà lập Công tử Ưng Lịch mới 12 tuổi. Đó chính là vua Hàm Nghi.",
+      "Ngày 31 tháng 7 năm 1884, Tôn Thất Thuyết cho phế truất vua Kiến Phúc – một ông vua có tư tưởng thân Pháp – và đưa Ưng Lịch mới 14 tuổi lên ngôi, lấy hiệu là Hàm Nghi."
+    ]
+  },
+  {
+    "id": "Q019",
+    "category": "complex_reasoning",
+    "question": "Mối liên hệ gia tộc giữa ba vị vua được an táng chung tại An Lăng (lăng Dục Đức) là gì và hành trình để cả ba vị đều nằm tại khu lăng này diễn ra qua các mốc thời gian nào?",
+    "ground_truth": "Dục Đức là cha của Thành Thái và ông nội của Duy Tân. Sau khi Dục Đức bị phế và chôn sơ sài ở An Cựu, con ông là vua Thành Thái lên ngôi (1889) đã cho xây An Lăng để thờ cha; năm 1954 Thành Thái mất được đưa về an táng tại khuôn viên An Lăng; đến năm 1987, hài cốt vua Duy Tân (con trai Thành Thái, mất vì tai nạn máy bay ở Cộng hòa Trung Phi năm 1945) cũng được đưa về an táng cạnh lăng cha mình tại đây.",
+    "source_titles": [
+      "Quần thể di tích Cố đô Huế",
+      "Thành Thái",
+      "Duy Tân"
+    ],
+    "evidences": [
+      "Lăng Dục Đức tên chữ An Lăng tọa lạc tại thôn Tây Nhất, làng An Cựu, xưa thuộc huyện Hương Thủy, nay thuộc phường An Cựu, thành phố Huế, cách trung tâm thành phố chưa đầy 2 km; là nơi an táng của 3 vua nhà Nguyễn: Dục Đức, Thành Thái và Duy Tân. Dục Đức lên ngôi năm 1883 được 3 ngày thì bị phế trất và mất, sau này con ông là vua Thành Thái (lên ngôi năm 1889) cho xây lăng để thờ cha đặt tên là An Lăng.",
+      "Ông mất ngày 20 tháng 3 năm 1954 tại Sài Gòn và được an táng tại khuôn viên thành An Lăng (lăng Dục Đức) tại xã An Cựu, huyện Hương Thủy, tỉnh Thừa Thiên, hưởng thọ 75 tuổi.",
+      "Ngày 28 tháng 3 năm 1987, thi hài ông được đưa từ M'Baiki, Cộng hòa Trung Phi về Việt Nam, rồi đưa về an táng tại Lăng Dục Đức, Huế cạnh lăng mộ vua cha Thành Thái."
+    ]
+  },
+  {
+    "id": "Q020",
+    "category": "complex_reasoning",
+    "question": "Hai cha con cựu hoàng Thành Thái và Duy Tân đã bị thực dân Pháp đày ra cùng một hòn đảo nào vào năm 1916, vì biến cố gì liên quan đến Việt Nam Quang phục Hội và điều gì xảy ra với mỗi người sau Chiến tranh thế giới thứ hai?",
+    "ground_truth": "Cả hai cha con bị đày ra đảo Réunion (Ấn Độ Dương) vào năm 1916 sau khi vua Duy Tân bí mật liên lạc với các lãnh tụ Việt Nam Quang phục Hội như Thái Phiên, Trần Cao Vân dự định khởi nghĩa nhưng kế hoạch bại lộ. Trong Thế chiến II, Duy Tân gia nhập quân Đồng Minh và tử nạn máy bay năm 1945 ở Cộng hòa Trung Phi; còn Thành Thái đến tháng 5 năm 1947 mới được phép về Việt Nam sống tại Vũng Tàu rồi mất năm 1954 ở Sài Gòn.",
+    "source_titles": [
+      "Thành Thái",
+      "Duy Tân"
+    ],
+    "evidences": [
+      "Đến nǎm 1916 ông bị đày ra đảo Réunion cùng với con trai là vua Duy Tân.",
+      "Đầu tháng 5 năm 1947 (sau khi vua Duy Tân mất), nhờ sự vận động của con gái và con rể của ông, vợ chồng luật sư Vương Quang Nhường, cựu hoàng Thành Thái mới được cho về Việt Nam. Ông cùng gia đình sống ở Villa Anna tại Cap Saint Jacques (Vũng Tàu ngày nay).",
+      "Năm 1916, lúc ở châu Âu có cuộc Đại chiến, ông bí mật liên lạc với các lãnh tụ Việt Nam Quang phục Hội như Thái Phiên, Trần Cao Vân dự định khởi nghĩa. Tuy nhiên, dự định bại lộ và Duy Tân bị bắt ngày 6 tháng 5 và đến ngày 3 tháng 11 năm 1916 ông bị đem an trí trên đảo Réunion ở Ấn Độ Dương.",
+      "Trong Chiến tranh thế giới thứ hai (1939 - 1945) ông gia nhập quân Đồng Minh chống phát xít Đức. Ngày 26 tháng 12 năm 1945, ông tử nạn trong vụ tai nạn máy bay ở Cộng hòa Trung Phi, khi ông mới 45 tuổi."
+    ]
+  },
+  {
+    "id": "Q021",
+    "category": "complex_reasoning",
+    "question": "Khởi nghĩa Hương Khê có nguồn gốc gắn liền với sự kiện nào do Tôn Thất Thuyết và vua Hàm Nghi phát động năm 1885, và cái chết của tướng Cao Thắng năm 1893 đã ảnh hưởng thế nào đến giai đoạn cuối của cuộc khởi nghĩa do Phan Đình Phùng lãnh đạo?",
+    "ground_truth": "Khởi nghĩa Hương Khê là đỉnh cao của Phong trào Cần Vương, bùng nổ sau khi Tôn Thất Thuyết tấn công quân Pháp tại Huế (tháng 7/1885) thất bại, đưa vua Hàm Nghi ra Tân Sở (Quảng Trị) hạ chiếu Cần Vương. Sau khi tướng chế súng đắc lực là Cao Thắng tử trận năm 1893, Phan Đình Phùng mất đi trợ thủ quan trọng nhất; đến năm 1895 Pháp điều Nguyễn Thân phối hợp với Duvillier đem 3.000 quân bao vây, bít đường tiếp vận khiến nghĩa quân thiếu thốn vũ khí, lương thực, phải chạy quanh giữa núi Quạt và núi Vũ Quang rồi suy yếu sau khi Phan Đình Phùng hy sinh.",
+    "source_titles": [
+      "Phong trào Cần Vương",
+      "Phan Đình Phùng",
+      "Khởi nghĩa Hương Khê"
+    ],
+    "evidences": [
+      "Sáng mùng 5 tháng 7, Tôn Thất Thuyết đã đưa vua Hàm Nghi cùng đoàn tùy tùng rời kinh đô Huế chạy ra sơn phòng Tân Sở (Quảng Trị). Tại đây, ngày 13 tháng 7 năm 1885, Tôn Thất Thuyết, lấy danh nghĩa vua Hàm Nghi, đã hạ chiếu Cần Vương lần thứ nhất.",
+      "Năm 1893 Cao Thắng tử trận khiến Phan Đình Phùng bị mất đi một cộng sự đắc lực. Năm 1895 Pháp điều Nguyễn Thân đến phối hợp với công sứ Nghệ An là Duvillier đem 3.000 lính đi đàn áp cuộc khởi nghĩa Hương Khê. Quân chủ lực của Phan Đình Phùng bị đối phương bít đường tiếp vận, nên vũ khí, lương thực, quân số thảy đều thiếu thốn, khó bù đắp.",
+      "Lãnh đạo chính của khởi nghĩa là Đình nguyên tiến sĩ Phan Đình Phùng (1847 - 1895), và một cộng sự đắc lực của ông là tướng Cao Thắng (1864 - 1893)."
+    ]
+  },
+  {
+    "id": "Q022",
+    "category": "complex_reasoning",
+    "question": "Vua Đồng Khánh lên ngôi năm 1885 trong hoàn cảnh nào sau biến cố ở Kinh thành Huế, và công trình điện thờ nào do Đồng Khánh xây dựng đã được con ông là Khải Định hoặc vua Thành Thái xử lý khác nhau ra sao về mặt lăng tẩm và cung điện?",
+    "ground_truth": "Sau khi triều đình Huế thất bại trước quân Pháp năm 1885 và vua Hàm Nghi cùng Tôn Thất Thuyết bỏ chạy ra Quảng Trị, người Pháp đã lập Đồng Khánh (con nuôi Tự Đức) lên ngôi. Trước khi mất, Đồng Khánh xây Điện Truy Tư để thờ cha mình là Kiên Thái Vương; khi ông đột ngột qua đời, vua Thành Thái kế vị trong cảnh kinh tế suy kiệt không xây được lăng quy củ nên đổi Điện Truy Tư thành điện Ngưng Hy để làm lăng thờ Đồng Khánh (Tư Lăng). Sau này, con trai Đồng Khánh là Khải Định lại xây dựng Điện Kiến Trung (1921–1923) và Lăng Khải Định (Ứng Lăng, từ 1920) với kiến trúc pha trộn Đông–Tây.",
+    "source_titles": [
+      "Đồng Khánh",
+      "Quần thể di tích Cố đô Huế"
+    ],
+    "evidences": [
+      "Đồng Khánh nguyên là con nuôi của vua Tự Đức. Năm 1885, sau khi triều đình Huế bị thất bại trước quân đội Pháp trong trận Kinh thành Huế, vua Hàm Nghi và Tôn Thất Thuyết bỏ chạy ra Quảng Trị, người Pháp đã lập ông lên làm vua, lập ra chính quyền",
+      "Lăng Đồng Khánh còn gọi là Tư Lăng tọa lạc giữa một vùng quê thuộc làng Cư Sĩ, xã Dương Xuân ngày trước (nay là thôn Thượng Hai, phường Thủy Xuân, thành phố Huế). Nguyên trước đây là Điện Truy Tư được vua Đồng Khánh xây dựng để thờ cha mình là Kiên Thái Vương. Khi Đồng Khánh mắc bệnh và đột ngột qua đời. Vua Thành Thái (1889-1907) kế vị trong bối cảnh đất nước gặp nhiều khó khăn, kinh tế suy kiệt nên không thể xây cất lăng tẩm quy củ cho vua tiền nhiệm, đành lấy điện Truy Tư đổi làm Ngưng Hy để thờ vua Đồng Khánh.",
+      "Điện Kiến Trung trong Tử Cấm thành (Huế) được vua Khải Định cho xây vào năm 1921-1923 cùng thời gian với xây lăng để làm nơi sinh hoạt của vua trong hoàng cung."
+    ]
+  },
+  {
+    "id": "Q023",
+    "category": "complex_reasoning",
+    "question": "Chủ quyền đối với hai quần đảo Hoàng Sa và Trường Sa cùng công trình Kinh thành Huế đã được thực thi và hoàn thiện nối tiếp qua hai triều vua Gia Long và Minh Mạng như thế nào?",
+    "ground_truth": "Với Hoàng Sa và Trường Sa: từ năm 1816 Gia Long ra lệnh tiếp thu Hoàng Sa, cắm cờ và đo thủy trình; sang thời Minh Mạng, triều đình cho xây đền, đặt bia đá, đóng cọc, trồng cây và giao Đội Hoàng Sa, Đội Bắc Hải tuần tiễu, khai thác, thu thuế và bảo vệ biên phòng hai quần đảo. Với Kinh thành Huế: Gia Long khảo sát từ năm 1803, khởi công xây từ năm 1805 và đến năm 1832 dưới triều Minh Mạng thì được hoàn chỉnh.",
+    "source_titles": [
+      "Nhà Nguyễn",
+      "Kinh thành Huế"
+    ],
+    "evidences": [
+      "Đối với hai quần đảo Hoàng Sa và Trường Sa, vua Gia Long từ năm 1816 đã chính thức ra lệnh tiếp thu Hoàng Sa, cắm cờ trên đảo và đo thủy trình. Sang triều Minh Mạng, nhà Nguyễn cho xây đền, đặt bia đá, đóng cọc và trồng cây. Đội Hoàng Sa và Đội Bắc Hải được trao nhiều nhiệm vụ hơn: khai thác, tuần tiễu, thu thuế dân trên đảo và nhiệm vụ biên phòng bảo vệ hai quần đảo.",
+      "Kinh thành Huế được vua Gia Long tiến hành khảo sát từ năm 1803, khởi công xây dựng từ 1805 và hoàn chỉnh vào năm 1832 dưới triều vua Minh Mạng."
+    ]
+  },
+  {
+    "id": "Q024",
+    "category": "complex_reasoning",
+    "question": "Mối liên hệ giữa vua Khải Định, viên cựu Khâm sứ Charles và vua Bảo Đại ảnh hưởng thế nào đến tuổi thơ học tập của Bảo Đại tại Pháp và cung điện nơi Bảo Đại sinh hoạt sau khi về nước?",
+    "ground_truth": "Bảo Đại (Nguyễn Phúc Vĩnh Thụy) là con trai duy nhất của vua Khải Định. Khi Bảo Đại sang Pháp học, vua cha Khải Định đã ủy thác cho cựu Khâm sứ Pháp tại Huế là ông Charles trông nom dạy dỗ, mỗi buổi trưa đi học về Bảo Đại phải ở nhà ông Charles tại phố Rue des Bourdonnais cho đến chiều tối. Sau khi về nước, Bảo Đại cho tu sửa và tân trang tiện nghi Tây phương cho Điện Kiến Trung (vốn do Khải Định xây dựng năm 1921–1923) để cùng Hoàng hậu Nam Phương sinh sống.",
+    "source_titles": [
+      "Bảo Đại",
+      "Quần thể di tích Cố đô Huế"
+    ],
+    "evidences": [
+      "Nguyễn Phúc Vĩnh Thụy, tên tục lúc bé là Mệ Vững, sinh ngày 22 tháng 10 năm 1913 tại kinh thành Huế, là con trai duy nhất của vua Khải Định, mẹ là Hoàng Thị Cúc.",
+      "Khi Bảo Đại quay về Pháp, vua cha Khải Định đã uỷ thác cho ông Charles trông nom con trai. Hàng ngày, cứ vào buổi trưa, đi học về, Bảo Đại đến nhà của ông Charles ở phố Rue des Bourdonnais và ở đó không được đi đâu cho đến chiều tối.",
+      "Điện Kiến Trung trong Tử Cấm thành (Huế) được vua Khải Định cho xây vào năm 1921-1923 cùng thời gian với xây lăng để làm nơi sinh hoạt của vua trong hoàng cung. Sau này, vua Bảo Đại cho tu sửa lại điện, tân trang các tiện nghi Tây phương và cùng hoàng hậu Nam Phương dọn về ở tại đây."
+    ]
+  },
+  {
+    "id": "Q053",
+    "category": "complex_reasoning",
+    "question": "Trong giai đoạn 1800–1802, hai công thần Võ Tánh và Ngô Tùng Châu đã phối hợp giữ thành nào để tạo điều kiện cho Nguyễn Ánh đánh lấy Phú Xuân, và kết cục của cả hai khi thành đó thất thủ ra sao?",
+    "ground_truth": "Võ Tánh và Ngô Tùng Châu cùng tử thủ thành Quy Nhơn (Bình Định) suốt hơn một năm trước vòng vây của Trần Quang Diệu và Vũ Văn Dũng, giúp Nguyễn Ánh rảnh tay vượt biển đánh chiếm Phú Xuân tháng 5/1801. Đầu năm 1802 khi thành Quy Nhơn thất thủ, cả Võ Tánh và Ngô Tùng Châu đều tự vẫn để xin tha mạng cho binh sĩ.",
+    "source_titles": [
+      "Nhà Nguyễn",
+      "Ngô Tùng Châu"
+    ],
+    "evidences": [
+      "Thấy thế Tây Sơn vây Quy Nhơn còn mạnh, Nguyễn Ánh cho người lẻn mang thư đến bảo tướng quân Nguyễn giữ thành là Võ Tánh mở đường máu mà trốn ra nhưng Võ Tánh quyết tử thủ để tạo điều kiện cho Nguyễn Ánh đánh Phú Xuân, việc này khiến thời gian hai danh tướng Tây Sơn bị cầm chân lên hơn một năm.",
+      "Đầu năm 1802, Tây Sơn mới chiếm lại thành Quy Nhơn, Võ Tánh tự vẫn để xin tha mạng cho binh sĩ.",
+      "Cùng với Võ Tánh, ông đã ra sức cố thủ thành Bình Định trong nhiều tháng dài, cầm chân được đội quân hùng mạnh của nhà Tây Sơn, tạo cơ hội cho chúa Nguyễn vượt biển đánh lấy được kinh đô Phú Xuân, hoàn thành công cuộc thống nhất Việt Nam."
+    ]
+  },
+  {
+    "id": "Q054",
+    "category": "complex_reasoning",
+    "question": "Mối liên hệ gia đình giữa Lê Văn Khôi và Nông Văn Vân là gì, và khi Lê Văn Khôi nổi dậy ở miền Nam (1833), hành động đối phó của vua Minh Mạng đã dẫn đến cuộc nổi dậy nào ở miền Bắc?",
+    "ground_truth": "Tri châu Bảo Lạc (Tuyên Quang) Nông Văn Vân là anh vợ của Lê Văn Khôi. Khi Lê Văn Khôi chiếm thành Gia Định (Phiên An) ở miền Nam, vua Minh Mạng sai bắt họ hàng của Khôi ở miền Bắc đem về Kinh xử tội, khiến Nông Văn Vân nổi dậy từ ngày 2/7/1833 và mở rộng ra nhiều tỉnh miền núi phía Bắc (Hà Giang, Tuyên Quang, Cao Bằng, Bắc Kạn, Lạng Sơn, Thái Nguyên).",
+    "source_titles": [
+      "Minh Mạng",
+      "Cuộc nổi dậy Lê Văn Khôi"
+    ],
+    "evidences": [
+      "Theo Việt Nam sử lược, Lê Văn Khôi vốn là người Bắc, có họ hàng bà con ở mạn Tuyên Quang, Cao Bằng, bởi vậy Minh Mạng sai tìm bắt họ hàng của Khôi đem về Kinh xử tội. Tri châu Bảo Lạc (Tuyên Quang) Nông Văn Vân là anh vợ Khôi, bị quan quân bắt bớ, bèn nổi lên xưng \"Tiết chế Thượng tướng quân\".",
+      "Cuộc nổi loạn diễn ra từ ngày 2 tháng 7 năm 1833. Nông Văn Vân lập căn cứ ở Bảo Lạc, được nhiều tù trưởng và người dân tộc trong vùng hưởng ứng. Quân nổi loạn nhanh chóng mở rộng hoạt động ra các tỉnh Hà Giang, Tuyên Quang, Cao Bằng, Bắc Kạn, Lạng Sơn, Thái Nguyên và chiếm các tỉnh thành."
+    ]
+  },
+  {
+    "id": "Q055",
+    "category": "complex_reasoning",
+    "question": "Cuộc nổi dậy Lê Văn Khôi (1833–1835) đã kéo theo sự can thiệp của nước ngoài nào vào lãnh thổ Đại Nam, và hai vị tướng Trương Minh Giảng cùng Nguyễn Tri Phương đã đóng vai trò gì trong giai đoạn này ở Nam Kỳ và Chân Lạp?",
+    "ground_truth": "Khi yếu thế, Lê Văn Khôi nhờ giáo sĩ phương Tây sang cầu viện Xiêm La, dẫn đến Chiến tranh Việt – Xiêm (1833–1834) với hai đợt tấn công của quân Xiêm nhưng đều bị quân Việt đánh bại. Trong quá trình đó, vua Minh Mạng cử Trương Minh Giảng (cùng Tống Phúc Lương, Nguyễn Xuân, Phan Văn Thúy, Trần Văn Năng) vào đánh Khôi và lấy lại Biên Hòa; năm 1835 Nguyễn Tri Phương cũng nhận lệnh vào Gia Định cùng Trương Minh Giảng bình định các vùng mới khai hoang, còn Trương Minh Giảng lập đồn bảo hộ Chân Lạp.",
+    "source_titles": [
+      "Cuộc nổi dậy Lê Văn Khôi",
+      "Chiến tranh Việt – Xiêm (1833–1834)",
+      "Nguyễn Tri Phương"
+    ],
+    "evidences": [
+      "Lê Văn Khôi yếu thế, bèn nhờ giáo sĩ phương Tây đi sang cầu viện Xiêm La. Xiêm La nhân muốn lấn chiếm Đại Nam bèn nhận lời giúp, dẫn đến Chiến tranh Việt – Xiêm (1833–1834).",
+      "Vua Minh Mạng liền cử Tống Phúc Lương, Nguyễn Xuân, Phan Văn Thúy, Trương Minh Giảng và Trần Văn Năng đem thủy bộ binh tượng vào đánh Khôi.",
+      "Chiến tranh Việt – Xiêm (1833–1834) là một cuộc chiến gồm hai đợt tấn công của quân Xiêm vào lãnh thổ Việt Nam thời Nhà Nguyễn của vua Minh Mạng, đợt thứ nhất khởi đầu từ tháng 11 năm 1833, đợt thứ hai tấn công từ tháng Giêng năm Giáp Ngọ (1834), đến tháng Năm cùng năm thì kết thúc. Sau cùng, quân Việt chiến thắng.",
+      "Năm 1835 ông nhận lệnh vua Minh Mạng vào Gia Định cùng Trương Minh Giảng bình định các vùng mới khai hoang."
+    ]
+  },
+  {
+    "id": "Q056",
+    "category": "complex_reasoning",
+    "question": "Vì sao sau Hiệp ước Nhâm Tuất (1862), Pháp vẫn tiếp tục tiến tới ký Hòa ước Giáp Tuất (1874), và sự kiện liên quan đến Francis Garnier ở Bắc Kỳ năm 1873 đã tác động thế nào đến tiến trình này?",
+    "ground_truth": "Sau khi chiếm trọn 3 tỉnh miền Đông (1862) rồi lấy nốt 3 tỉnh miền Tây Nam Kỳ (1867) sau khi Phan Thanh Giản giao thành, Pháp tiến ra Bắc Kỳ năm 1873 (Francis Garnier lấy cớ vụ Jean Dupuis đánh chiếm thành Hà Nội và nhiều tỉnh đồng bằng Bắc Kỳ, dù sau đó bị Quân Cờ Đen giết tại Cầu Giấy và Paul Philastre phải trả lại các thành). Tình hình rối ren ở Bắc Kỳ và việc chiếm Tây Nam Kỳ làm vi phạm Hiệp ước 1862, dẫn tới việc Pháp thay thế bằng Hòa ước Giáp Tuất 1874 có lợi hơn cho Pháp.",
+    "source_titles": [
+      "Hòa ước Giáp Tuất (1874)",
+      "Trận thành Hà Nội (1873)",
+      "Quân Cờ Đen"
+    ],
+    "evidences": [
+      "Tình hình diễn ra ở Bắc Kỳ cũng như sự chiếm đóng các tỉnh Tây Nam Kỳ dẫn tới vi phạm vào bản Hiệp ước Nhâm Tuất 1862 mà hai bên đã ký, và dẫn tới việc Pháp thay thế hiệp ước mới bằng bản Hoà ước Giáp Tuất 1874 có lợi hơn cho Pháp.",
+      "Năm 1873, Soái phủ Nam Kỳ phái Francis Garnier đem quân ra Hà Nội, lấy cớ giúp thương nghị sự tranh cãi giữa tay lái buôn Jean Dupuis và chính quyền nhà Nguyễn ở Bắc kỳ.",
+      "Mặc dù Garnier đã chết, nỗ lực chiếm lại Hà Nội đã thất bại và người Pháp vẫn nắm quyền kiểm soát phần lớn đồng bằng sông Hồng. Tuy nhiên, chính phủ Pháp không chấp thuận cuộc chinh phạt trái phép, trung úy Paul Philastre được cử đi đuổi người của Garnier khỏi các thành mà họ chiếm đóng và đưa họ trở về Sài Gòn vào tháng 2 năm 1874."
+    ]
+  },
+  {
+    "id": "Q057",
+    "category": "complex_reasoning",
+    "question": "Quân Cờ Đen (dưới quyền Lưu Vĩnh Phúc) đã đóng vai trò gì trong cả hai trận Cầu Giấy năm 1873 và năm 1883, và cái chết của hai chỉ huy Pháp tại đây gắn với các biến cố thành Hà Nội như thế nào?",
+    "ground_truth": "Năm 1873, sau khi Francis Garnier chiếm thành Hà Nội, Quân Cờ Đen tiến đánh ở Cầu Giấy khiến Garnier tử trận (12/1873). Năm 1882–1883, sau khi Henri Rivière đánh chiếm thành Hà Nội (25/4/1882, Tổng đốc Hoàng Diệu tự vẫn), Quân Cờ Đen của Lưu Vĩnh Phúc lại khiêu chiến và phục kích giết chết Rivière tại trận Cầu Giấy (1883), buộc tàn quân Pháp rút về cố thủ trong thành Hà Nội và xin tiếp viện từ Hải Phòng.",
+    "source_titles": [
+      "Trận Cầu Giấy (1873)",
+      "Trận Cầu Giấy (1883)",
+      "Lưu Vĩnh Phúc"
+    ],
+    "evidences": [
+      "Khoảng 500, 600 quân Cờ đen xuất hiện, đứng đầy trên đường lộ Phủ Hoài. Cách xa ở phía sau nhóm quân Cờ đen là quan binh triều đình Huế.",
+      "Ngày 24 tháng 4, sau khi nhận được 250 quân Pháp từ miền Nam đến tiếp viện, Rivière gửi tối hậu thư cho Tổng đốc Hoàng Diệu, đòi giao nộp thành ngay lập tức. Khi Hoàng Diệu còn chưa kịp trả lời, thì pháo thuyền của quân Pháp đã nổ súng bắn vào thành.",
+      "Cũng có tài liệu cho rằng quân Cờ Đen đã đột nhập vào thành Hà Nội và dán yết thị khiêu chiến, thách Henri Rivière đưa quân ra cánh đồng phủ Hoài Đức và giết hắn tại đây",
+      "Đến 9 giờ 30 thì tàn quân Pháp rút về tới thành Hà Nội trong sự truy đuổi ráo riết của quân Cờ Đen. Quân Pháp trong thành buộc phải cố thủ và phái người tới Hải Phòng xin thêm quân tiếp viện."
+    ]
+  },
+  {
+    "id": "Q058",
+    "category": "complex_reasoning",
+    "question": "Hoàng thái hậu Từ Dụ giữ vai trò gì trong triều đình Huế suốt hơn nửa thế kỷ (1847–1901), và tên của bà liên hệ thế nào với hai phụ chính Nguyễn Văn Tường – Tôn Thất Thuyết trong biến cố phế lập vua Hiệp Hòa năm 1883?",
+    "ground_truth": "Từ Dụ Thái hậu (phi tần của vua Thiệu Trị, thân mẫu vua Tự Đức) là biểu tượng triều đình Huế từ năm 1847 đến khi băng hà năm 1901 dưới thời Thành Thái. Năm 1883, khi muốn phế truất và trừ khử vua Hiệp Hòa, Nguyễn Văn Tường và Tôn Thất Thuyết đã vào tâu với Hoàng thái hậu Từ Dụ để xin lập Dưỡng Thiện (Kiến Phúc) làm vua thay thế.",
+    "source_titles": [
+      "Từ Dụ",
+      "Hiệp Hòa"
+    ],
+    "evidences": [
+      "Nghi Thiên Chương Hoàng hậu (chữ Hán: 儀天章皇后; 20 tháng 6 năm 1810 - 22 tháng 5 năm 1901) thường gọi Từ Dụ Thái hậu (慈裕太后), là phi tần của Hoàng đế Thiệu Trị, thân mẫu của Hoàng đế Tự Đức trong lịch sử Việt Nam.",
+      "Bà là biểu tượng triều đình tại kinh thành Huế từ lúc trở thành Hoàng thái hậu dưới triều vua Tự Đức năm 1847 cho đến khi băng hà vào năm 1901 dưới thời Thành Thái.",
+      "Hai người thấy vua có lòng nghi, sợ để lâu thành vạ, bèn vào tâu với bà Từ Dụ Thái hậu để lập ông Dưỡng Thiện là con nuôi thứ ba của vua Dực Tông [vua Tự Đức], rồi bắt vua Hiệp Hòa đem ra phủ ông Dục Đức cho uống thuốc độc chết."
+    ]
+  },
+  {
+    "id": "Q059",
+    "category": "complex_reasoning",
+    "question": "So sánh sự thay đổi về phân chia lãnh thổ hành chính Việt Nam giữa Hòa ước Giáp Thân (1884) và cấu trúc Liên bang Đông Dương thời Pháp thuộc sau này.",
+    "ground_truth": "Hòa ước Giáp Thân (6/6/1884) chia Việt Nam thành ba xứ với ba chế độ khác nhau: Nam Kỳ (Cochinchine) là thuộc địa Pháp, còn Bắc Kỳ (Tonkin) và Trung Kỳ (Annam) là xứ Pháp bảo hộ (triều Nguyễn trên danh nghĩa vẫn kiểm soát). Sau này dưới thời Pháp thuộc, ba xứ đó cùng với Cao Miên (Campuchia), Ai Lao (Lào) và nhượng địa Quảng Châu Loan được gom chung vào Liên bang Đông Dương (Union indochinoise / Đông Pháp).",
+    "source_titles": [
+      "Hòa ước Giáp Thân (1884)",
+      "Pháp thuộc",
+      "Liên bang Đông Dương"
+    ],
+    "evidences": [
+      "Chia nước Việt Nam ra làm ba xứ: Bắc Kỳ (Tonkin), Trung Kỳ (Annam), Nam Kỳ (Cochinchine) dưới ba chế độ khác nhau; mỗi kỳ có một chế độ cai trị riêng như là ba nước riêng biệt. Nam Kỳ là xứ thuộc địa Pháp; Bắc Kỳ và Trung Kỳ là xứ Pháp bảo hộ nhưng triều đình nhà Nguyễn trên danh nghĩa vẫn được quyền kiểm soát.",
+      "Mất chủ quyền, Việt Nam bị chia cắt thành 3 xứ riêng biệt với ba cơ cấu hành chính riêng: xứ thuộc địa Nam Kỳ và hai xứ bảo hộ Bắc và Trung Kỳ. Cao Miên (Campuchia), Ai Lao cũng chịu sự cai trị của Pháp, và nhượng địa Quảng Châu Loan tiếp theo bị gom vào Liên bang Đông Dương."
+    ]
+  },
+  {
+    "id": "Q060",
+    "category": "complex_reasoning",
+    "question": "Sự phối hợp giữa Nguyễn Thiện Thuật (Khởi nghĩa Bãi Sậy) và Nguyễn Quang Bích ở Bắc Kỳ diễn ra từ khi nào, và khi các thành Hưng Hóa, Lạng Sơn thất thủ, con đường rút lui của Nguyễn Thiện Thuật giống với lãnh tụ nào trong Phong trào Cần Vương?",
+    "ground_truth": "Cuối năm 1883, sau khi nhà Nguyễn ký Hiệp ước Harmand và ra lệnh bãi binh, Nguyễn Thiện Thuật không nghe theo mà đem quân lên Tuyên Quang cùng Nguyễn Quang Bích giữ thành. Khi thành Hưng Hóa (1884) và Lạng Sơn (1885) thất thủ, Nguyễn Thiện Thuật chạy sang Long Châu (Trung Quốc) chuẩn bị lực lượng (tương tự hướng rút sang Trung Quốc của Tôn Thất Thuyết sau này) rồi tiếp tục chỉ huy nghĩa quân Bãi Sậy đánh phá vùng đồng bằng Bắc Bộ.",
+    "source_titles": [
+      "Khởi nghĩa Bãi Sậy",
+      "Nguyễn Thiện Thuật",
+      "Nguyễn Quang Bích"
+    ],
+    "evidences": [
+      "Cuối năm 1883, sau khi ký Hiệp ước Harmand, nhà Nguyễn ra lệnh bãi binh đợi chỉ dụ. Nguyễn Thiện Thuật không nghe theo, đem quân lên Tuyên Quang cùng với Nguyễn Quang Bích giữ thành. Sau khi các thành Hưng Hóa và Lạng Sơn thất thủ, Nguyễn Thiện Thuật chạy sang Long Châu (Trung Quốc) chuẩn bị lực lượng tiếp tục chiến đấu.",
+      "Năm 1884 thành Hưng Hóa thất thủ, ông tiếp tục rút lên thành Lạng Sơn phối hợp với Lã Xuân Oai, Tuần phủ Lạng Bình (Lạng Sơn, Cao Bằng) kháng Pháp, cho tới khi thành này thất thủ năm 1885 thì trốn sang Long Châu Trung Quốc."
+    ]
+  },
+  {
+    "id": "Q061",
+    "category": "complex_reasoning",
+    "question": "Mối liên kết giữa căn cứ Ba Đình (Thanh Hóa) với phong trào Cần Vương của vua Hàm Nghi và thủ lĩnh Tống Duy Tân của khởi nghĩa Hùng Lĩnh được thể hiện như thế nào?",
+    "ground_truth": "Sau khi kinh thành Huế thất thủ năm 1885 và Tôn Thất Thuyết đưa vua Hàm Nghi lên Tân Sở ra dụ Cần Vương, Đinh Công Tráng đã chọn Ba Đình (Nga Sơn, Thanh Hóa) làm căn cứ kháng chiến lâu dài (1886–1887). Cùng hưởng ứng dụ Cần Vương, Tống Duy Tân được vua Hàm Nghi phong làm Chánh sứ sơn phòng Thanh Hóa, tham gia xây dựng chiến khu Ba Đình trước khi trực tiếp lãnh đạo khởi nghĩa Hùng Lĩnh (1887–1892).",
+    "source_titles": [
+      "Khởi nghĩa Ba Đình",
+      "Tống Duy Tân"
+    ],
+    "evidences": [
+      "Năm 1885, sau khi kinh thành Huế thất thủ, Tôn Thất Thuyết đưa vua Hàm Nghi lên chiến khu Tân Sở (Quảng Trị) ra dụ Cần Vương kêu gọi toàn dân kháng chiến. Hưởng ứng, Đinh Công Tráng đã cùng các đồng chí của mình đã chọn Ba Đình làm căn cứ kháng chiến lâu dài.",
+      "Tháng 7 năm 1885, hưởng ứng dụ Cần Vương, Tống Duy Tân được vua Hàm Nghi phong làm Chánh sứ sơn phòng Thanh Hóa. Sau đó, ông tham gia xây dựng chiến khu Ba Đình."
+    ]
+  },
+  {
+    "id": "Q062",
+    "category": "complex_reasoning",
+    "question": "Sau khi phong trào Cần Vương và Khởi nghĩa Yên Thế suy yếu/thất bại, hai sĩ phu Phan Bội Châu và Phan Châu Trinh đã mở ra hai xu hướng đấu tranh mới đầu thế kỷ XX khác nhau như thế nào về phương thức hoạt động?",
+    "ground_truth": "Phan Bội Châu lập Duy Tân hội và phát động Phong trào Đông Du (1905–1909) kêu gọi thanh niên sang Nhật Bản học tập, chuẩn bị lực lượng vũ trang/cách mạng chờ thời cơ giành độc lập; sau này chuyển sang Việt Nam Quang Phục Hội. Trong khi đó, Phan Châu Trinh phát động Phong trào Duy Tân ở Trung Kỳ (1906–1908) chủ trương bất bạo động, nâng cao dân trí, cải tổ kinh tế – giáo dục – văn hóa (dạy quốc ngữ, khoa học, ngoại ngữ, lập hội buôn tự lực).",
+    "source_titles": [
+      "Phong trào Đông Du",
+      "Phong trào Duy Tân",
+      "Thái Phiên"
+    ],
+    "evidences": [
+      "Phong trào Đông Du là một phong trào cách mạng ở Việt Nam đầu thế kỷ 20. Phong trào có mục đích kêu gọi thanh niên Việt Nam ra nước ngoài (Nhật Bản) học tập, chuẩn bị lực lượng chờ thời cơ cho việc giành lại độc lập nước nhà. Lực lượng nòng cốt cổ động và thực hiện phong trào là Duy Tân hội và Phan Bội Châu.",
+      "Phong trào Duy Tân chủ trương bất bạo động, khôi phục đất nước bằng con đường nâng cao dân trí, cải tổ xã hội về mọi mặt, trong đó có kinh tế, giáo dục và văn hoá, với các hoạt động thực tiễn như là mở mang kinh tế, lập các nhà buôn lớn để tự lực, mở trường dạy học hiện đại: dạy quốc ngữ, bỏ lối học khoa bảng từ chương, thêm khoa học và ngoại ngữ cũng như hướng đến nền chính trị dân chủ.",
+      "Chủ trương của Phan Bội Châu chuyển Duy tân hội sang tổ chức Việt Nam Quang Phục Hội."
+    ]
+  },
+  {
+    "id": "Q063",
+    "category": "complex_reasoning",
+    "question": "Tổ chức Việt Nam Quang Phục Hội (chuyển từ Duy Tân hội của Phan Bội Châu) đã kết nối trực tiếp với những nhân vật nào ở Trung Kỳ để chuẩn bị cuộc khởi nghĩa năm 1916 cùng vua Duy Tân, và kết cục của các nhân vật chủ chốt đó ra sao?",
+    "ground_truth": "Việt Nam Quang Phục Hội (chuyển từ Duy Tân hội do Phan Bội Châu chủ trương) đã kết nối trực tiếp với Thái Phiên và Trần Cao Vân ở Trung Kỳ (họp từ năm 1914 tại Đà Nẵng, cử người liên lạc Trung Quốc, Xiêm La) và bí mật liên lạc với vua Duy Tân để chuẩn bị khởi nghĩa năm 1916. Khi kế hoạch bại lộ, ngày 17/5/1916 Thái Phiên và Trần Cao Vân bị thực dân Pháp và Nam triều xử chém tại cống Chém (An Hòa, Huế) và chôn cùng một hố, còn vua Duy Tân bị bắt và đày ra đảo Réunion.",
+    "source_titles": [
+      "Thái Phiên",
+      "Trần Cao Vân",
+      "Duy Tân"
+    ],
+    "evidences": [
+      "Chủ trương của Phan Bội Châu chuyển Duy tân hội sang tổ chức Việt Nam Quang Phục Hội. Năm 1914, Thái Phiên cùng Lê Ngung tổ chức một cuộc họp các nhà yêu nước tại thành phố Đà Nẵng, Trung Kỳ. Thái Phiên và Trần Cao Vân nhiều lần cử người sang Trung Quốc, Xiêm La để đặt kế hoạch phối hợp.",
+      "Ngày 17 - 5 - 1916, cùng với hai chiến hữu của mình là Nguyễn Quang Siêu, Tôn Thất Đề và một số người khác, ông bị thực dân Pháp và Nam triều xử chém tại cống Chém (An Hòa, thành phố Huế), chôn lấp cùng một hố với Trần Cao Vân.",
+      "Năm 1916, lúc ở châu Âu có cuộc Đại chiến, ông bí mật liên lạc với các lãnh tụ Việt Nam Quang phục Hội như Thái Phiên, Trần Cao Vân dự định khởi nghĩa. Tuy nhiên, dự định bại lộ và Duy Tân bị bắt ngày 6 tháng 5 và đến ngày 3 tháng 11 năm 1916 ông bị đem an trí trên đảo Réunion ở Ấn Độ Dương."
+    ]
+  },
+  {
+    "id": "Q064",
+    "category": "complex_reasoning",
+    "question": "Phân tích mối liên hệ giữa hai danh thần phụ chính Nguyễn Văn Tường và Tôn Thất Thuyết trong hai sự kiện: ký Hòa ước Giáp Thân (1884) và biến cố Kinh thành Huế năm 1885.",
+    "ground_truth": "Cả Nguyễn Văn Tường và Tôn Thất Thuyết đều là quan phụ chính đại thần nắm quyền sau khi Tự Đức mất (1883), cùng phế lập Dục Đức, Hiệp Hòa, Kiến Phúc và đưa Hàm Nghi lên ngôi. Ngày 6/6/1884, Nguyễn Văn Tường trực tiếp đại diện nhà Nguyễn ký Hòa ước Giáp Thân (Patenôtre), nhưng sau đó hai phụ chính lại cho rằng hiệp ước sẽ mất hiệu lực khi Kiến Phúc mất và đưa Hàm Nghi lên ngôi; đến tháng 7/1885 khi Tôn Thất Thuyết tấn công quân Pháp thất bại và đưa Hàm Nghi ra Tân Sở phát chiếu Cần Vương, cục diện triều đình hoàn toàn tan vỡ.",
+    "source_titles": [
+      "Hòa ước Giáp Thân (1884)",
+      "Nguyễn Văn Tường",
+      "Phong trào Cần Vương"
+    ],
+    "evidences": [
+      "Đại diện nhà Nguyễn là Phạm Thận Duật - Toàn quyền đại thần, Tôn Thất Phan - Phó Toàn quyền đại thần, Nguyễn Văn Tường - Phụ chính đại thần và đại diện của Pháp là Jules Patenôtre - Sứ thần Cộng hoà Pháp.",
+      "Nguyễn Văn Tường (chữ Hán: 阮文祥; 1824–1886), là đại thần phụ chính của nhà Nguyễn.",
+      "Sáng mùng 5 tháng 7, Tôn Thất Thuyết đã đưa vua Hàm Nghi cùng đoàn tùy tùng rời kinh đô Huế chạy ra sơn phòng Tân Sở (Quảng Trị). Tại đây, ngày 13 tháng 7 năm 1885, Tôn Thất Thuyết, lấy danh nghĩa vua Hàm Nghi, đã hạ chiếu Cần Vương lần thứ nhất."
+    ]
+  }
+]
