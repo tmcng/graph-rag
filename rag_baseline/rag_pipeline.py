@@ -405,6 +405,7 @@ class BaselineRAG:
 
         # Lazy-load các model nặng (chỉ tải khi cần, hoặc nhận từ bên ngoài cho cache/test)
         self._embedder = embedder
+        self._embedding_client: Any = None
         self._reranker = reranker
         self._llm_client = llm_client
 
@@ -422,6 +423,9 @@ class BaselineRAG:
 
     def _get_embedder(self) -> Any:
         if self._embedder is None:
+            if self.config.embedding_provider == "api":
+                return self._get_embedding_client()
+
             from sentence_transformers import SentenceTransformer
 
             use_fp16 = self._should_use_fp16()
@@ -508,6 +512,18 @@ class BaselineRAG:
             "total_warmup_seconds": round(time.perf_counter() - t_total, 4),
         }
 
+    def _get_embedding_client(self) -> Any:
+        if self._embedding_client is None:
+            from openai import OpenAI
+
+            self._embedding_client = OpenAI(
+                base_url=self.config.embedding_base_url,
+                api_key=self.config.embedding_api_key,
+                timeout=self.config.timeout,
+                max_retries=4,
+            )
+        return self._embedding_client
+
     def _get_llm_client(self) -> Any:
         if self._llm_client is None:
             from openai import OpenAI
@@ -520,16 +536,65 @@ class BaselineRAG:
             )
         return self._llm_client
 
+    def _encode_via_api(self, texts: list[str]) -> np.ndarray:
+        """Gọi OpenAI-compatible Embeddings API theo từng batch (tối ưu 100 chunk/request, có backoff khi 429)."""
+        client = self._get_embedding_client()
+        batch_size = self.config.embedding_batch_size
+        vectors: list[list[float]] = []
+        total_batches = (len(texts) + batch_size - 1) // batch_size
+
+        for batch_idx, start in enumerate(range(0, len(texts), batch_size), start=1):
+            batch = texts[start : start + batch_size]
+            response = None
+            for attempt in range(5):
+                try:
+                    response = client.embeddings.create(
+                        model=self.config.embedding_model,
+                        input=batch,
+                    )
+                    break
+                except Exception as exc:
+                    is_rate_limit = "429" in str(exc) or "RateLimit" in type(exc).__name__
+                    if not is_rate_limit or attempt == 4:
+                        raise
+                    wait_sec = 5.0 * (2**attempt)
+                    logger.warning(
+                        "Embedding API bị 429 ở batch %d/%d -> đợi %.1fs rồi thử lại...",
+                        batch_idx,
+                        total_batches,
+                        wait_sec,
+                    )
+                    time.sleep(wait_sec)
+
+            assert response is not None
+            if all(getattr(item, "index", None) is not None for item in response.data):
+                data_sorted = sorted(response.data, key=lambda item: item.index)
+            else:
+                data_sorted = list(response.data)
+            vectors.extend(item.embedding for item in data_sorted)
+
+            # Giữ nhịp dưới 100 RPM nếu có nhiều batch liên tiếp
+            if batch_idx < total_batches:
+                time.sleep(0.65)
+
+        return np.asarray(vectors, dtype=np.float32)
+
     def _encode_texts(self, texts: list[str], show_progress: bool = False) -> np.ndarray:
-        """Encode danh sách văn bản bằng BAAI/bge-m3 và chuẩn hóa L2 để dùng Cosine Similarity."""
-        embedder = self._get_embedder()
-        embeddings = embedder.encode(
-            texts,
-            batch_size=self.config.embedding_batch_size,
-            show_progress_bar=show_progress,
-            convert_to_numpy=True,
-            normalize_embeddings=True,
-        )
+        """Encode danh sách văn bản (local SentenceTransformer hoặc API) và chuẩn hóa L2."""
+        if not texts:
+            return np.empty((0, 0), dtype=np.float32)
+
+        if self._embedder is None and self.config.embedding_provider == "api":
+            embeddings = self._encode_via_api(texts)
+        else:
+            embedder = self._get_embedder()
+            embeddings = embedder.encode(
+                texts,
+                batch_size=self.config.embedding_batch_size,
+                show_progress_bar=show_progress,
+                convert_to_numpy=True,
+                normalize_embeddings=True,
+            )
         arr = np.asarray(embeddings, dtype=np.float32)
         if arr.ndim == 1:
             arr = arr.reshape(1, -1)

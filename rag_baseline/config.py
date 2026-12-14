@@ -105,8 +105,21 @@ class RAGConfig:
     chunk_overlap: int = field(default_factory=lambda: _get_int_env("CHUNK_OVERLAP", 100))
 
     # --- Khối 2: Embedding & FAISS ---
+    embedding_provider: str = field(default_factory=lambda: _get_str_env("EMBEDDING_PROVIDER", "local"))
     embedding_model: str = field(default_factory=lambda: _get_str_env("EMBEDDING_MODEL", "BAAI/bge-m3"))
-    embedding_batch_size: int = field(default_factory=lambda: _get_int_env("EMBEDDING_BATCH_SIZE", 16))
+    embedding_base_url: str = field(
+        default_factory=lambda: _get_str_env(
+            ("EMBEDDING_BASE_URL", "BASE_URL", "LLM_BASE_URL", "OPENAI_BASE_URL"),
+            "http://localhost:11434/v1",
+        )
+    )
+    embedding_api_key: str = field(
+        default_factory=lambda: _get_str_env(
+            ("EMBEDDING_API_KEY", "API_KEY", "LLM_API_KEY", "OPENAI_API_KEY"),
+            "ollama",
+        )
+    )
+    embedding_batch_size: int = field(default_factory=lambda: _get_int_env("EMBEDDING_BATCH_SIZE", 100))
     device: str = field(default_factory=_detect_default_device)
     use_fp16: bool = field(default_factory=lambda: _get_bool_env("USE_FP16", True))
 
@@ -155,9 +168,17 @@ class RAGConfig:
         self.base_url = self.base_url.strip()
         self.api_key = self.api_key.strip()
         self.model_name = self.model_name.strip()
+        self.embedding_provider = self.embedding_provider.strip().lower()
         self.embedding_model = self.embedding_model.strip()
+        self.embedding_base_url = self.embedding_base_url.strip()
+        self.embedding_api_key = self.embedding_api_key.strip()
         self.reranker_model = self.reranker_model.strip()
         self.device = self.device.strip()
+
+        if self.embedding_provider not in {"local", "api"}:
+            raise ValueError(
+                f"embedding_provider phải là 'local' hoặc 'api' (nhận '{self.embedding_provider}')."
+            )
 
         if self.device.lower().startswith("cuda") and not _is_cuda_available():
             logger.warning(
@@ -195,7 +216,9 @@ class RAGConfig:
             "index_dir": str(self.index_dir),
             "chunk_size": self.chunk_size,
             "chunk_overlap": self.chunk_overlap,
+            "embedding_provider": self.embedding_provider,
             "embedding_model": self.embedding_model,
+            "embedding_base_url": self.embedding_base_url,
             "embedding_batch_size": self.embedding_batch_size,
             "reranker_model": self.reranker_model,
             "rerank_batch_size": self.rerank_batch_size,
