@@ -31,3 +31,37 @@ Module chấm điểm pipeline dựa trên bộ thước đo của **GraphRAG-Be
 Đầu ra mặc định:
 - `artifacts/evaluation/eval_report.json`: dữ liệu chi tiết theo từng câu (`per_question`), tổng hợp chung (`overall_comparison`), tách theo 5 loại câu hỏi (`by_category`) và chỉ số đồ thị (`graph_metrics`).
 - `artifacts/evaluation/eval_summary.md`: bảng tổng hợp Markdown sẵn sàng đưa vào báo cáo.
+
+### Dashboard và dữ liệu từng câu
+
+Dashboard đọc `artifacts/evaluation/eval_report.json`. Khi chưa có file, giao diện gắn nhãn minh họa.
+Dùng tên `rag_rerank` làm mốc so sánh. Mục phân tích lỗi ghép `rag_rerank` với
+`lightrag` theo ID và nội dung câu hỏi. Chỉ cặp điểm Accuracy 0 và 1 được xếp vào
+hai nhóm đúng/sai đối lập. Điểm một phần xuất hiện khi chọn tất cả.
+
+Báo cáo mới giữ lại các trường sau từ kết quả batch nếu có dữ liệu.
+
+- `contexts`, `subgraph` hoặc `relations` để xem bằng chứng.
+- `latency_seconds` cho P50/P95 toàn truy vấn. Các trường trong `timing_breakdown` gồm
+  `retrieval_seconds`, `graph_retrieval_seconds`, `rerank_seconds`, `llm_seconds`.
+  Dashboard lấy trung bình riêng từng trường, không cộng các giai đoạn có thể chồng nhau.
+- `context_precision` là tỷ lệ đoạn hữu ích trên số đoạn truy xuất, từ 0 đến 1.
+  Chỉ cung cấp khi đã đánh giá từng đoạn. Noise Ratio bằng 1 trừ tỷ lệ này.
+- `cost_usd` là chi phí đã ghi nhận cho từng truy vấn. Chi phí dựng chỉ mục lấy riêng
+  từ `indexing_cost` ở cấp báo cáo batch với `build_seconds`, `prompt_tokens`,
+  `completion_tokens`, `total_tokens`, `cost_usd`. RAG cũng có thể lấy thời gian từ
+  `run_info.index_meta.build_seconds`.
+
+### Phiên bản và Live
+
+- Mỗi lần đánh giá hoàn tất, báo cáo cũ được lưu thành `eval_report_<UTC>.json`.
+  Chọn đợt ở đầu Dashboard. Tệp `.checkpoint` chỉ phục vụ chấm tiếp với `--resume`.
+  Các báo cáo cũ thiếu thông tin phiên bản có thể phải chấm lại khi dùng `--resume`.
+- Batch đọc `run_info.prompt_version`, `run_info.model_id`, `run_info.chunk_size`
+  và `run_info.corpus_tokens`. RAG dùng mã băm của system prompt và cấu hình batch.
+  Tên đồ thị truyền qua `--graph` cần trùng tên hệ thống để lấy số token nguồn.
+  Chỉ các bản ghi có trạng thái ok hoặc success được chấm và tổng hợp.
+- Xem báo cáo và đổi bộ lọc không gọi model. Trang Hỏi đáp dùng các pipeline đang bật
+  và khả dụng. Số đo từng lượt được ghi nền vào `live.jsonl` trong thư mục tạm riêng
+  của phiên, không lưu câu hỏi hoặc câu trả lời vào nhật ký này. Nhãn từ khóa
+  chỉ để tham khảo, không quyết định pipeline và không tham gia chấm benchmark.

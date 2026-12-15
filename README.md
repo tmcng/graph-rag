@@ -94,15 +94,32 @@ Kết quả JSON xuất ra gồm `summary` (latency trung bình, tổng/trung b�
 
 ## 4. Tích hợp vào giao diện Streamlit — dành cho Mạnh
 
+Demo app hiện dùng FAISS index của 74 bài Nhà Nguyễn với embedding
+`sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` chạy cục bộ.
+Dựng lại bằng `.venv/Scripts/python.exe scripts/build_nha_nguyen_index.py` trên Windows.
+Chế độ upload tài liệu cũng dùng embedding này; GraphRAG chưa có pipeline tạo đồ thị
+từ tài liệu upload nên app báo chưa hỗ trợ và không dùng đồ thị mẫu để trả lời cho file đó.
+Hai công tắc RAG/GraphRAG mặc định bật khi hỏi đáp trên dữ liệu có sẵn. File tải lên chỉ
+được xử lý bởi pipeline đang bật và hỗ trợ định dạng đó; RAG chỉ nhận tài liệu nguồn,
+GraphRAG hiện chỉ nhận đồ thị đã dựng sẵn.
+Module `rag_baseline` vẫn hỗ trợ cấu hình BGE-m3 độc lập cho thí nghiệm khác.
+
 Gọi `load_index()` một lần trong `@st.cache_resource` để nạp thẳng `index.faiss` và `chunks.json` lên RAM (không embed lại tài liệu), sau đó gọi `rag.query()` trực tiếp cho từng câu hỏi người dùng nhập:
 
 ```python
 import streamlit as st
+from pathlib import Path
 from rag_baseline import BaselineRAG
+from rag_baseline.config import RAGConfig
 
 @st.cache_resource
 def load_baseline_rag():
-    rag = BaselineRAG()
+    cfg = RAGConfig()
+    cfg.data_dir = Path("data/corpus_nha_nguyen")
+    cfg.embedding_provider = "local"
+    cfg.embedding_model = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+    cfg.validate()
+    rag = BaselineRAG(cfg)
     rag.load_index()             # Đọc trực tiếp từ rag_baseline/index_store/
     rag.warmup(use_rerank=True)  # Nạp sẵn model để câu đầu tiên phản hồi nhanh
     return rag

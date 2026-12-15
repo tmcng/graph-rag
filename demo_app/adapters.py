@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import json
+import hashlib
+import importlib.util
 import re
 import time
 import unicodedata
@@ -65,6 +67,7 @@ class PipelineResponse:
     )
     note: str = ""
     error: Optional[str] = None
+    run_config: dict[str, Any] = field(default_factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -117,16 +120,14 @@ def discover_graph_files(project_root: Path = PROJECT_ROOT) -> list[tuple[str, P
     return discovered
 
 
-def discover_eval_report(project_root: Path = PROJECT_ROOT) -> tuple[dict[str, Any], bool]:
+def discover_eval_report(project_root: Path = PROJECT_ROOT, filename: str = "eval_report.json") -> tuple[dict[str, Any], bool]:
     """Đọc artifacts/evaluation/eval_report.json nếu có; nếu chưa có thì trả dữ liệu mẫu."""
-    report_path = project_root / "artifacts" / "evaluation" / "eval_report.json"
+    report_path = project_root / "artifacts" / "evaluation" / filename
     if report_path.exists():
-        try:
-            data = json.loads(report_path.read_text(encoding="utf-8-sig"))
-            if isinstance(data, dict) and "overall_comparison" in data:
-                return data, False
-        except Exception:
-            pass
+        data = json.loads(report_path.read_text(encoding="utf-8-sig"))
+        if not isinstance(data, dict) or not isinstance(data.get("overall_comparison"), dict):
+            raise ValueError("eval_report.json thiếu bảng overall_comparison hợp lệ.")
+        return data, bool(data.get("eval_info", {}).get("is_sample"))
     return build_sample_eval_report(), True
 
 
@@ -244,14 +245,41 @@ def _load_batch_cache(candidate_paths: list[Path]) -> dict[str, dict[str, Any]]:
 class BaselineRAGAdapter:
     """Adapter điều phối RAG thường: hỗ trợ Live BaselineRAG, Batch Cache và Demo Offline."""
 
-    def __init__(self, project_root: Path = PROJECT_ROOT) -> None:
+    EMBEDDING_MODEL = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+
+    def __init__(
+        self,
+        project_root: Path = PROJECT_ROOT,
+        data_dir: Optional[Path] = None,
+        index_dir: Optional[Path] = None,
+    ) -> None:
         self.project_root = project_root
+        self.data_dir = data_dir or project_root / "data" / "corpus_nha_nguyen"
+        self.index_dir = index_dir or project_root / "rag_baseline" / "index_store"
         self._live_rag: Any = None
         self._corpus_chunks: Optional[list[dict[str, str]]] = None
 
     def is_index_available(self) -> bool:
-        index_file = self.project_root / "rag_baseline" / "index_store" / "index.faiss"
-        return index_file.exists()
+        if not (self.index_dir / "index.faiss").exists() or not (self.index_dir / "chunks.json").exists():
+            return False
+        try:
+            meta = json.loads((self.index_dir / "index_meta.json").read_text(encoding="utf-8"))
+            if meta.get("embedding_model") != self.EMBEDDING_MODEL:
+                return False
+            if self.data_dir.is_relative_to(self.project_root):
+                return meta.get("data_dir_rel") == str(self.data_dir.relative_to(self.project_root)).replace("\\", "/")
+            return meta.get("data_dir") == str(self.data_dir.resolve())
+        except (OSError, ValueError, TypeError, KeyError):
+            return False
+
+    def live_unavailable_reason(self) -> str:
+        if not self.is_index_available():
+            return "Thiếu FAISS index hoặc chunks.json"
+        required = ("faiss", "dotenv", "sentence_transformers", "openai")
+        missing = [name for name in required if importlib.util.find_spec(name) is None]
+        if not (importlib.util.find_spec("langchain_text_splitters") or importlib.util.find_spec("langchain")):
+            missing.append("langchain-text-splitters")
+        return f"Thiếu thư viện: {', '.join(missing)}" if missing else ""
 
     def _get_chunks(self) -> list[dict[str, str]]:
         if self._corpus_chunks is None:
@@ -266,11 +294,20 @@ class BaselineRAGAdapter:
         return _load_batch_cache(candidates)
 
     def _run_live(self, question: str, use_rerank: bool) -> PipelineResponse:
+        from rag_baseline.config import RAGConfig
         from rag_baseline.rag_pipeline import BaselineRAG
 
         if self._live_rag is None:
-            rag = BaselineRAG()
-            rag.load_index()
+            config = RAGConfig()
+            config.data_dir = self.data_dir
+            config.index_dir = self.index_dir
+            config.embedding_provider = "local"
+            config.embedding_model = self.EMBEDDING_MODEL
+            config.device = "cpu"
+            config.use_fp16 = False
+            config.validate()
+            rag = BaselineRAG(config=config)
+            rag.load_index(expected_data_dir=self.data_dir)
             rag.warmup(use_rerank=use_rerank)
             self._live_rag = rag
 
@@ -298,6 +335,11 @@ class BaselineRAGAdapter:
                 "prompt_tokens": int(usage.get("prompt_tokens") or 0),
                 "completion_tokens": int(usage.get("completion_tokens") or 0),
                 "total_tokens": int(usage.get("total_tokens") or 0),
+            },
+            run_config={
+                "model_id": res.get("model_name") or self._live_rag.config.model_name,
+                "prompt_version": hashlib.sha256(self._live_rag.config.system_prompt.encode()).hexdigest()[:12],
+                "chunk_size": self._live_rag.index_meta.get("chunk_size"),
             },
             note=f"Chạy trực tiếp qua BaselineRAG ({res.get('model_name', 'LLM')}).",
         )
@@ -450,6 +492,7 @@ class GraphRAGAdapter:
                 "completion_tokens": int(usage.get("completion_tokens") or 0),
                 "total_tokens": int(usage.get("total_tokens") or 0),
             },
+            run_config={key: res.get(key) for key in ("model_id", "prompt_version", "chunk_size")},
             note="Chạy trực tiếp qua module GraphRAG của nhóm.",
         )
 

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import logging
 import os
@@ -366,6 +367,7 @@ def run_batch(
                 "completed": completed,
                 "resumed_count": len(resumed_cache),
                 "warmup_timing": warmup_timing,
+                "prompt_version": hashlib.sha256(cfg.system_prompt.encode()).hexdigest()[:12],
                 "config": cfg.to_public_dict(),
                 "index_meta": rag.index_meta,
             },

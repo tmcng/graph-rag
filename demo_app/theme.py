@@ -151,7 +151,7 @@ def inject_freehand_css() -> None:
           }
           [data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] {
             display: grid !important;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
+            grid-template-columns: 1fr;
             gap: 3px !important;
           }
           [data-testid="stSidebar"] [data-testid="stRadio"] > label {
@@ -188,6 +188,9 @@ def inject_freehand_css() -> None:
             font-size: 12px !important;
           }
 
+          [data-testid="stMain"] {
+            scrollbar-gutter: stable;
+          }
           .block-container {
             max-width: 1120px !important;
             padding-top: 4.1rem !important;
@@ -283,7 +286,7 @@ def inject_freehand_css() -> None:
             gap: 12px;
             padding: 6px 0 14px 0;
             border-bottom: 1px solid var(--hair);
-            margin-bottom: 18px;
+            margin-bottom: 0;
           }
           .fh-brand {
             display: flex;
@@ -306,8 +309,7 @@ def inject_freehand_css() -> None:
 
           .fh-hero {
             text-align: center;
-            padding: 12px 10px 18px 10px;
-            margin-top: -26px;
+            padding: 4px 10px;
           }
           .fh-h1 {
             font-family: var(--hand);
@@ -351,6 +353,10 @@ def inject_freehand_css() -> None:
           .fh-sec-head {
             margin: 18px 0 14px 0;
             text-align: left;
+          }
+          .fh-sec-head.qa-section-heading {
+            margin-top: 0;
+            text-align: center;
           }
           .fh-h2 {
             font-family: var(--hand);
@@ -522,7 +528,24 @@ def inject_freehand_css() -> None:
           }
           .fh-pill.ok { border-color: #10b981; color: #047857; }
           .fh-pill.warn { border-color: #f59e0b; color: #b45309; }
+          .fh-pill.error { border-color: #ef4444; color: #b91c1c; }
           .fh-pill.rose { border-color: var(--fhbar); color: var(--fh); }
+          .fh-pipeline-heading {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-height: 40px;
+            line-height: 1.3;
+            white-space: nowrap;
+          }
+          .fh-pipeline-heading strong { flex-shrink: 0; }
+          .fh-pipeline-state { overflow: hidden; text-overflow: ellipsis; }
+          .fh-pipeline-heading strong { font-size: 17px; }
+          .fh-pipeline-state { font-size: 11px; font-weight: 600; white-space: nowrap; }
+          .fh-pipeline-state.ok { color: #047857; }
+          .fh-pipeline-state.warn { color: #b45309; }
+          .fh-pipeline-state.error { color: #b91c1c; }
+          .fh-pipeline-state.off { color: #64748b; }
 
           .fh-closing {
             text-align: center;
@@ -663,11 +686,29 @@ def render_booktabs_table(
 def render_status_pills(items: list[tuple[str, str]]) -> None:
     """Hiển thị nhãn trạng thái gọn nhẹ trong Sidebar: (level, text)."""
     for level, text in items:
-        cls = level if level in {"ok", "warn", "rose"} else ""
+        cls = level if level in {"ok", "warn", "error", "rose"} else ""
         st.sidebar.markdown(
             f"<div class='fh-pill {cls}'>{html.escape(text)}</div>",
             unsafe_allow_html=True,
         )
+
+
+def pipeline_status_html(name: str, state: str, detail: str = "") -> str:
+    """Tiêu đề pipeline và trạng thái cùng một dòng trong sidebar."""
+    labels = {
+        "ready": ("ok", "🟢", "Sẵn sàng"),
+        "starting": ("warn", "🟠", "Đang khởi động"),
+        "error": ("error", "🔴", "Lỗi"),
+        "off": ("off", "⚪", "Tắt"),
+    }
+    cls, icon, label = labels[state]
+    title = f" title='{html.escape(detail, quote=True)}'" if detail else ""
+    return (
+        "<div class='fh-pipeline-heading'>"
+        f"<strong>{html.escape(name)}</strong>"
+        f"<span class='fh-pipeline-state {cls}' role='status'{title}>{icon} {label}</span>"
+        "</div>"
+    )
 
 
 def render_closing_quote() -> None:

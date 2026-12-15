@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+from tempfile import NamedTemporaryFile
 from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
@@ -83,6 +84,7 @@ def _normalize_contexts(entry: dict[str, Any]) -> list[str]:
         entry.get("contexts")
         or entry.get("retrieved_contexts")
         or entry.get("context")
+        or entry.get("retrieved_chunks")
         or []
     )
     if isinstance(raw_ctx, str):
@@ -113,8 +115,8 @@ def _extract_token_usage(entry: dict[str, Any]) -> dict[str, Optional[int]]:
         except (TypeError, ValueError):
             return None
 
-    prompt_t = _to_int(usage.get("prompt_tokens") or usage.get("input_tokens"))
-    comp_t = _to_int(usage.get("completion_tokens") or usage.get("output_tokens"))
+    prompt_t = _to_int(usage.get("prompt_tokens", usage.get("input_tokens")))
+    comp_t = _to_int(usage.get("completion_tokens", usage.get("output_tokens")))
     total_t = _to_int(usage.get("total_tokens"))
     if total_t is None and prompt_t is not None and comp_t is not None:
         total_t = prompt_t + comp_t
@@ -139,7 +141,7 @@ def load_system_results(results_path: str | Path) -> dict[str, Any]:
         items = raw.get("results") or raw.get("items") or raw.get("data") or []
         meta = {
             "run_info": raw.get("run_info"),
-            "indexing_cost": raw.get("indexing_cost"),
+            "indexing_cost": raw.get("indexing_cost") or (raw.get("run_info") or {}).get("index_meta"),
             "summary": raw.get("summary"),
         }
     else:
@@ -172,6 +174,10 @@ def load_system_results(results_path: str | Path) -> dict[str, Any]:
             "answer": answer,
             "contexts": contexts,
             "retrieved_chunks": retrieved_chunks,
+            "timing_breakdown": entry.get("timing_breakdown") or {},
+            "subgraph": entry.get("subgraph") or entry.get("relations"),
+            "cost_usd": entry.get("cost_usd"),
+            "context_precision": entry.get("context_precision"),
             "latency_seconds": latency,
             **tokens,
         }
@@ -227,7 +233,9 @@ def _load_existing_cache(output_path: Path) -> dict[tuple[str, str], dict[str, A
 
 def _save_report(output_path: Path, report: dict[str, Any]) -> None:
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    output_path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    with NamedTemporaryFile(dir=output_path.parent, delete=False, mode="w", encoding="utf-8") as f:
+        json.dump(report, f, ensure_ascii=False, indent=2)
+    Path(f.name).replace(output_path)
 
 
 def _fmt_pct(val: Optional[float]) -> str:
@@ -335,8 +343,19 @@ def evaluate_systems(
         name: load_system_results(path) for name, path in system_paths.items()
     }
 
+    versions = {}
+    for name, system in loaded_systems.items():
+        run = system["meta"].get("run_info") or {}
+        config = run.get("config") or {}
+        versions[name] = {
+            "prompt_version": run.get("prompt_version", config.get("prompt_version")),
+            "model_id": run.get("model_id") or config.get("model_id") or config.get("model_name"),
+            "chunk_size": run.get("chunk_size", config.get("chunk_size")),
+            "corpus_tokens": run.get("corpus_tokens"),
+        }
     out_file = Path(output_path)
-    cache = _load_existing_cache(out_file) if resume else {}
+    checkpoint = out_file.with_name(out_file.name + ".checkpoint")
+    cache = _load_existing_cache(checkpoint if use_llm and checkpoint.exists() else out_file) if resume else {}
     judge = (
         JudgeClient(JudgeConfig.from_env(model_override=judge_model, delay_seconds=judge_delay))
         if use_llm
@@ -378,6 +397,7 @@ def evaluate_systems(
                 "questions_file": str(questions_path),
                 "evaluated_questions": len(questions),
                 "systems": {k: str(v) for k, v in system_paths.items()},
+                "versions": versions,
                 "use_llm_judge": use_llm,
                 "judge_model": judge.config.model_name if judge else None,
             },
@@ -391,11 +411,21 @@ def evaluate_systems(
         by_id = sys_bundle["by_id"]
         for q_idx, q in enumerate(questions, start=1):
             qid = q["id"]
-            if qid not in by_id:
+            if qid not in by_id or by_id[qid]["status"] not in ("ok", "success"):
                 continue
 
             cached_row = cache.get((sys_name, qid))
-            if cached_row is not None and (not use_llm or cached_row.get("judged_by_llm")):
+            if (cached_row is not None
+                    and cached_row.get("version") == versions[sys_name]
+                    and cached_row.get("question") == q["question"]
+                    and cached_row.get("answer") == by_id[qid]["answer"]
+                    and cached_row.get("contexts") == by_id[qid]["contexts"]
+                    and cached_row.get("ground_truth") == q["ground_truth"]
+                    and cached_row.get("category") == q["category"]
+                    and cached_row.get("evidences") == q["evidences"]
+                    and cached_row.get("source_titles") == q["source_titles"]
+                    and cached_row.get("judge_model") == (judge.config.model_name if judge else None)
+                    and cached_row.get("judged_by_llm") == use_llm):
                 row = cached_row
                 print(f"[{sys_name}] ({q_idx}/{len(questions)}) {qid} -> dùng lại checkpoint")
             else:
@@ -477,16 +507,30 @@ def evaluate_systems(
                     f"ROUGE-L={row['rouge_l']} Acc={row['accuracy']} Recall={row['evidence_recall']}"
                 )
 
+            # Carry batch observations through both new evaluations and resumed reports.
+            source = by_id[qid]
+            row = dict(row, version=versions[sys_name], evidences=q["evidences"],
+                       source_titles=q["source_titles"], judge_model=judge.config.model_name if judge else None)
+            for field in ("contexts", "timing_breakdown", "subgraph", "cost_usd", "context_precision",
+                          "status", "latency_seconds", "prompt_tokens", "completion_tokens", "total_tokens"):
+                row[field] = source[field]
             per_question_rows.append(row)
             system_records[sys_name].append(row)
             cat_records[q["category"]][sys_name].append(row)
 
             # Lưu checkpoint sau từng câu khi dùng LLM Judge để tránh mất công nếu lỗi API
             if use_llm:
-                _save_report(out_file, _build_report_snapshot())
+                _save_report(checkpoint, _build_report_snapshot())
 
     final_report = _build_report_snapshot()
+    if out_file.name == "eval_report.json" and out_file.exists():
+        stamp = datetime.fromtimestamp(out_file.stat().st_mtime, timezone.utc).strftime("%Y%m%d_%H%M%S_%f")
+        previous = out_file.with_name(f"eval_report_{stamp}.json")
+        if not previous.exists():
+            _save_report(previous, json.loads(out_file.read_text(encoding="utf-8-sig")))
     _save_report(out_file, final_report)
+    if use_llm and checkpoint.exists():
+        checkpoint.unlink()
 
     if markdown_out is not None:
         md_path = Path(markdown_out)

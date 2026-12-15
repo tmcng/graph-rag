@@ -225,6 +225,7 @@ def build_pyvis_html(
         )
 
     options = {
+        "layout": {"randomSeed": 42},
         "physics": {
             "enabled": physics,
             "barnesHut": {

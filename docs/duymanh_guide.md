@@ -49,10 +49,10 @@ Bài báo đánh giá đồ thị tri thức của các phương pháp GraphRAG 
 Trên Windows PowerShell: `.\.venv\Scripts\python.exe -m streamlit run demo_app/app.py`.
 
 Sidebar có mục **Dashboard** để xem kết quả bộ 80 câu hỏi và thống kê thử trực tiếp;
-**Hỏi đáp**, **Khám phá đồ thị** và **Phân tích đồ thị** là các trang thao tác riêng.
+**Hỏi đáp** dùng để chạy truy vấn. **Đồ thị tri thức** gồm hai tab **Khám phá** và **Phân tích chuyên sâu**.
 Kết quả bộ 80 chỉ là dữ liệu minh họa cho đến khi có `artifacts/evaluation/eval_report.json` thật.
-Hỏi đáp không tự chạy khi mở trang. Câu hỏi tự do được trả lời ngay; thống kê thử trực tiếp
-chỉ công bố sau mỗi 5 câu khác nhau vượt ngưỡng điểm truy xuất top 1 và khớp thực thể đồ thị.
+Chỉ trang Hỏi đáp gọi pipeline khi bấm chạy.
+Số đo Live được ghi theo từng lượt trong phiên và tách khỏi điểm benchmark.
 
 ### 2.2. Tích hợp dữ liệu thật khi Cường & Hưng xong (Giai đoạn 2)
 1. **Đồ thị thật từ Cường**: Đặt file `.graphml` (ví dụ `graph_chunk_entity_relation.graphml`) vào `artifacts/graph_rag/`. Giao diện Streamlit và CLI sẽ **tự động nhận diện** với nhãn `[Thật]`.
@@ -88,8 +88,8 @@ Quay màn hình ở độ phân giải 1080p để dự phòng khi thuyết trì
    - Chọn câu `Q013` (*"Cuộc nổi dậy của Lê Văn Khôi ở thành Phiên An năm 1833 bắt nguồn trực tiếp từ vụ án liên quan đến vị đại thần nào..."*).
    - Bấm chạy: mở expander đường đi đồ thị (`Lê Văn Duyệt` $\leftrightarrow$ `Minh Mạng` $\leftrightarrow$ `Cuộc nổi dậy Lê Văn Khôi` $\leftrightarrow$ `Thành Phiên An` $\leftrightarrow$ `Thiệu Trị`), phóng to vùng đồ thị highlight màu vàng bên dưới $\rightarrow$ minh họa **Kết quả 2** (GraphRAG nối thông tin đa đoạn).
 4. **2:20 – 3:00 | Khám phá Leiden, Personalized PageRank & Bảng điểm**:
-   - Chuyển sang **Khám phá đồ thị**: chọn 2 hạt giống (ví dụ `Lê Văn Duyệt` + `Thành Phiên An`) để demo lan truyền Personalized PageRank kiểu HippoRAG.
-   - Chuyển sang **Phân tích đồ thị** và **Dashboard**: lướt qua bảng chỉ số đồ thị đối chiếu với bài báo và biểu đồ theo 5 loại câu hỏi.
+   - Chuyển sang **Đồ thị tri thức → Khám phá**: chọn 2 hạt giống (ví dụ `Lê Văn Duyệt` + `Thành Phiên An`) để demo lan truyền Personalized PageRank kiểu HippoRAG.
+   - Chuyển sang **Đồ thị tri thức → Phân tích chuyên sâu** và **Dashboard**: lướt qua bảng chỉ số đồ thị đối chiếu với bài báo và biểu đồ theo 5 loại câu hỏi.
 
 ---
 
