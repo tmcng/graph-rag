@@ -26,6 +26,8 @@ MODEL_PRICING_USD_PER_1M: Dict[str, Tuple[float, float]] = {
     "gpt-4.1-nano": (0.10, 0.40),
     "gemini-2.0-flash": (0.10, 0.40),
     "gemini-2.5-flash": (0.15, 0.60),
+    "gemini-3.5-flash-lite": (0.10, 0.40),
+    "gemini-3.5-flash": (0.15, 0.60),
     "deepseek-chat": (0.27, 1.10),
     "llama-3.3-70b": (0.59, 0.79),
     "qwen2.5-14b-instruct": (0.14, 0.28),
@@ -63,6 +65,15 @@ def _get_int_env(keys: Sequence[str] | str, default: int) -> int:
         raw = os.getenv(key)
         if raw is not None and raw.strip():
             return int(raw.strip())
+    return default
+
+
+def _get_float_env(keys: Sequence[str] | str, default: Optional[float]) -> Optional[float]:
+    key_list = [keys] if isinstance(keys, str) else list(keys)
+    for key in key_list:
+        raw = os.getenv(key)
+        if raw is not None and raw.strip():
+            return float(raw.strip())
     return default
 
 
@@ -197,7 +208,14 @@ class GraphRAGConfig:
     max_entity_tokens: int = field(default_factory=lambda: _get_int_env("GRAPHRAG_MAX_ENTITY_TOKENS", 4000))
     max_relation_tokens: int = field(default_factory=lambda: _get_int_env("GRAPHRAG_MAX_RELATION_TOKENS", 4000))
     max_total_tokens: int = field(default_factory=lambda: _get_int_env("GRAPHRAG_MAX_TOTAL_TOKENS", 12000))
-    llm_model_max_async: int = field(default_factory=lambda: _get_int_env("GRAPHRAG_MAX_ASYNC", 4))
+    llm_model_max_async: int = field(default_factory=lambda: _get_int_env("GRAPHRAG_MAX_ASYNC", 1))
+    embedding_func_max_async: int = field(default_factory=lambda: _get_int_env("GRAPHRAG_EMBED_MAX_ASYNC", 1))
+    embedding_batch_num: int = field(default_factory=lambda: _get_int_env("GRAPHRAG_EMBED_BATCH_NUM", 6))
+    max_parallel_insert: int = field(default_factory=lambda: _get_int_env("GRAPHRAG_MAX_PARALLEL_INSERT", 1))
+    entity_extract_max_gleaning: int = field(default_factory=lambda: _get_int_env("GRAPHRAG_MAX_GLEANING", 0))
+    llm_delay_sec: Optional[float] = field(default_factory=lambda: _get_float_env("GRAPHRAG_LLM_DELAY_SEC", None))
+    embed_delay_sec: Optional[float] = field(default_factory=lambda: _get_float_env("GRAPHRAG_EMBED_DELAY_SEC", None))
+    rate_limit_max_retries: int = field(default_factory=lambda: _get_int_env("GRAPHRAG_MAX_RETRIES", 8))
     enable_llm_cache: bool = field(default_factory=lambda: _get_bool_env("GRAPHRAG_ENABLE_CACHE", True))
     system_prompt: str = field(default_factory=lambda: _get_str_env("GRAPHRAG_SYSTEM_PROMPT", VIETNAMESE_SYSTEM_PROMPT))
     entity_types: list[str] = field(
@@ -219,6 +237,10 @@ class GraphRAGConfig:
             self.embed_mode = _infer_embed_mode(raw_provider, self.embed_base_url, self.llm_mode)
         if self.embed_dim <= 0:
             self.embed_dim = _infer_embed_dim(self.embed_model, self.embed_mode)
+        if self.llm_delay_sec is None:
+            self.llm_delay_sec = 1.0 if self.llm_mode == "api" else 0.0
+        if self.embed_delay_sec is None:
+            self.embed_delay_sec = 4.0 if self.embed_mode == "openai" else 0.0
         self.validate()
 
     def validate(self) -> None:

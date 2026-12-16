@@ -6,10 +6,11 @@ import asyncio
 import concurrent.futures
 import json
 import os
+import re
 import shutil
 import time
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Sequence
+from typing import Any, Callable, Dict, List, Optional, Sequence
 
 import numpy as np
 from lightrag import LightRAG, QueryParam
@@ -35,6 +36,69 @@ class _OpenAITokenShim:
 
     def add_usage(self, token_counts: Dict[str, int]) -> None:
         self.last_usage = token_counts
+
+
+def _extract_retry_delay_seconds(exc: Exception, attempt: int) -> Optional[float]:
+    """Nhận diện lỗi 429/RateLimit (kể cả trong tenacity.RetryError) và trả về số giây cần đợi."""
+    candidates = [exc, getattr(exc, "__cause__", None), getattr(exc, "__context__", None)]
+    last_attempt = getattr(exc, "last_attempt", None)
+    if last_attempt is not None:
+        try:
+            candidates.append(last_attempt.exception())
+        except Exception:
+            pass
+
+    messages: List[str] = []
+    is_rate_limit = False
+    for err in candidates:
+        if err is None:
+            continue
+        msg = str(err)
+        messages.append(msg)
+        cls_name = type(err).__name__.lower()
+        if "ratelimit" in cls_name or "429" in msg or "too many requests" in msg.lower() or "quota" in msg.lower():
+            is_rate_limit = True
+
+    if not is_rate_limit:
+        return None
+
+    joined = "\n".join(messages)
+    match = re.search(r"retry in (\d+(?:\.\d+)?)s", joined, re.IGNORECASE)
+    if match:
+        return max(3.0, float(match.group(1)) + 2.0)
+
+    backoff = (10.0, 20.0, 30.0, 45.0, 60.0)
+    return backoff[min(attempt, len(backoff) - 1)]
+
+
+async def _call_with_rate_limit_retry(
+    coro_factory: Callable[[], Any],
+    label: str,
+    max_retries: int,
+    pace_lock: asyncio.Lock,
+    last_call_ts: List[float],
+    min_interval_sec: float,
+) -> Any:
+    """Điều tiết nhịp gọi API và tự động chờ retry khi gặp HTTP 429."""
+    for attempt in range(max_retries + 1):
+        if min_interval_sec > 0:
+            async with pace_lock:
+                elapsed = time.monotonic() - last_call_ts[0]
+                wait_gap = min_interval_sec - elapsed
+                if wait_gap > 0:
+                    await asyncio.sleep(wait_gap)
+                last_call_ts[0] = time.monotonic()
+        try:
+            return await coro_factory()
+        except Exception as exc:
+            delay = _extract_retry_delay_seconds(exc, attempt)
+            if delay is None or attempt >= max_retries:
+                raise
+            print(f"[Rate Limit 429 - {label}] Tam het han muc phut, cho {delay:.1f}s roi thu lai ({attempt + 1}/{max_retries})...")
+            await asyncio.sleep(delay)
+            if min_interval_sec > 0:
+                async with pace_lock:
+                    last_call_ts[0] = time.monotonic()
 
 
 def _run_coro(coro):
@@ -119,6 +183,10 @@ class GraphRAGPipeline:
         )
         self._st_model = None
         self._index_meta: Optional[Dict[str, Any]] = None
+        self._llm_pace_lock = asyncio.Lock()
+        self._llm_last_ts = [0.0]
+        self._embed_pace_lock = asyncio.Lock()
+        self._embed_last_ts = [0.0]
 
     @property
     def graph_file_path(self) -> Path:
@@ -186,16 +254,24 @@ class GraphRAGPipeline:
                 call_kwargs.pop("base_url", None)
                 call_kwargs.pop("api_key", None)
                 call_kwargs.pop("model_name", None)
-                result = await openai_complete_if_cache(
-                    cfg.model_name,
-                    prompt,
-                    system_prompt=system_prompt,
-                    history_messages=history_messages or [],
-                    base_url=base_url,
-                    api_key=api_key,
-                    token_tracker=shim,
-                    keyword_extraction=keyword_extraction,
-                    **call_kwargs,
+                llm_delay = 0.0 if cfg.llm_mode == "ollama" else float(cfg.llm_delay_sec or 0.0)
+                result = await _call_with_rate_limit_retry(
+                    coro_factory=lambda: openai_complete_if_cache(
+                        cfg.model_name,
+                        prompt,
+                        system_prompt=system_prompt,
+                        history_messages=history_messages or [],
+                        base_url=base_url,
+                        api_key=api_key,
+                        token_tracker=shim,
+                        keyword_extraction=keyword_extraction,
+                        **call_kwargs,
+                    ),
+                    label="LLM",
+                    max_retries=cfg.rate_limit_max_retries,
+                    pace_lock=self._llm_pace_lock,
+                    last_call_ts=self._llm_last_ts,
+                    min_interval_sec=llm_delay,
                 )
                 if shim.last_usage:
                     api_prompt_tokens = shim.last_usage.get("prompt_tokens")
@@ -238,12 +314,21 @@ class GraphRAGPipeline:
             elif not api_key or api_key in {"ollama", "your_api_key_here"}:
                 api_key = os.getenv("EMBEDDING_API_KEY") or os.getenv("API_KEY") or os.getenv("OPENAI_API_KEY", "")
 
+            embed_delay = 0.0 if cfg.embed_mode == "ollama" else float(cfg.embed_delay_sec or 0.0)
+
             async def _openai_or_ollama_embed(texts: Sequence[str]) -> np.ndarray:
-                return await openai_embed(
-                    list(texts),
-                    model=cfg.embed_model,
-                    base_url=base_url,
-                    api_key=api_key,
+                return await _call_with_rate_limit_retry(
+                    coro_factory=lambda: openai_embed(
+                        list(texts),
+                        model=cfg.embed_model,
+                        base_url=base_url,
+                        api_key=api_key,
+                    ),
+                    label="Embedding",
+                    max_retries=cfg.rate_limit_max_retries,
+                    pace_lock=self._embed_pace_lock,
+                    last_call_ts=self._embed_last_ts,
+                    min_interval_sec=embed_delay,
                 )
 
             return EmbeddingFunc(
@@ -285,6 +370,12 @@ class GraphRAGPipeline:
             llm_model_func=self._build_llm_func(),
             llm_model_name=cfg.model_name,
             llm_model_max_async=cfg.llm_model_max_async,
+            embedding_func_max_async=cfg.embedding_func_max_async,
+            embedding_batch_num=cfg.embedding_batch_num,
+            max_parallel_insert=cfg.max_parallel_insert,
+            entity_extract_max_gleaning=cfg.entity_extract_max_gleaning,
+            default_llm_timeout=300,
+            default_embedding_timeout=180,
             chunk_token_size=cfg.chunk_token_size,
             chunk_overlap_token_size=cfg.chunk_overlap_token_size,
             top_k=cfg.top_k,
