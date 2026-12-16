@@ -39,7 +39,7 @@ class _OpenAITokenShim:
 
 
 def _collect_exception_messages(exc: Exception) -> List[str]:
-    """Gom toàn bộ thông báo lỗi kể cả exception lồng trong tenacity.RetryError."""
+    """Gom toàn bộ thông báo lỗi kể cả response.text/body và exception lồng trong RetryError."""
     candidates = [exc, getattr(exc, "__cause__", None), getattr(exc, "__context__", None)]
     last_attempt = getattr(exc, "last_attempt", None)
     if last_attempt is not None:
@@ -49,15 +49,25 @@ def _collect_exception_messages(exc: Exception) -> List[str]:
             pass
     messages: List[str] = []
     for err in candidates:
-        if err is not None:
-            messages.append(f"{type(err).__name__}: {err}")
+        if err is None:
+            continue
+        messages.append(f"{type(err).__name__}: {err}")
+        body = getattr(err, "body", None)
+        if body is not None:
+            messages.append(str(body))
+        resp = getattr(err, "response", None)
+        if resp is not None:
+            try:
+                messages.append(str(resp.text))
+            except Exception:
+                pass
     return messages
 
 
 def _is_daily_quota_error(exc: Exception) -> bool:
     """Nhận diện lỗi hết hạn mức ngày (RPD) để chuyển model dự phòng thay vì chờ 24h."""
     joined = "\n".join(_collect_exception_messages(exc)).lower()
-    if any(k in joined for k in ("per day", "perday", "generaterequestsperday")):
+    if any(k in joined for k in ("per day", "perday", "generaterequestsperday", "limit: 0")):
         return True
     if re.search(r"retry in \d+h", joined):
         return True
@@ -305,10 +315,14 @@ class GraphRAGPipeline:
                         )
                         break
                     except Exception as exc:
-                        if _is_daily_quota_error(exc) and self._active_model_idx + 1 < len(self._model_candidates):
+                        can_fallback = self._active_model_idx + 1 < len(self._model_candidates)
+                        is_switchable = _is_daily_quota_error(exc) or (
+                            _extract_retry_delay_seconds(exc, 0) is not None
+                        )
+                        if is_switchable and can_fallback:
                             next_model = self._model_candidates[self._active_model_idx + 1]
                             print(
-                                f"[Quota Ngay] Model '{active_model}' het han muc ngay -> tu dong chuyen sang '{next_model}'!"
+                                f"[Fallback] Model '{active_model}' het quota/qua tai -> tu dong chuyen sang '{next_model}'!"
                             )
                             self._active_model_idx += 1
                             continue

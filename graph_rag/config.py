@@ -29,6 +29,7 @@ MODEL_PRICING_USD_PER_1M: Dict[str, Tuple[float, float]] = {
     "gemini-3.1-flash-lite": (0.10, 0.40),
     "gemini-3.5-flash-lite": (0.10, 0.40),
     "gemini-3.5-flash": (0.15, 0.60),
+    "gemini-3-flash-preview": (0.15, 0.60),
     "gemini-3.6-flash": (0.15, 0.60),
     "deepseek-chat": (0.27, 1.10),
     "llama-3.3-70b": (0.59, 0.79),

@@ -85,7 +85,7 @@ def _compute_summary(results: List[Dict[str, Any]]) -> Dict[str, Any]:
     }
 
 
-def _load_resume_cache(out_path: Path, expected_mode: str, expected_model: str) -> Dict[tuple[str, str], Dict[str, Any]]:
+def _load_resume_cache(out_path: Path, expected_mode: str) -> Dict[tuple[str, str], Dict[str, Any]]:
     if not out_path.exists():
         return {}
     try:
@@ -93,11 +93,17 @@ def _load_resume_cache(out_path: Path, expected_mode: str, expected_model: str) 
     except Exception:
         return {}
     cfg = (raw.get("run_info") or {}).get("config") or {}
-    if cfg.get("query_mode") != expected_mode or cfg.get("model_name") != expected_model:
+    if cfg.get("query_mode") != expected_mode:
         return {}
     cache: Dict[tuple[str, str], Dict[str, Any]] = {}
     for row in raw.get("results", []):
-        if isinstance(row, dict) and row.get("status") == "ok" and row.get("id") and row.get("question"):
+        if (
+            isinstance(row, dict)
+            and row.get("status") == "ok"
+            and str(row.get("answer") or "").strip()
+            and row.get("id")
+            and row.get("question")
+        ):
             cache[(str(row["id"]), str(row["question"]))] = row
     return cache
 
@@ -124,7 +130,9 @@ def run_batch(
     corpus_tokens = indexing_cost.get("corpus_tokens") if isinstance(indexing_cost, dict) else None
 
     out_path = Path(output_path)
-    resumed = _load_resume_cache(out_path, active_mode, cfg.model_name) if resume else {}
+    resumed = _load_resume_cache(out_path, active_mode) if resume else {}
+    if resumed:
+        print(f"[Resume] Da giu lai {len(resumed)} cau da hoan thanh truoc do.")
 
     def _build_report(rows: List[Dict[str, Any]], completed: bool) -> Dict[str, Any]:
         return {
@@ -145,7 +153,8 @@ def run_batch(
         }
 
     results: List[Dict[str, Any]] = []
-    for item in questions:
+    total_q = len(questions)
+    for idx, item in enumerate(questions, start=1):
         qid = item["id"]
         q_text = item["question"]
         if (qid, q_text) in resumed:
@@ -154,27 +163,31 @@ def run_batch(
 
         try:
             res = pipeline.query(q_text, mode=active_mode)
-            results.append(
-                {
-                    "id": qid,
-                    "category": item["category"],
-                    "question": q_text,
-                    "ground_truth": item["ground_truth"],
-                    "answer": res["answer"],
-                    "contexts": [c["text"] for c in res["contexts"] if c.get("text")],
-                    "retrieved_chunks": res["retrieved_chunks"],
-                    "entities": res["entities"],
-                    "relations": res["relations"],
-                    "subgraph": res["subgraph"],
-                    "query_mode": active_mode,
-                    "model_name": cfg.model_name,
-                    "latency_seconds": res["latency_seconds"],
-                    "timing_breakdown": res["timing_breakdown"],
-                    "token_usage": res["token_usage"],
-                    "cost_usd": res["cost_usd"],
-                    "status": "ok",
-                    "error": None,
-                }
+            if not str(res.get("answer") or "").strip():
+                raise RuntimeError("LLM tra ve cau tra loi rong.")
+            row = {
+                "id": qid,
+                "category": item["category"],
+                "question": q_text,
+                "ground_truth": item["ground_truth"],
+                "answer": res["answer"],
+                "contexts": [c["text"] for c in res["contexts"] if c.get("text")],
+                "retrieved_chunks": res["retrieved_chunks"],
+                "entities": res["entities"],
+                "relations": res["relations"],
+                "subgraph": res["subgraph"],
+                "query_mode": active_mode,
+                "model_name": cfg.model_name,
+                "latency_seconds": res["latency_seconds"],
+                "timing_breakdown": res["timing_breakdown"],
+                "token_usage": res["token_usage"],
+                "cost_usd": res["cost_usd"],
+                "status": "ok",
+                "error": None,
+            }
+            results.append(row)
+            print(
+                f"[{idx}/{total_q}] {qid} (ok) | {res['latency_seconds']}s | {res['token_usage']['total_tokens']} tok"
             )
         except Exception as exc:
             results.append(
@@ -199,6 +212,7 @@ def run_batch(
                     "error": str(exc),
                 }
             )
+            print(f"[{idx}/{total_q}] {qid} (error): {str(exc)[:180]}")
 
         _write_json_atomic(out_path, _build_report(results, completed=False))
 
