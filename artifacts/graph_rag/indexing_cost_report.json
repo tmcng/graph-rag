@@ -1,0 +1,217 @@
+{
+  "config": {
+    "data_path": "data\\corpus_nha_nguyen\\wiki_nha_nguyen.json",
+    "index_dir": "graph_rag\\index_store",
+    "llm_mode": "api",
+    "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
+    "model_name": "gemini-3.1-flash-lite",
+    "model_id": "gemini-3.1-flash-lite",
+    "fallback_models": [
+      "gemini-3.5-flash",
+      "gemini-3.6-flash",
+      "gemini-3.5-flash-lite"
+    ],
+    "embed_mode": "hf",
+    "embed_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "embed_dim": 384,
+    "language": "Vietnamese",
+    "query_mode": "hybrid",
+    "chunk_size": 1200,
+    "chunk_token_size": 1200,
+    "chunk_overlap_token_size": 100,
+    "top_k": 5,
+    "chunk_top_k": 10,
+    "max_entity_tokens": 4000,
+    "max_relation_tokens": 4000,
+    "max_total_tokens": 12000,
+    "prompt_version": "8544b4f041c9"
+  },
+  "indexing_cost": {
+    "build_seconds": 2297.5641,
+    "llm_calls": 427,
+    "prompt_tokens": 1157263,
+    "completion_tokens": 313680,
+    "total_tokens": 1470943,
+    "cost_usd": 0.241198,
+    "cost_vnd": 6126.44,
+    "num_articles": 74,
+    "corpus_tokens": 762206
+  },
+  "graph_stats": {
+    "num_nodes": 4287,
+    "num_edges": 4260,
+    "avg_degree": 1.9874,
+    "avg_clustering": 0.0579,
+    "density": 0.000464,
+    "num_connected_components": 1577,
+    "largest_component_size": 2515,
+    "top_entities_by_degree": [
+      {
+        "entity": "Pháp",
+        "degree": 156,
+        "entity_type": "ORGANIZATION"
+      },
+      {
+        "entity": "Minh Mạng",
+        "degree": 143,
+        "entity_type": "PERSON"
+      },
+      {
+        "entity": "Nhà Nguyễn",
+        "degree": 123,
+        "entity_type": "DYNASTY"
+      },
+      {
+        "entity": "Gia Long",
+        "degree": 123,
+        "entity_type": "PERSON"
+      },
+      {
+        "entity": "Bảo Đại",
+        "degree": 116,
+        "entity_type": "PERSON"
+      },
+      {
+        "entity": "Nguyễn Ánh",
+        "degree": 105,
+        "entity_type": "PERSON"
+      },
+      {
+        "entity": "Tự Đức",
+        "degree": 98,
+        "entity_type": "PERSON"
+      },
+      {
+        "entity": "Phan Thanh Giản",
+        "degree": 89,
+        "entity_type": "PERSON"
+      },
+      {
+        "entity": "Lê Văn Duyệt",
+        "degree": 85,
+        "entity_type": "PERSON"
+      },
+      {
+        "entity": "Tôn Thất Thuyết",
+        "degree": 77,
+        "entity_type": "PERSON"
+      }
+    ]
+  },
+  "graphml_path": "graph_rag\\index_store\\graph_chunk_entity_relation.graphml",
+  "exported_graph": {
+    "graphml_path": "artifacts\\graph_rag\\graph_chunk_entity_relation.graphml",
+    "stats_path": "artifacts\\graph_rag\\graph_chunk_entity_relation_stats.json",
+    "stats": {
+      "num_nodes": 4287,
+      "num_edges": 4260,
+      "avg_degree": 1.9874,
+      "avg_clustering": 0.0579,
+      "density": 0.000464,
+      "num_connected_components": 1577,
+      "largest_component_size": 2515,
+      "top_entities_by_degree": [
+        {
+          "entity": "Pháp",
+          "degree": 156,
+          "entity_type": "ORGANIZATION"
+        },
+        {
+          "entity": "Minh Mạng",
+          "degree": 143,
+          "entity_type": "PERSON"
+        },
+        {
+          "entity": "Nhà Nguyễn",
+          "degree": 123,
+          "entity_type": "DYNASTY"
+        },
+        {
+          "entity": "Gia Long",
+          "degree": 123,
+          "entity_type": "PERSON"
+        },
+        {
+          "entity": "Bảo Đại",
+          "degree": 116,
+          "entity_type": "PERSON"
+        },
+        {
+          "entity": "Nguyễn Ánh",
+          "degree": 105,
+          "entity_type": "PERSON"
+        },
+        {
+          "entity": "Tự Đức",
+          "degree": 98,
+          "entity_type": "PERSON"
+        },
+        {
+          "entity": "Phan Thanh Giản",
+          "degree": 89,
+          "entity_type": "PERSON"
+        },
+        {
+          "entity": "Lê Văn Duyệt",
+          "degree": 85,
+          "entity_type": "PERSON"
+        },
+        {
+          "entity": "Tôn Thất Thuyết",
+          "degree": 77,
+          "entity_type": "PERSON"
+        }
+      ]
+    }
+  },
+  "cost_projection": {
+    "sample_measured": {
+      "articles": 74,
+      "queries": 0,
+      "indexing": {
+        "llm_calls": 427,
+        "prompt_tokens": 1157263,
+        "completion_tokens": 313680,
+        "total_tokens": 1470943,
+        "latency_seconds": 2040.0355,
+        "cost_usd": 0.241198,
+        "cost_vnd": 6126.44
+      },
+      "querying": {
+        "llm_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "latency_seconds": 0.0,
+        "cost_usd": 0.0,
+        "cost_vnd": 0.0
+      }
+    },
+    "projections": {
+      "30_articles_80_queries": {
+        "projected_indexing_calls": 173,
+        "projected_indexing_tokens": 596329,
+        "projected_querying_tokens": 0,
+        "projected_total_tokens": 596329,
+        "projected_cost_usd": 0.0978,
+        "projected_cost_vnd": 2483.7
+      },
+      "50_articles_80_queries": {
+        "projected_indexing_calls": 289,
+        "projected_indexing_tokens": 993880,
+        "projected_querying_tokens": 0,
+        "projected_total_tokens": 993880,
+        "projected_cost_usd": 0.163,
+        "projected_cost_vnd": 4139.48
+      },
+      "74_articles_80_queries": {
+        "projected_indexing_calls": 427,
+        "projected_indexing_tokens": 1470943,
+        "projected_querying_tokens": 0,
+        "projected_total_tokens": 1470943,
+        "projected_cost_usd": 0.2412,
+        "projected_cost_vnd": 6126.44
+      }
+    }
+  }
+}

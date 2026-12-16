@@ -1,0 +1,61 @@
+{
+  "num_nodes": 4287,
+  "num_edges": 4260,
+  "avg_degree": 1.9874,
+  "avg_clustering": 0.0579,
+  "density": 0.000464,
+  "num_connected_components": 1577,
+  "largest_component_size": 2515,
+  "top_entities_by_degree": [
+    {
+      "entity": "Pháp",
+      "degree": 156,
+      "entity_type": "ORGANIZATION"
+    },
+    {
+      "entity": "Minh Mạng",
+      "degree": 143,
+      "entity_type": "PERSON"
+    },
+    {
+      "entity": "Nhà Nguyễn",
+      "degree": 123,
+      "entity_type": "DYNASTY"
+    },
+    {
+      "entity": "Gia Long",
+      "degree": 123,
+      "entity_type": "PERSON"
+    },
+    {
+      "entity": "Bảo Đại",
+      "degree": 116,
+      "entity_type": "PERSON"
+    },
+    {
+      "entity": "Nguyễn Ánh",
+      "degree": 105,
+      "entity_type": "PERSON"
+    },
+    {
+      "entity": "Tự Đức",
+      "degree": 98,
+      "entity_type": "PERSON"
+    },
+    {
+      "entity": "Phan Thanh Giản",
+      "degree": 89,
+      "entity_type": "PERSON"
+    },
+    {
+      "entity": "Lê Văn Duyệt",
+      "degree": 85,
+      "entity_type": "PERSON"
+    },
+    {
+      "entity": "Tôn Thất Thuyết",
+      "degree": 77,
+      "entity_type": "PERSON"
+    }
+  ]
+}
