@@ -227,3 +227,8 @@ rag_baseline/index_store/*
 !rag_baseline/index_store/.gitkeep
 rag_baseline/batch_results*.json
 
+# GraphRAG generated artifacts (LightRAG storages & local index caches)
+graph_rag/index_store/*
+!graph_rag/index_store/.gitkeep
+graph_rag/index_store_*/
+
