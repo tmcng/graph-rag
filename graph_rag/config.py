@@ -26,8 +26,10 @@ MODEL_PRICING_USD_PER_1M: Dict[str, Tuple[float, float]] = {
     "gpt-4.1-nano": (0.10, 0.40),
     "gemini-2.0-flash": (0.10, 0.40),
     "gemini-2.5-flash": (0.15, 0.60),
+    "gemini-3.1-flash-lite": (0.10, 0.40),
     "gemini-3.5-flash-lite": (0.10, 0.40),
     "gemini-3.5-flash": (0.15, 0.60),
+    "gemini-3.6-flash": (0.15, 0.60),
     "deepseek-chat": (0.27, 1.10),
     "llama-3.3-70b": (0.59, 0.79),
     "qwen2.5-14b-instruct": (0.14, 0.28),
@@ -216,6 +218,13 @@ class GraphRAGConfig:
     llm_delay_sec: Optional[float] = field(default_factory=lambda: _get_float_env("GRAPHRAG_LLM_DELAY_SEC", None))
     embed_delay_sec: Optional[float] = field(default_factory=lambda: _get_float_env("GRAPHRAG_EMBED_DELAY_SEC", None))
     rate_limit_max_retries: int = field(default_factory=lambda: _get_int_env("GRAPHRAG_MAX_RETRIES", 8))
+    fallback_models: list[str] = field(
+        default_factory=lambda: [
+            m.strip()
+            for m in _get_str_env("GRAPHRAG_FALLBACK_MODELS", "").split(",")
+            if m.strip()
+        ]
+    )
     enable_llm_cache: bool = field(default_factory=lambda: _get_bool_env("GRAPHRAG_ENABLE_CACHE", True))
     system_prompt: str = field(default_factory=lambda: _get_str_env("GRAPHRAG_SYSTEM_PROMPT", VIETNAMESE_SYSTEM_PROMPT))
     entity_types: list[str] = field(
@@ -281,6 +290,7 @@ class GraphRAGConfig:
             "base_url": self.base_url,
             "model_name": self.model_name,
             "model_id": self.model_name,
+            "fallback_models": list(self.fallback_models),
             "embed_mode": self.embed_mode,
             "embed_model": self.embed_model,
             "embed_dim": self.embed_dim,

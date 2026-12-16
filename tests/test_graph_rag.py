@@ -18,8 +18,25 @@ from evaluation.evaluate import evaluate_systems
 from evaluation.graph_metrics import compute_graph_metrics, load_graph_file
 from graph_analysis.analyzer import compute_extended_graph_analysis
 from graph_rag.config import GraphRAGConfig
-from graph_rag.pipeline import GraphRAGPipeline
+from graph_rag.pipeline import (
+    GraphRAGPipeline,
+    _extract_retry_delay_seconds,
+    _is_daily_quota_error,
+)
 from graph_rag.run_batch import run_batch
+
+
+def test_daily_quota_fallback_detection() -> None:
+    daily_err = RuntimeError(
+        "Error code: 429 - GenerateRequestsPerDayPerProjectPerModel-FreeTier exceeded. Please retry in 22h53m9s."
+    )
+    rpm_err = RuntimeError(
+        "Error code: 429 - RateLimitError: limit per minute exceeded. Please retry in 18.5s."
+    )
+    assert _is_daily_quota_error(daily_err) is True
+    assert _extract_retry_delay_seconds(daily_err, attempt=0) is None
+    assert _is_daily_quota_error(rpm_err) is False
+    assert _extract_retry_delay_seconds(rpm_err, attempt=0) == 20.5
 
 
 def test_build_graph_on_nha_nguyen_corpus_and_analyze(tmp_path: Path) -> None:

@@ -38,8 +38,8 @@ class _OpenAITokenShim:
         self.last_usage = token_counts
 
 
-def _extract_retry_delay_seconds(exc: Exception, attempt: int) -> Optional[float]:
-    """Nhận diện lỗi 429/RateLimit (kể cả trong tenacity.RetryError) và trả về số giây cần đợi."""
+def _collect_exception_messages(exc: Exception) -> List[str]:
+    """Gom toàn bộ thông báo lỗi kể cả exception lồng trong tenacity.RetryError."""
     candidates = [exc, getattr(exc, "__cause__", None), getattr(exc, "__context__", None)]
     last_attempt = getattr(exc, "last_attempt", None)
     if last_attempt is not None:
@@ -47,22 +47,45 @@ def _extract_retry_delay_seconds(exc: Exception, attempt: int) -> Optional[float
             candidates.append(last_attempt.exception())
         except Exception:
             pass
-
     messages: List[str] = []
-    is_rate_limit = False
     for err in candidates:
-        if err is None:
-            continue
-        msg = str(err)
-        messages.append(msg)
-        cls_name = type(err).__name__.lower()
-        if "ratelimit" in cls_name or "429" in msg or "too many requests" in msg.lower() or "quota" in msg.lower():
-            is_rate_limit = True
+        if err is not None:
+            messages.append(f"{type(err).__name__}: {err}")
+    return messages
 
-    if not is_rate_limit:
+
+def _is_daily_quota_error(exc: Exception) -> bool:
+    """Nhận diện lỗi hết hạn mức ngày (RPD) để chuyển model dự phòng thay vì chờ 24h."""
+    joined = "\n".join(_collect_exception_messages(exc)).lower()
+    if any(k in joined for k in ("per day", "perday", "generaterequestsperday")):
+        return True
+    if re.search(r"retry in \d+h", joined):
+        return True
+    return False
+
+
+def _extract_retry_delay_seconds(exc: Exception, attempt: int) -> Optional[float]:
+    """Nhận diện lỗi tạm thời (429 RPM/TPM hoặc 503) và trả về số giây cần đợi."""
+    if _is_daily_quota_error(exc):
         return None
 
-    joined = "\n".join(messages)
+    joined = "\n".join(_collect_exception_messages(exc))
+    low = joined.lower()
+    is_transient = any(
+        k in low
+        for k in (
+            "ratelimit",
+            "429",
+            "too many requests",
+            "quota",
+            "503",
+            "service unavailable",
+            "high demand",
+        )
+    )
+    if not is_transient:
+        return None
+
     match = re.search(r"retry in (\d+(?:\.\d+)?)s", joined, re.IGNORECASE)
     if match:
         return max(3.0, float(match.group(1)) + 2.0)
@@ -187,6 +210,10 @@ class GraphRAGPipeline:
         self._llm_last_ts = [0.0]
         self._embed_pace_lock = asyncio.Lock()
         self._embed_last_ts = [0.0]
+        self._model_candidates: List[str] = list(
+            dict.fromkeys([self.config.model_name, *self.config.fallback_models])
+        )
+        self._active_model_idx = 0
 
     @property
     def graph_file_path(self) -> Path:
@@ -255,24 +282,37 @@ class GraphRAGPipeline:
                 call_kwargs.pop("api_key", None)
                 call_kwargs.pop("model_name", None)
                 llm_delay = 0.0 if cfg.llm_mode == "ollama" else float(cfg.llm_delay_sec or 0.0)
-                result = await _call_with_rate_limit_retry(
-                    coro_factory=lambda: openai_complete_if_cache(
-                        cfg.model_name,
-                        prompt,
-                        system_prompt=system_prompt,
-                        history_messages=history_messages or [],
-                        base_url=base_url,
-                        api_key=api_key,
-                        token_tracker=shim,
-                        keyword_extraction=keyword_extraction,
-                        **call_kwargs,
-                    ),
-                    label="LLM",
-                    max_retries=cfg.rate_limit_max_retries,
-                    pace_lock=self._llm_pace_lock,
-                    last_call_ts=self._llm_last_ts,
-                    min_interval_sec=llm_delay,
-                )
+                while True:
+                    active_model = self._model_candidates[self._active_model_idx]
+                    try:
+                        result = await _call_with_rate_limit_retry(
+                            coro_factory=lambda m=active_model: openai_complete_if_cache(
+                                m,
+                                prompt,
+                                system_prompt=system_prompt,
+                                history_messages=history_messages or [],
+                                base_url=base_url,
+                                api_key=api_key,
+                                token_tracker=shim,
+                                keyword_extraction=keyword_extraction,
+                                **call_kwargs,
+                            ),
+                            label=f"LLM/{active_model}",
+                            max_retries=cfg.rate_limit_max_retries,
+                            pace_lock=self._llm_pace_lock,
+                            last_call_ts=self._llm_last_ts,
+                            min_interval_sec=llm_delay,
+                        )
+                        break
+                    except Exception as exc:
+                        if _is_daily_quota_error(exc) and self._active_model_idx + 1 < len(self._model_candidates):
+                            next_model = self._model_candidates[self._active_model_idx + 1]
+                            print(
+                                f"[Quota Ngay] Model '{active_model}' het han muc ngay -> tu dong chuyen sang '{next_model}'!"
+                            )
+                            self._active_model_idx += 1
+                            continue
+                        raise
                 if shim.last_usage:
                     api_prompt_tokens = shim.last_usage.get("prompt_tokens")
                     api_completion_tokens = shim.last_usage.get("completion_tokens")
