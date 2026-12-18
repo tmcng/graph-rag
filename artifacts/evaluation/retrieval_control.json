@@ -1,0 +1,1709 @@
+{
+  "report_sha256": "12a4b11690b698397fa0f30d0c35e370660803dddfc8295c778b794e8f9788f8",
+  "budget": 3000,
+  "summary": [
+    {
+      "method": "lightrag",
+      "n": 72,
+      "source_recall": 0.3472222222222222,
+      "lexical_recall": 0.41458194444444446,
+      "characters": 2677.0555555555557
+    },
+    {
+      "method": "rag_no_rerank",
+      "n": 72,
+      "source_recall": 0.5902777777777778,
+      "lexical_recall": 0.4370361111111111,
+      "characters": 1860.4583333333333
+    },
+    {
+      "method": "rag_rerank",
+      "n": 72,
+      "source_recall": 0.6944444444444444,
+      "lexical_recall": 0.5481486111111111,
+      "characters": 2075.1388888888887
+    }
+  ],
+  "rows": [
+    {
+      "id": "Q001",
+      "method": "rag_no_rerank",
+      "source_recall": 0.0,
+      "lexical_recall": 1.0,
+      "characters": 1931
+    },
+    {
+      "id": "Q001",
+      "method": "rag_rerank",
+      "source_recall": 1.0,
+      "lexical_recall": 1.0,
+      "characters": 2207
+    },
+    {
+      "id": "Q001",
+      "method": "lightrag",
+      "source_recall": 0.0,
+      "lexical_recall": 0.5,
+      "characters": 3000
+    },
+    {
+      "id": "Q002",
+      "method": "rag_no_rerank",
+      "source_recall": 1.0,
+      "lexical_recall": 1.0,
+      "characters": 1590
+    },
+    {
+      "id": "Q002",
+      "method": "rag_rerank",
+      "source_recall": 1.0,
+      "lexical_recall": 1.0,
+      "characters": 2264
+    },
+    {
+      "id": "Q002",
+      "method": "lightrag",
+      "source_recall": 0.0,
+      "lexical_recall": 0.0,
+      "characters": 3000
+    },
+    {
+      "id": "Q003",
+      "method": "rag_no_rerank",
+      "source_recall": 1.0,
+      "lexical_recall": 1.0,
+      "characters": 2173
+    },
+    {
+      "id": "Q003",
+      "method": "rag_rerank",
+      "source_recall": 1.0,
+      "lexical_recall": 1.0,
+      "characters": 2009
+    },
+    {
+      "id": "Q003",
+      "method": "lightrag",
+      "source_recall": 0.0,
+      "lexical_recall": 1.0,
+      "characters": 1800
+    },
+    {
+      "id": "Q004",
+      "method": "rag_no_rerank",
+      "source_recall": 1.0,
+      "lexical_recall": 0.0,
+      "characters": 2166
+    },
+    {
+      "id": "Q004",
+      "method": "rag_rerank",
+      "source_recall": 1.0,
+      "lexical_recall": 0.0,
+      "characters": 2226
+    },
+    {
+      "id": "Q004",
+      "method": "lightrag",
+      "source_recall": 1.0,
+      "lexical_recall": 0.0,
+      "characters": 3000
+    },
+    {
+      "id": "Q005",
+      "method": "rag_no_rerank",
+      "source_recall": 1.0,
+      "lexical_recall": 1.0,
+      "characters": 1680
+    },
+    {
+      "id": "Q005",
+      "method": "rag_rerank",
+      "source_recall": 1.0,
+      "lexical_recall": 1.0,
+      "characters": 2579
+    },
+    {
+      "id": "Q005",
+      "method": "lightrag",
+      "source_recall": 0.0,
+      "lexical_recall": 0.0,
+      "characters": 2400
+    },
+    {
+      "id": "Q006",
+      "method": "rag_no_rerank",
+      "source_recall": 1.0,
+      "lexical_recall": 0.5,
+      "characters": 1447
+    },
+    {
+      "id": "Q006",
+      "method": "rag_rerank",
+      "source_recall": 1.0,
+      "lexical_recall": 1.0,
+      "characters": 2099
+    },
+    {
+      "id": "Q006",
+      "method": "lightrag",
+      "source_recall": 0.0,
+      "lexical_recall": 1.0,
+      "characters": 3000
+    },
+    {
+      "id": "Q007",
+      "method": "rag_no_rerank",
+      "source_recall": 1.0,
+      "lexical_recall": 1.0,
+      "characters": 2580
+    },
+    {
+      "id": "Q007",
+      "method": "rag_rerank",
+      "source_recall": 1.0,
+      "lexical_recall": 1.0,
+      "characters": 2389
+    },
+    {
+      "id": "Q007",
+      "method": "lightrag",
+      "source_recall": 1.0,
+      "lexical_recall": 1.0,
+      "characters": 3000
+    },
+    {
+      "id": "Q008",
+      "method": "rag_no_rerank",
+      "source_recall": 1.0,
+      "lexical_recall": 1.0,
+      "characters": 1675
+    },
+    {
+      "id": "Q008",
+      "method": "rag_rerank",
+      "source_recall": 1.0,
+      "lexical_recall": 1.0,
+      "characters": 2668
+    },
+    {
+      "id": "Q008",
+      "method": "lightrag",
+      "source_recall": 0.0,
+      "lexical_recall": 1.0,
+      "characters": 3000
+    },
+    {
+      "id": "Q009",
+      "method": "rag_no_rerank",
+      "source_recall": 1.0,
+      "lexical_recall": 1.0,
+      "characters": 2450
+    },
+    {
+      "id": "Q009",
+      "method": "rag_rerank",
+      "source_recall": 1.0,
+      "lexical_recall": 1.0,
+      "characters": 2491
+    },
+    {
+      "id": "Q009",
+      "method": "lightrag",
+      "source_recall": 1.0,
+      "lexical_recall": 1.0,
+      "characters": 3000
+    },
+    {
+      "id": "Q010",
+      "method": "rag_no_rerank",
+      "source_recall": 1.0,
+      "lexical_recall": 0.0,
+      "characters": 2256
+    },
+    {
+      "id": "Q010",
+      "method": "rag_rerank",
+      "source_recall": 1.0,
+      "lexical_recall": 1.0,
+      "characters": 2323
+    },
+    {
+      "id": "Q010",
+      "method": "lightrag",
+      "source_recall": 1.0,
+      "lexical_recall": 0.0,
+      "characters": 3000
+    },
+    {
+      "id": "Q011",
+      "method": "rag_no_rerank",
+      "source_recall": 0.0,
+      "lexical_recall": 0.0,
+      "characters": 1416
+    },
+    {
+      "id": "Q011",
+      "method": "rag_rerank",
+      "source_recall": 1.0,
+      "lexical_recall": 1.0,
+      "characters": 2615
+    },
+    {
+      "id": "Q011",
+      "method": "lightrag",
+      "source_recall": 0.0,
+      "lexical_recall": 0.0,
+      "characters": 3000
+    },
+    {
+      "id": "Q012",
+      "method": "rag_no_rerank",
+      "source_recall": 1.0,
+      "lexical_recall": 1.0,
+      "characters": 1648
+    },
+    {
+      "id": "Q012",
+      "method": "rag_rerank",
+      "source_recall": 1.0,
+      "lexical_recall": 1.0,
+      "characters": 1973
+    },
+    {
+      "id": "Q012",
+      "method": "lightrag",
+      "source_recall": 0.0,
+      "lexical_recall": 0.0,
+      "characters": 2931
+    },
+    {
+      "id": "Q013",
+      "method": "rag_no_rerank",
+      "source_recall": 0.0,
+      "lexical_recall": 0.0,
+      "characters": 1220
+    },
+    {
+      "id": "Q013",
+      "method": "rag_rerank",
+      "source_recall": 0.5,
+      "lexical_recall": 0.0,
+      "characters": 1517
+    },
+    {
+      "id": "Q013",
+      "method": "lightrag",
+      "source_recall": 0.5,
+      "lexical_recall": 0.3333,
+      "characters": 2824
+    },
+    {
+      "id": "Q014",
+      "method": "rag_no_rerank",
+      "source_recall": 0.5,
+      "lexical_recall": 0.5,
+      "characters": 1658
+    },
+    {
+      "id": "Q014",
+      "method": "rag_rerank",
+      "source_recall": 0.5,
+      "lexical_recall": 1.0,
+      "characters": 2242
+    },
+    {
+      "id": "Q014",
+      "method": "lightrag",
+      "source_recall": 1.0,
+      "lexical_recall": 1.0,
+      "characters": 3000
+    },
+    {
+      "id": "Q015",
+      "method": "rag_no_rerank",
+      "source_recall": 0.5,
+      "lexical_recall": 0.0,
+      "characters": 1555
+    },
+    {
+      "id": "Q015",
+      "method": "rag_rerank",
+      "source_recall": 1.0,
+      "lexical_recall": 1.0,
+      "characters": 2414
+    },
+    {
+      "id": "Q015",
+      "method": "lightrag",
+      "source_recall": 0.0,
+      "lexical_recall": 0.0,
+      "characters": 3000
+    },
+    {
+      "id": "Q016",
+      "method": "rag_no_rerank",
+      "source_recall": 0.6666666666666666,
+      "lexical_recall": 0.0,
+      "characters": 1166
+    },
+    {
+      "id": "Q016",
+      "method": "rag_rerank",
+      "source_recall": 1.0,
+      "lexical_recall": 0.0,
+      "characters": 921
+    },
+    {
+      "id": "Q016",
+      "method": "lightrag",
+      "source_recall": 0.0,
+      "lexical_recall": 0.0,
+      "characters": 2400
+    },
+    {
+      "id": "Q017",
+      "method": "rag_no_rerank",
+      "source_recall": 0.5,
+      "lexical_recall": 0.5,
+      "characters": 2432
+    },
+    {
+      "id": "Q017",
+      "method": "rag_rerank",
+      "source_recall": 0.5,
+      "lexical_recall": 0.25,
+      "characters": 2266
+    },
+    {
+      "id": "Q017",
+      "method": "lightrag",
+      "source_recall": 0.0,
+      "lexical_recall": 0.0,
+      "characters": 2400
+    },
+    {
+      "id": "Q018",
+      "method": "rag_no_rerank",
+      "source_recall": 0.0,
+      "lexical_recall": 0.6667,
+      "characters": 2560
+    },
+    {
+      "id": "Q018",
+      "method": "rag_rerank",
+      "source_recall": 0.0,
+      "lexical_recall": 0.6667,
+      "characters": 2295
+    },
+    {
+      "id": "Q018",
+      "method": "lightrag",
+      "source_recall": 0.0,
+      "lexical_recall": 1.0,
+      "characters": 2931
+    },
+    {
+      "id": "Q019",
+      "method": "rag_no_rerank",
+      "source_recall": 0.0,
+      "lexical_recall": 0.0,
+      "characters": 2291
+    },
+    {
+      "id": "Q019",
+      "method": "rag_rerank",
+      "source_recall": 0.3333333333333333,
+      "lexical_recall": 0.0,
+      "characters": 1713
+    },
+    {
+      "id": "Q019",
+      "method": "lightrag",
+      "source_recall": 0.3333333333333333,
+      "lexical_recall": 0.0,
+      "characters": 3000
+    },
+    {
+      "id": "Q020",
+      "method": "rag_no_rerank",
+      "source_recall": 0.5,
+      "lexical_recall": 0.5,
+      "characters": 2409
+    },
+    {
+      "id": "Q020",
+      "method": "rag_rerank",
+      "source_recall": 1.0,
+      "lexical_recall": 0.5,
+      "characters": 2207
+    },
+    {
+      "id": "Q020",
+      "method": "lightrag",
+      "source_recall": 0.0,
+      "lexical_recall": 0.25,
+      "characters": 2400
+    },
+    {
+      "id": "Q021",
+      "method": "rag_no_rerank",
+      "source_recall": 0.6666666666666666,
+      "lexical_recall": 0.3333,
+      "characters": 1454
+    },
+    {
+      "id": "Q021",
+      "method": "rag_rerank",
+      "source_recall": 0.6666666666666666,
+      "lexical_recall": 0.3333,
+      "characters": 1979
+    },
+    {
+      "id": "Q021",
+      "method": "lightrag",
+      "source_recall": 0.6666666666666666,
+      "lexical_recall": 0.3333,
+      "characters": 3000
+    },
+    {
+      "id": "Q022",
+      "method": "rag_no_rerank",
+      "source_recall": 0.5,
+      "lexical_recall": 0.3333,
+      "characters": 2415
+    },
+    {
+      "id": "Q022",
+      "method": "rag_rerank",
+      "source_recall": 1.0,
+      "lexical_recall": 0.3333,
+      "characters": 2228
+    },
+    {
+      "id": "Q022",
+      "method": "lightrag",
+      "source_recall": 0.5,
+      "lexical_recall": 0.3333,
+      "characters": 3000
+    },
+    {
+      "id": "Q023",
+      "method": "rag_no_rerank",
+      "source_recall": 1.0,
+      "lexical_recall": 1.0,
+      "characters": 2356
+    },
+    {
+      "id": "Q023",
+      "method": "rag_rerank",
+      "source_recall": 1.0,
+      "lexical_recall": 1.0,
+      "characters": 2565
+    },
+    {
+      "id": "Q023",
+      "method": "lightrag",
+      "source_recall": 0.5,
+      "lexical_recall": 0.0,
+      "characters": 2400
+    },
+    {
+      "id": "Q024",
+      "method": "rag_no_rerank",
+      "source_recall": 0.5,
+      "lexical_recall": 0.3333,
+      "characters": 2260
+    },
+    {
+      "id": "Q024",
+      "method": "rag_rerank",
+      "source_recall": 0.5,
+      "lexical_recall": 0.3333,
+      "characters": 2294
+    },
+    {
+      "id": "Q024",
+      "method": "lightrag",
+      "source_recall": 0.5,
+      "lexical_recall": 0.6667,
+      "characters": 3000
+    },
+    {
+      "id": "Q025",
+      "method": "rag_no_rerank",
+      "source_recall": 1.0,
+      "lexical_recall": 0.3333,
+      "characters": 1798
+    },
+    {
+      "id": "Q025",
+      "method": "rag_rerank",
+      "source_recall": 1.0,
+      "lexical_recall": 0.3333,
+      "characters": 1510
+    },
+    {
+      "id": "Q025",
+      "method": "lightrag",
+      "source_recall": 0.5,
+      "lexical_recall": 0.5,
+      "characters": 3000
+    },
+    {
+      "id": "Q026",
+      "method": "rag_no_rerank",
+      "source_recall": 1.0,
+      "lexical_recall": 0.6667,
+      "characters": 1858
+    },
+    {
+      "id": "Q026",
+      "method": "rag_rerank",
+      "source_recall": 1.0,
+      "lexical_recall": 0.6667,
+      "characters": 2436
+    },
+    {
+      "id": "Q026",
+      "method": "lightrag",
+      "source_recall": 1.0,
+      "lexical_recall": 0.0,
+      "characters": 3000
+    },
+    {
+      "id": "Q027",
+      "method": "rag_no_rerank",
+      "source_recall": 1.0,
+      "lexical_recall": 0.0,
+      "characters": 2358
+    },
+    {
+      "id": "Q027",
+      "method": "rag_rerank",
+      "source_recall": 1.0,
+      "lexical_recall": 0.6667,
+      "characters": 2103
+    },
+    {
+      "id": "Q027",
+      "method": "lightrag",
+      "source_recall": 1.0,
+      "lexical_recall": 0.0,
+      "characters": 1800
+    },
+    {
+      "id": "Q028",
+      "method": "rag_no_rerank",
+      "source_recall": 0.5,
+      "lexical_recall": 0.5,
+      "characters": 1550
+    },
+    {
+      "id": "Q028",
+      "method": "rag_rerank",
+      "source_recall": 0.5,
+      "lexical_recall": 0.5,
+      "characters": 1550
+    },
+    {
+      "id": "Q028",
+      "method": "lightrag",
+      "source_recall": 0.5,
+      "lexical_recall": 0.6667,
+      "characters": 3000
+    },
+    {
+      "id": "Q029",
+      "method": "rag_no_rerank",
+      "source_recall": 0.5,
+      "lexical_recall": 0.8,
+      "characters": 2452
+    },
+    {
+      "id": "Q029",
+      "method": "rag_rerank",
+      "source_recall": 0.5,
+      "lexical_recall": 0.4,
+      "characters": 1312
+    },
+    {
+      "id": "Q029",
+      "method": "lightrag",
+      "source_recall": 0.5,
+      "lexical_recall": 0.2,
+      "characters": 1200
+    },
+    {
+      "id": "Q030",
+      "method": "rag_no_rerank",
+      "source_recall": 0.6666666666666666,
+      "lexical_recall": 0.25,
+      "characters": 2063
+    },
+    {
+      "id": "Q030",
+      "method": "rag_rerank",
+      "source_recall": 0.6666666666666666,
+      "lexical_recall": 0.5,
+      "characters": 2110
+    },
+    {
+      "id": "Q030",
+      "method": "lightrag",
+      "source_recall": 0.3333333333333333,
+      "lexical_recall": 0.5,
+      "characters": 3000
+    },
+    {
+      "id": "Q031",
+      "method": "rag_no_rerank",
+      "source_recall": 1.0,
+      "lexical_recall": 0.0,
+      "characters": 1720
+    },
+    {
+      "id": "Q031",
+      "method": "rag_rerank",
+      "source_recall": 1.0,
+      "lexical_recall": 0.4,
+      "characters": 2684
+    },
+    {
+      "id": "Q031",
+      "method": "lightrag",
+      "source_recall": 0.6666666666666666,
+      "lexical_recall": 0.4,
+      "characters": 3000
+    },
+    {
+      "id": "Q032",
+      "method": "rag_no_rerank",
+      "source_recall": 1.0,
+      "lexical_recall": 0.0,
+      "characters": 66
+    },
+    {
+      "id": "Q032",
+      "method": "rag_rerank",
+      "source_recall": 1.0,
+      "lexical_recall": 0.0,
+      "characters": 45
+    },
+    {
+      "id": "Q032",
+      "method": "lightrag",
+      "source_recall": 0.0,
+      "lexical_recall": 0.0,
+      "characters": 3000
+    },
+    {
+      "id": "Q033",
+      "method": "rag_no_rerank",
+      "source_recall": 0.5,
+      "lexical_recall": 0.25,
+      "characters": 1599
+    },
+    {
+      "id": "Q033",
+      "method": "rag_rerank",
+      "source_recall": 0.5,
+      "lexical_recall": 0.25,
+      "characters": 2859
+    },
+    {
+      "id": "Q033",
+      "method": "lightrag",
+      "source_recall": 0.5,
+      "lexical_recall": 0.0,
+      "characters": 1200
+    },
+    {
+      "id": "Q034",
+      "method": "rag_no_rerank",
+      "source_recall": 1.0,
+      "lexical_recall": 0.0,
+      "characters": 1638
+    },
+    {
+      "id": "Q034",
+      "method": "rag_rerank",
+      "source_recall": 1.0,
+      "lexical_recall": 0.0,
+      "characters": 2168
+    },
+    {
+      "id": "Q034",
+      "method": "lightrag",
+      "source_recall": 0.0,
+      "lexical_recall": 0.3333,
+      "characters": 3000
+    },
+    {
+      "id": "Q035",
+      "method": "rag_no_rerank",
+      "source_recall": 0.0,
+      "lexical_recall": 0.0,
+      "characters": 665
+    },
+    {
+      "id": "Q035",
+      "method": "rag_rerank",
+      "source_recall": 0.0,
+      "lexical_recall": 0.0,
+      "characters": 72
+    },
+    {
+      "id": "Q035",
+      "method": "lightrag",
+      "source_recall": 0.0,
+      "lexical_recall": 0.0,
+      "characters": 3000
+    },
+    {
+      "id": "Q036",
+      "method": "rag_no_rerank",
+      "source_recall": 0.3333333333333333,
+      "lexical_recall": 0.0,
+      "characters": 1487
+    },
+    {
+      "id": "Q036",
+      "method": "rag_rerank",
+      "source_recall": 0.6666666666666666,
+      "lexical_recall": 0.0,
+      "characters": 1785
+    },
+    {
+      "id": "Q036",
+      "method": "lightrag",
+      "source_recall": 0.3333333333333333,
+      "lexical_recall": 0.25,
+      "characters": 3000
+    },
+    {
+      "id": "Q037",
+      "method": "rag_no_rerank",
+      "source_recall": null,
+      "lexical_recall": null,
+      "characters": 2750
+    },
+    {
+      "id": "Q037",
+      "method": "rag_rerank",
+      "source_recall": null,
+      "lexical_recall": null,
+      "characters": 2446
+    },
+    {
+      "id": "Q037",
+      "method": "lightrag",
+      "source_recall": null,
+      "lexical_recall": null,
+      "characters": 3000
+    },
+    {
+      "id": "Q038",
+      "method": "rag_no_rerank",
+      "source_recall": null,
+      "lexical_recall": null,
+      "characters": 1631
+    },
+    {
+      "id": "Q038",
+      "method": "rag_rerank",
+      "source_recall": null,
+      "lexical_recall": null,
+      "characters": 1714
+    },
+    {
+      "id": "Q038",
+      "method": "lightrag",
+      "source_recall": null,
+      "lexical_recall": null,
+      "characters": 3000
+    },
+    {
+      "id": "Q039",
+      "method": "rag_no_rerank",
+      "source_recall": null,
+      "lexical_recall": null,
+      "characters": 2629
+    },
+    {
+      "id": "Q039",
+      "method": "rag_rerank",
+      "source_recall": null,
+      "lexical_recall": null,
+      "characters": 2071
+    },
+    {
+      "id": "Q039",
+      "method": "lightrag",
+      "source_recall": null,
+      "lexical_recall": null,
+      "characters": 3000
+    },
+    {
+      "id": "Q040",
+      "method": "rag_no_rerank",
+      "source_recall": null,
+      "lexical_recall": null,
+      "characters": 2347
+    },
+    {
+      "id": "Q040",
+      "method": "rag_rerank",
+      "source_recall": null,
+      "lexical_recall": null,
+      "characters": 2381
+    },
+    {
+      "id": "Q040",
+      "method": "lightrag",
+      "source_recall": null,
+      "lexical_recall": null,
+      "characters": 3000
+    },
+    {
+      "id": "Q041",
+      "method": "rag_no_rerank",
+      "source_recall": 0.0,
+      "lexical_recall": 0.0,
+      "characters": 1787
+    },
+    {
+      "id": "Q041",
+      "method": "rag_rerank",
+      "source_recall": 0.0,
+      "lexical_recall": 0.0,
+      "characters": 2316
+    },
+    {
+      "id": "Q041",
+      "method": "lightrag",
+      "source_recall": 0.0,
+      "lexical_recall": 0.0,
+      "characters": 3000
+    },
+    {
+      "id": "Q042",
+      "method": "rag_no_rerank",
+      "source_recall": 1.0,
+      "lexical_recall": 1.0,
+      "characters": 2375
+    },
+    {
+      "id": "Q042",
+      "method": "rag_rerank",
+      "source_recall": 1.0,
+      "lexical_recall": 1.0,
+      "characters": 2537
+    },
+    {
+      "id": "Q042",
+      "method": "lightrag",
+      "source_recall": 0.0,
+      "lexical_recall": 1.0,
+      "characters": 3000
+    },
+    {
+      "id": "Q043",
+      "method": "rag_no_rerank",
+      "source_recall": 1.0,
+      "lexical_recall": 1.0,
+      "characters": 1825
+    },
+    {
+      "id": "Q043",
+      "method": "rag_rerank",
+      "source_recall": 1.0,
+      "lexical_recall": 1.0,
+      "characters": 2279
+    },
+    {
+      "id": "Q043",
+      "method": "lightrag",
+      "source_recall": 0.0,
+      "lexical_recall": 1.0,
+      "characters": 3000
+    },
+    {
+      "id": "Q044",
+      "method": "rag_no_rerank",
+      "source_recall": 1.0,
+      "lexical_recall": 1.0,
+      "characters": 1751
+    },
+    {
+      "id": "Q044",
+      "method": "rag_rerank",
+      "source_recall": 1.0,
+      "lexical_recall": 1.0,
+      "characters": 2335
+    },
+    {
+      "id": "Q044",
+      "method": "lightrag",
+      "source_recall": 1.0,
+      "lexical_recall": 1.0,
+      "characters": 3000
+    },
+    {
+      "id": "Q045",
+      "method": "rag_no_rerank",
+      "source_recall": 1.0,
+      "lexical_recall": 1.0,
+      "characters": 2075
+    },
+    {
+      "id": "Q045",
+      "method": "rag_rerank",
+      "source_recall": 1.0,
+      "lexical_recall": 1.0,
+      "characters": 2228
+    },
+    {
+      "id": "Q045",
+      "method": "lightrag",
+      "source_recall": 1.0,
+      "lexical_recall": 1.0,
+      "characters": 2400
+    },
+    {
+      "id": "Q046",
+      "method": "rag_no_rerank",
+      "source_recall": 1.0,
+      "lexical_recall": 1.0,
+      "characters": 2082
+    },
+    {
+      "id": "Q046",
+      "method": "rag_rerank",
+      "source_recall": 1.0,
+      "lexical_recall": 1.0,
+      "characters": 2459
+    },
+    {
+      "id": "Q046",
+      "method": "lightrag",
+      "source_recall": 0.0,
+      "lexical_recall": 1.0,
+      "characters": 2400
+    },
+    {
+      "id": "Q047",
+      "method": "rag_no_rerank",
+      "source_recall": 1.0,
+      "lexical_recall": 0.0,
+      "characters": 1707
+    },
+    {
+      "id": "Q047",
+      "method": "rag_rerank",
+      "source_recall": 1.0,
+      "lexical_recall": 0.5,
+      "characters": 1906
+    },
+    {
+      "id": "Q047",
+      "method": "lightrag",
+      "source_recall": 1.0,
+      "lexical_recall": 1.0,
+      "characters": 3000
+    },
+    {
+      "id": "Q048",
+      "method": "rag_no_rerank",
+      "source_recall": 1.0,
+      "lexical_recall": 0.0,
+      "characters": 1683
+    },
+    {
+      "id": "Q048",
+      "method": "rag_rerank",
+      "source_recall": 1.0,
+      "lexical_recall": 0.0,
+      "characters": 1566
+    },
+    {
+      "id": "Q048",
+      "method": "lightrag",
+      "source_recall": 0.0,
+      "lexical_recall": 0.0,
+      "characters": 1200
+    },
+    {
+      "id": "Q049",
+      "method": "rag_no_rerank",
+      "source_recall": 1.0,
+      "lexical_recall": 0.5,
+      "characters": 2101
+    },
+    {
+      "id": "Q049",
+      "method": "rag_rerank",
+      "source_recall": 1.0,
+      "lexical_recall": 1.0,
+      "characters": 2356
+    },
+    {
+      "id": "Q049",
+      "method": "lightrag",
+      "source_recall": 0.0,
+      "lexical_recall": 0.0,
+      "characters": 2400
+    },
+    {
+      "id": "Q050",
+      "method": "rag_no_rerank",
+      "source_recall": 1.0,
+      "lexical_recall": 1.0,
+      "characters": 2327
+    },
+    {
+      "id": "Q050",
+      "method": "rag_rerank",
+      "source_recall": 1.0,
+      "lexical_recall": 1.0,
+      "characters": 2043
+    },
+    {
+      "id": "Q050",
+      "method": "lightrag",
+      "source_recall": 1.0,
+      "lexical_recall": 1.0,
+      "characters": 3000
+    },
+    {
+      "id": "Q051",
+      "method": "rag_no_rerank",
+      "source_recall": 1.0,
+      "lexical_recall": 1.0,
+      "characters": 2283
+    },
+    {
+      "id": "Q051",
+      "method": "rag_rerank",
+      "source_recall": 1.0,
+      "lexical_recall": 1.0,
+      "characters": 2056
+    },
+    {
+      "id": "Q051",
+      "method": "lightrag",
+      "source_recall": 0.0,
+      "lexical_recall": 0.5,
+      "characters": 3000
+    },
+    {
+      "id": "Q052",
+      "method": "rag_no_rerank",
+      "source_recall": 1.0,
+      "lexical_recall": 1.0,
+      "characters": 1840
+    },
+    {
+      "id": "Q052",
+      "method": "rag_rerank",
+      "source_recall": 1.0,
+      "lexical_recall": 1.0,
+      "characters": 2247
+    },
+    {
+      "id": "Q052",
+      "method": "lightrag",
+      "source_recall": 1.0,
+      "lexical_recall": 0.5,
+      "characters": 2400
+    },
+    {
+      "id": "Q053",
+      "method": "rag_no_rerank",
+      "source_recall": 0.5,
+      "lexical_recall": 0.6667,
+      "characters": 2212
+    },
+    {
+      "id": "Q053",
+      "method": "rag_rerank",
+      "source_recall": 0.5,
+      "lexical_recall": 0.6667,
+      "characters": 2345
+    },
+    {
+      "id": "Q053",
+      "method": "lightrag",
+      "source_recall": 0.5,
+      "lexical_recall": 0.3333,
+      "characters": 1800
+    },
+    {
+      "id": "Q054",
+      "method": "rag_no_rerank",
+      "source_recall": 1.0,
+      "lexical_recall": 0.0,
+      "characters": 1981
+    },
+    {
+      "id": "Q054",
+      "method": "rag_rerank",
+      "source_recall": 1.0,
+      "lexical_recall": 0.0,
+      "characters": 2328
+    },
+    {
+      "id": "Q054",
+      "method": "lightrag",
+      "source_recall": 1.0,
+      "lexical_recall": 0.5,
+      "characters": 3000
+    },
+    {
+      "id": "Q055",
+      "method": "rag_no_rerank",
+      "source_recall": 0.0,
+      "lexical_recall": 0.25,
+      "characters": 2256
+    },
+    {
+      "id": "Q055",
+      "method": "rag_rerank",
+      "source_recall": 0.0,
+      "lexical_recall": 0.75,
+      "characters": 2644
+    },
+    {
+      "id": "Q055",
+      "method": "lightrag",
+      "source_recall": 0.0,
+      "lexical_recall": 0.0,
+      "characters": 1800
+    },
+    {
+      "id": "Q056",
+      "method": "rag_no_rerank",
+      "source_recall": 0.3333333333333333,
+      "lexical_recall": 0.3333,
+      "characters": 1899
+    },
+    {
+      "id": "Q056",
+      "method": "rag_rerank",
+      "source_recall": 0.3333333333333333,
+      "lexical_recall": 0.3333,
+      "characters": 2191
+    },
+    {
+      "id": "Q056",
+      "method": "lightrag",
+      "source_recall": 0.0,
+      "lexical_recall": 0.0,
+      "characters": 2400
+    },
+    {
+      "id": "Q057",
+      "method": "rag_no_rerank",
+      "source_recall": 0.3333333333333333,
+      "lexical_recall": 0.25,
+      "characters": 1650
+    },
+    {
+      "id": "Q057",
+      "method": "rag_rerank",
+      "source_recall": 0.6666666666666666,
+      "lexical_recall": 0.5,
+      "characters": 2190
+    },
+    {
+      "id": "Q057",
+      "method": "lightrag",
+      "source_recall": 0.3333333333333333,
+      "lexical_recall": 0.0,
+      "characters": 1200
+    },
+    {
+      "id": "Q058",
+      "method": "rag_no_rerank",
+      "source_recall": 0.5,
+      "lexical_recall": 0.3333,
+      "characters": 1701
+    },
+    {
+      "id": "Q058",
+      "method": "rag_rerank",
+      "source_recall": 0.5,
+      "lexical_recall": 0.3333,
+      "characters": 2516
+    },
+    {
+      "id": "Q058",
+      "method": "lightrag",
+      "source_recall": 0.5,
+      "lexical_recall": 0.0,
+      "characters": 1200
+    },
+    {
+      "id": "Q059",
+      "method": "rag_no_rerank",
+      "source_recall": 0.3333333333333333,
+      "lexical_recall": 1.0,
+      "characters": 2193
+    },
+    {
+      "id": "Q059",
+      "method": "rag_rerank",
+      "source_recall": 0.6666666666666666,
+      "lexical_recall": 1.0,
+      "characters": 2541
+    },
+    {
+      "id": "Q059",
+      "method": "lightrag",
+      "source_recall": 0.6666666666666666,
+      "lexical_recall": 1.0,
+      "characters": 3000
+    },
+    {
+      "id": "Q060",
+      "method": "rag_no_rerank",
+      "source_recall": 0.0,
+      "lexical_recall": 0.0,
+      "characters": 2574
+    },
+    {
+      "id": "Q060",
+      "method": "rag_rerank",
+      "source_recall": 0.3333333333333333,
+      "lexical_recall": 0.0,
+      "characters": 2238
+    },
+    {
+      "id": "Q060",
+      "method": "lightrag",
+      "source_recall": 0.0,
+      "lexical_recall": 0.0,
+      "characters": 3000
+    },
+    {
+      "id": "Q061",
+      "method": "rag_no_rerank",
+      "source_recall": 0.5,
+      "lexical_recall": 1.0,
+      "characters": 1261
+    },
+    {
+      "id": "Q061",
+      "method": "rag_rerank",
+      "source_recall": 0.5,
+      "lexical_recall": 1.0,
+      "characters": 2020
+    },
+    {
+      "id": "Q061",
+      "method": "lightrag",
+      "source_recall": 0.0,
+      "lexical_recall": 1.0,
+      "characters": 3000
+    },
+    {
+      "id": "Q062",
+      "method": "rag_no_rerank",
+      "source_recall": 0.3333333333333333,
+      "lexical_recall": 0.3333,
+      "characters": 2490
+    },
+    {
+      "id": "Q062",
+      "method": "rag_rerank",
+      "source_recall": 0.6666666666666666,
+      "lexical_recall": 1.0,
+      "characters": 2619
+    },
+    {
+      "id": "Q062",
+      "method": "lightrag",
+      "source_recall": 0.0,
+      "lexical_recall": 0.0,
+      "characters": 2400
+    },
+    {
+      "id": "Q063",
+      "method": "rag_no_rerank",
+      "source_recall": 0.6666666666666666,
+      "lexical_recall": 0.6667,
+      "characters": 2430
+    },
+    {
+      "id": "Q063",
+      "method": "rag_rerank",
+      "source_recall": 0.6666666666666666,
+      "lexical_recall": 0.6667,
+      "characters": 2349
+    },
+    {
+      "id": "Q063",
+      "method": "lightrag",
+      "source_recall": 0.3333333333333333,
+      "lexical_recall": 1.0,
+      "characters": 3000
+    },
+    {
+      "id": "Q064",
+      "method": "rag_no_rerank",
+      "source_recall": 0.3333333333333333,
+      "lexical_recall": 0.0,
+      "characters": 528
+    },
+    {
+      "id": "Q064",
+      "method": "rag_rerank",
+      "source_recall": 0.3333333333333333,
+      "lexical_recall": 0.6667,
+      "characters": 1769
+    },
+    {
+      "id": "Q064",
+      "method": "lightrag",
+      "source_recall": 0.3333333333333333,
+      "lexical_recall": 0.6667,
+      "characters": 3000
+    },
+    {
+      "id": "Q065",
+      "method": "rag_no_rerank",
+      "source_recall": 0.0,
+      "lexical_recall": 0.25,
+      "characters": 1164
+    },
+    {
+      "id": "Q065",
+      "method": "rag_rerank",
+      "source_recall": 0.5,
+      "lexical_recall": 0.25,
+      "characters": 1540
+    },
+    {
+      "id": "Q065",
+      "method": "lightrag",
+      "source_recall": 0.25,
+      "lexical_recall": 1.0,
+      "characters": 3000
+    },
+    {
+      "id": "Q066",
+      "method": "rag_no_rerank",
+      "source_recall": 0.25,
+      "lexical_recall": 0.5,
+      "characters": 2148
+    },
+    {
+      "id": "Q066",
+      "method": "rag_rerank",
+      "source_recall": 0.5,
+      "lexical_recall": 0.5,
+      "characters": 1950
+    },
+    {
+      "id": "Q066",
+      "method": "lightrag",
+      "source_recall": 0.25,
+      "lexical_recall": 0.5,
+      "characters": 2400
+    },
+    {
+      "id": "Q067",
+      "method": "rag_no_rerank",
+      "source_recall": 0.25,
+      "lexical_recall": 0.6667,
+      "characters": 1974
+    },
+    {
+      "id": "Q067",
+      "method": "rag_rerank",
+      "source_recall": 0.75,
+      "lexical_recall": 0.6667,
+      "characters": 2289
+    },
+    {
+      "id": "Q067",
+      "method": "lightrag",
+      "source_recall": 0.25,
+      "lexical_recall": 1.0,
+      "characters": 3000
+    },
+    {
+      "id": "Q068",
+      "method": "rag_no_rerank",
+      "source_recall": 0.25,
+      "lexical_recall": 0.25,
+      "characters": 1852
+    },
+    {
+      "id": "Q068",
+      "method": "rag_rerank",
+      "source_recall": 0.25,
+      "lexical_recall": 0.25,
+      "characters": 2062
+    },
+    {
+      "id": "Q068",
+      "method": "lightrag",
+      "source_recall": 0.75,
+      "lexical_recall": 0.25,
+      "characters": 2931
+    },
+    {
+      "id": "Q069",
+      "method": "rag_no_rerank",
+      "source_recall": 0.5,
+      "lexical_recall": 0.0,
+      "characters": 1807
+    },
+    {
+      "id": "Q069",
+      "method": "rag_rerank",
+      "source_recall": 0.5,
+      "lexical_recall": 0.3333,
+      "characters": 2009
+    },
+    {
+      "id": "Q069",
+      "method": "lightrag",
+      "source_recall": 0.25,
+      "lexical_recall": 1.0,
+      "characters": 3000
+    },
+    {
+      "id": "Q070",
+      "method": "rag_no_rerank",
+      "source_recall": 0.25,
+      "lexical_recall": 0.3333,
+      "characters": 2006
+    },
+    {
+      "id": "Q070",
+      "method": "rag_rerank",
+      "source_recall": 0.5,
+      "lexical_recall": 0.0,
+      "characters": 2354
+    },
+    {
+      "id": "Q070",
+      "method": "lightrag",
+      "source_recall": 0.25,
+      "lexical_recall": 0.0,
+      "characters": 1800
+    },
+    {
+      "id": "Q071",
+      "method": "rag_no_rerank",
+      "source_recall": 0.0,
+      "lexical_recall": 0.0,
+      "characters": 2277
+    },
+    {
+      "id": "Q071",
+      "method": "rag_rerank",
+      "source_recall": 0.0,
+      "lexical_recall": 0.0,
+      "characters": 2194
+    },
+    {
+      "id": "Q071",
+      "method": "lightrag",
+      "source_recall": 0.0,
+      "lexical_recall": 0.0,
+      "characters": 3000
+    },
+    {
+      "id": "Q072",
+      "method": "rag_no_rerank",
+      "source_recall": 0.0,
+      "lexical_recall": 0.0,
+      "characters": 2008
+    },
+    {
+      "id": "Q072",
+      "method": "rag_rerank",
+      "source_recall": 0.0,
+      "lexical_recall": 0.0,
+      "characters": 2255
+    },
+    {
+      "id": "Q072",
+      "method": "lightrag",
+      "source_recall": 0.0,
+      "lexical_recall": 0.0,
+      "characters": 2931
+    },
+    {
+      "id": "Q073",
+      "method": "rag_no_rerank",
+      "source_recall": 0.0,
+      "lexical_recall": 0.0,
+      "characters": 1799
+    },
+    {
+      "id": "Q073",
+      "method": "rag_rerank",
+      "source_recall": 0.0,
+      "lexical_recall": 0.0,
+      "characters": 1346
+    },
+    {
+      "id": "Q073",
+      "method": "lightrag",
+      "source_recall": 0.0,
+      "lexical_recall": 0.25,
+      "characters": 3000
+    },
+    {
+      "id": "Q074",
+      "method": "rag_no_rerank",
+      "source_recall": 0.6666666666666666,
+      "lexical_recall": 0.6667,
+      "characters": 2446
+    },
+    {
+      "id": "Q074",
+      "method": "rag_rerank",
+      "source_recall": 0.6666666666666666,
+      "lexical_recall": 0.6667,
+      "characters": 2541
+    },
+    {
+      "id": "Q074",
+      "method": "lightrag",
+      "source_recall": 0.3333333333333333,
+      "lexical_recall": 0.3333,
+      "characters": 3000
+    },
+    {
+      "id": "Q075",
+      "method": "rag_no_rerank",
+      "source_recall": 0.0,
+      "lexical_recall": 0.0,
+      "characters": 45
+    },
+    {
+      "id": "Q075",
+      "method": "rag_rerank",
+      "source_recall": 0.0,
+      "lexical_recall": 0.0,
+      "characters": 47
+    },
+    {
+      "id": "Q075",
+      "method": "lightrag",
+      "source_recall": 0.0,
+      "lexical_recall": 0.0,
+      "characters": 3000
+    },
+    {
+      "id": "Q076",
+      "method": "rag_no_rerank",
+      "source_recall": 0.6666666666666666,
+      "lexical_recall": 0.0,
+      "characters": 1374
+    },
+    {
+      "id": "Q076",
+      "method": "rag_rerank",
+      "source_recall": 0.3333333333333333,
+      "lexical_recall": 0.25,
+      "characters": 1627
+    },
+    {
+      "id": "Q076",
+      "method": "lightrag",
+      "source_recall": 0.6666666666666666,
+      "lexical_recall": 0.75,
+      "characters": 2400
+    },
+    {
+      "id": "Q077",
+      "method": "rag_no_rerank",
+      "source_recall": null,
+      "lexical_recall": null,
+      "characters": 2491
+    },
+    {
+      "id": "Q077",
+      "method": "rag_rerank",
+      "source_recall": null,
+      "lexical_recall": null,
+      "characters": 2235
+    },
+    {
+      "id": "Q077",
+      "method": "lightrag",
+      "source_recall": null,
+      "lexical_recall": null,
+      "characters": 3000
+    },
+    {
+      "id": "Q078",
+      "method": "rag_no_rerank",
+      "source_recall": null,
+      "lexical_recall": null,
+      "characters": 2781
+    },
+    {
+      "id": "Q078",
+      "method": "rag_rerank",
+      "source_recall": null,
+      "lexical_recall": null,
+      "characters": 2755
+    },
+    {
+      "id": "Q078",
+      "method": "lightrag",
+      "source_recall": null,
+      "lexical_recall": null,
+      "characters": 3000
+    },
+    {
+      "id": "Q079",
+      "method": "rag_no_rerank",
+      "source_recall": null,
+      "lexical_recall": null,
+      "characters": 1805
+    },
+    {
+      "id": "Q079",
+      "method": "rag_rerank",
+      "source_recall": null,
+      "lexical_recall": null,
+      "characters": 1937
+    },
+    {
+      "id": "Q079",
+      "method": "lightrag",
+      "source_recall": null,
+      "lexical_recall": null,
+      "characters": 3000
+    },
+    {
+      "id": "Q080",
+      "method": "rag_no_rerank",
+      "source_recall": null,
+      "lexical_recall": null,
+      "characters": 1614
+    },
+    {
+      "id": "Q080",
+      "method": "rag_rerank",
+      "source_recall": null,
+      "lexical_recall": null,
+      "characters": 2119
+    },
+    {
+      "id": "Q080",
+      "method": "lightrag",
+      "source_recall": null,
+      "lexical_recall": null,
+      "characters": 2913
+    }
+  ]
+}

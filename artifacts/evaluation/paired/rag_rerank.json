@@ -1,0 +1,592 @@
+{
+  "run_info": {
+    "model_id": "gemini-2.5-flash",
+    "prompt_version": "62d23ec447a9",
+    "temperature": 0.0,
+    "max_tokens": 2048,
+    "source_sha256": "008f15f3f190bd9f44937ee14b2e0ee2ed02a502a203b45d1adba6a100521842",
+    "chunk_size": 600,
+    "protocol": "retrieved_chunks[:5], first 600 characters each, generation only",
+    "questions_sha256": "0d2813c621ec9771bb6371257b185b97e82f95066bbf0e69d0ca7d904db6a36f"
+  },
+  "results": [
+    {
+      "id": "Q001",
+      "category": "fact_retrieval",
+      "question": "Trong bộ Hoàng Việt luật lệ (Luật Gia Long), tổng cộng có bao nhiêu điều luật, chia làm mấy chương và riêng chương Hình luật chiếm bao nhiêu điều?",
+      "ground_truth": "Bộ luật Gia Long gồm 398 điều, chia làm 7 chương (chép trong 22 cuốn), trong đó chương Hình luật chiếm 166 điều.",
+      "source_titles": [
+        "Nhà Nguyễn"
+      ],
+      "evidences": [
+        "Bộ luật Gia Long gồm 398 điều chia làm 7 chương và chép trong một bộ sách gồm 22 cuốn, được in phát ra khắp mọi nơi.",
+        "Chương \"Hình luật\" chiếm tỉ lệ lớn, đến 166 điều trong khi những chương khác như \"Hộ luật\" chỉ có 66 điều còn \"Công luật\" chỉ có 10 điều."
+      ],
+      "answer": "Dựa trên các tài liệu được cung cấp, bộ *Hoàng Việt luật lệ* (Luật Gia Long) có tổng cộng **398 điều** (Đoạn 1, 2, 3, 4, 5). \n\nVề số chương, tài liệu có sự khác nhau:\n- **Đoạn 3** nêu bộ luật chia làm **7 chương**.\n- **Đoạn 4** nêu bộ luật có **sáu thể loại** tương ứng với sáu Bộ (Lại, Công, Lễ, Hộ, Binh, Hình) phụ trách, chép trong 22 cuốn (chi tiết bao gồm: 45 điều danh lệ, 27 điều lại luật, 66 điều hộ luật, 26 điều lễ luật, 58 điều binh luật, **166 điều hình luật** từ cuốn 12 đến 20, và 10 điều công luật).\n\nNhư vậy, riêng phần **Hình luật chiếm 166 điều** (từ cuốn 12 đến 20, theo Đoạn 4). Các tài liệu không đề cập cụ thể số điều cho từng chương ngoài việc phân chia theo các cuốn và các thể loại/lĩnh vực như trên.",
+      "finish_reason": "stop",
+      "token_usage": {
+        "prompt_tokens": 942,
+        "completion_tokens": 268,
+        "total_tokens": 1210,
+        "source": "openai_usage"
+      },
+      "model_name": "gemini-2.5-flash",
+      "status": "ok",
+      "retrieved_chunks": [
+        {
+          "text": "Vua Gia Long sau khi lên ngôi để có cơ sở về luật pháp, lệnh cho Nguyễn Văn Thành, Vũ Trinh, Trần Hựu dựa vào Đại Thanh luật lệ và Luật Hồng Đức làm cơ sở soạn bộ luật cho triều Nguyễn có tên gọi là Hoàng Việt luật lệ (còn được gọi là Luật Gia Long), gồm 22 quyển và 398 điều. Sau đó vua Gia Long cho ban hành chính thức vào năm 1813. Bộ luật này gần như lấy nguyên mẫu là luật nhà Thanh.",
+          "metadata": {
+            "title": "Hoàng Việt luật lệ"
+          }
+        },
+        {
+          "text": "Về luật pháp, Gia Long cho soạn bộ luật mới có tên gọi là Hoàng Việt luật lệ (còn được gọi là \"luật Gia Long\"), do Tổng trấn Bắc Thành Nguyễn Văn Thành chủ biên bao gồm 22 quyển và 398 điều, bộ luật này, dù có đôi chỗ cải biến, gần như lấy nguyên mẫu là luật nhà Thanh cho nên nhìn tổng thể khá khắc nghiệt và không được tiến bộ như bộ luật Hồng Đức của nhà Lê.",
+          "metadata": {
+            "title": "Gia Long"
+          }
+        },
+        {
+          "text": "Lúc đầu, nhà Nguyễn chưa có một bộ luật rõ ràng, chi tiết. Vua Gia Long chỉ mới lệnh cho các quan tham khảo bộ luật Hồng Đức để rồi từ đó tạm đặt ra 15 điều luật quan trọng nhất. Năm 1811, theo lệnh của Gia Long, tổng trấn Bắc Thành là Nguyễn Văn Thành đã chủ trì biên soạn một bộ luật mới và đến năm 1815 thì nó đã được vua Gia Long ban hành với tên Hoàng Việt luật lệ hay còn gọi là luật Gia Long. Bộ luật Gia Long gồm 398 điều chia làm 7 chương và chép trong một bộ sách gồm 22 cuốn, được in phát ra khắp mọi nơi.",
+          "metadata": {
+            "title": "Nhà Nguyễn"
+          }
+        },
+        {
+          "text": "Sắp xếp nội dung\nBộ luật này có 398 điều và 30 điều tỷ dẫn, chép trong 22 cuốn. Có sáu thể loại do ứng với việc sáu Bộ Lại, Công, Lễ, Hộ, Binh, Hình phụ trách. Chi tiết như sau:\n\nCuốn thứ 1: mục lục điều luật, bảng (hay đồ), thể lệ về trang phục tang, diễn giải thuật ngữ\nCuốn thứ 2 và 3: 45 điều danh lệ\nCuốn thứ 4 và 5: 27 điều lại luật\nCuốn thứ 6, 7 và 8: 66 điều hộ luật\nCuốn thứ 9: 26 điều lễ luật\nCuốn thứ 10 và 11: 58 điều binh luật\nCuốn thứ 12 đến 20: 166 điều hình luật\nCuốn thứ 21: 10 điều công luật\nCuốn thứ 22: dẫn điều luật",
+          "metadata": {
+            "title": "Hoàng Việt luật lệ"
+          }
+        },
+        {
+          "text": "Hoàng Việt luật lệ được xây dựng trên cơ sở khảo xét, tham chiếu bộ luật Hồng Đức (tức Quốc triều Hình luật, là bộ luật của nhà Lê), nhưng chủ yếu là mượn bộ luật của nhà Thanh, dù đã được chỉnh sửa và cập nhật cho phù hợp với điều kiện cụ thể của Việt Nam lúc bấy giờ. Trong 398 điều thì 397 là chép lại Đại Thanh luật lệ. Chỉ có một điều là rút từ Quốc triều Hình luật. Luận án tại Đại học Vũ Hán của TS.",
+          "metadata": {
+            "title": "Hoàng Việt luật lệ"
+          }
+        }
+      ],
+      "contexts": [
+        "Vua Gia Long sau khi lên ngôi để có cơ sở về luật pháp, lệnh cho Nguyễn Văn Thành, Vũ Trinh, Trần Hựu dựa vào Đại Thanh luật lệ và Luật Hồng Đức làm cơ sở soạn bộ luật cho triều Nguyễn có tên gọi là Hoàng Việt luật lệ (còn được gọi là Luật Gia Long), gồm 22 quyển và 398 điều. Sau đó vua Gia Long cho ban hành chính thức vào năm 1813. Bộ luật này gần như lấy nguyên mẫu là luật nhà Thanh.",
+        "Về luật pháp, Gia Long cho soạn bộ luật mới có tên gọi là Hoàng Việt luật lệ (còn được gọi là \"luật Gia Long\"), do Tổng trấn Bắc Thành Nguyễn Văn Thành chủ biên bao gồm 22 quyển và 398 điều, bộ luật này, dù có đôi chỗ cải biến, gần như lấy nguyên mẫu là luật nhà Thanh cho nên nhìn tổng thể khá khắc nghiệt và không được tiến bộ như bộ luật Hồng Đức của nhà Lê.",
+        "Lúc đầu, nhà Nguyễn chưa có một bộ luật rõ ràng, chi tiết. Vua Gia Long chỉ mới lệnh cho các quan tham khảo bộ luật Hồng Đức để rồi từ đó tạm đặt ra 15 điều luật quan trọng nhất. Năm 1811, theo lệnh của Gia Long, tổng trấn Bắc Thành là Nguyễn Văn Thành đã chủ trì biên soạn một bộ luật mới và đến năm 1815 thì nó đã được vua Gia Long ban hành với tên Hoàng Việt luật lệ hay còn gọi là luật Gia Long. Bộ luật Gia Long gồm 398 điều chia làm 7 chương và chép trong một bộ sách gồm 22 cuốn, được in phát ra khắp mọi nơi.",
+        "Sắp xếp nội dung\nBộ luật này có 398 điều và 30 điều tỷ dẫn, chép trong 22 cuốn. Có sáu thể loại do ứng với việc sáu Bộ Lại, Công, Lễ, Hộ, Binh, Hình phụ trách. Chi tiết như sau:\n\nCuốn thứ 1: mục lục điều luật, bảng (hay đồ), thể lệ về trang phục tang, diễn giải thuật ngữ\nCuốn thứ 2 và 3: 45 điều danh lệ\nCuốn thứ 4 và 5: 27 điều lại luật\nCuốn thứ 6, 7 và 8: 66 điều hộ luật\nCuốn thứ 9: 26 điều lễ luật\nCuốn thứ 10 và 11: 58 điều binh luật\nCuốn thứ 12 đến 20: 166 điều hình luật\nCuốn thứ 21: 10 điều công luật\nCuốn thứ 22: dẫn điều luật",
+        "Hoàng Việt luật lệ được xây dựng trên cơ sở khảo xét, tham chiếu bộ luật Hồng Đức (tức Quốc triều Hình luật, là bộ luật của nhà Lê), nhưng chủ yếu là mượn bộ luật của nhà Thanh, dù đã được chỉnh sửa và cập nhật cho phù hợp với điều kiện cụ thể của Việt Nam lúc bấy giờ. Trong 398 điều thì 397 là chép lại Đại Thanh luật lệ. Chỉ có một điều là rút từ Quốc triều Hình luật. Luận án tại Đại học Vũ Hán của TS."
+      ],
+      "timing_breakdown": {
+        "llm_seconds": 4.383388699992793
+      }
+    },
+    {
+      "id": "Q002",
+      "category": "fact_retrieval",
+      "question": "Theo Việt Nam sử lược được trích dẫn trong bài về vua Minh Mạng, mỗi vệ quân kỵ binh gồm bao nhiêu đội, bao nhiêu người mỗi đội và được trang bị những vũ khí gì?",
+      "ground_truth": "Mỗi doanh có 5 vệ, mỗi vệ có 10 đội, mỗi đội có 50 người; vũ khí của mỗi vệ gồm 2 khẩu thần công, 200 khẩu điểu thương và 21 ngọn cờ.",
+      "source_titles": [
+        "Minh Mạng"
+      ],
+      "evidences": [
+        "Mỗi doanh có 5 vệ, mỗi vệ có 10 đội, mỗi đội có 50 người, có đội trưởng và suất đội cai quản. Vũ khí của mỗi vệ gồm 2 khẩu thần công, 200 khẩu điểu thương và 21 ngọn cờ."
+      ],
+      "answer": "Dựa theo *Việt Nam sử lược* được trích dẫn trong bài viết về vua Minh Mạng (Đoạn 1):\n\n* **Số lượng đội trong mỗi vệ kị binh:** Mỗi vệ có 10 đội.\n* **Số lượng người trong mỗi đội:** Mỗi đội có 50 người.\n* **Vũ khí trang bị của mỗi vệ:** Gồm 2 khẩu thần công, 200 khẩu điểu thương và 21 ngọn cờ.",
+      "finish_reason": "stop",
+      "token_usage": {
+        "prompt_tokens": 978,
+        "completion_tokens": 105,
+        "total_tokens": 1083,
+        "source": "openai_usage"
+      },
+      "model_name": "gemini-2.5-flash",
+      "status": "ok",
+      "retrieved_chunks": [
+        {
+          "text": "Theo Việt Nam sử lược, quân đội thời Minh Mạng gồm bộ binh, thủy binh, tượng binh, kị binh và pháo thủ binh. Bộ binh gồm kinh binh và cơ binh. Kị binh được chia làm doanh, vệ, đội, đóng ở Kinh thành hoặc đóng ở các tỉnh. Mỗi doanh có 5 vệ, mỗi vệ có 10 đội, mỗi đội có 50 người, có đội trưởng và suất đội cai quản. Vũ khí của mỗi vệ gồm 2 khẩu thần công, 200 khẩu điểu thương và 21 ngọn cờ. Cơ binh là lính riêng của từng tỉnh, cũng được chia làm cơ và đội. Cơ có các quản cơ, đội có các suất đội cai quản. Tượng binh chia làm đội, mỗi đội có 40 con voi.",
+          "metadata": {
+            "title": "Minh Mạng"
+          }
+        },
+        {
+          "text": "Năm 1822, Đại sứ Anh John Crawfurd sang thăm Việt Nam đã có ghi chép về quân đội nhà Nguyễn thời Minh Mạng. Lính được trang bị súng hỏa mai, lưỡi lê hoặc giáo. Súng được bảo quản tốt, quân lính có kỷ luật và diễn tập theo chiến thuật châu Âu. Lính Nguyễn nhìn chung dễ bảo và biết nghe lệnh; tuy thấp bé nhưng mạnh mẽ, linh hoạt và bền bỉ. Tuy nhiên, Crawfurd cho rằng lính nhà Nguyễn không có đủ can đảm. Sự cưỡng bức phục vụ quân đội gây ra nhiều hệ lụy, tinh thần và kỹ năng của quân lính kém cỏi.",
+          "metadata": {
+            "title": "Minh Mạng"
+          }
+        },
+        {
+          "text": "Tổ chức biên chế\nLực lượng nghĩa quân Ba Đình có lúc đông tới hai vạn người, tuyển từ ba làng và các vùng Thanh Hóa, bao gồm cả người Kinh, Thái, Mường. Nghĩa quân có 10 toán, mỗi toán có một hiệp quản chỉ huy. Về vũ khí, nghĩa quân tự trang bị bằng súng hỏa mai, giáo mác, cung nỏ.",
+          "metadata": {
+            "title": "Khởi nghĩa Ba Đình"
+          }
+        },
+        {
+          "text": "Tin cấp báo về đến Huế rằng quân Xiêm đang tấn công ồ ạt vào Hà Tiên, cả triều đình lẫn vua Minh Mạng vẫn còn \"bán tín bán nghi\". Tuy nhiên nhà vua vẫn khẩn cấp điều động một đơn vị cấm quân cùng 500 hương dũng dùng thuyền đi vào Nam Bộ. Đồng thời, vua Minh Mạng cấp cho tỉnh An Giang 10 chiến thuyền; các tỉnh Vĩnh Long, Định Tường, Hà Tiên mỗi tỉnh 5 đến 7 chiếc; cấp cho Vĩnh Long 3000 cân thuốc súng; An Giang và Định Tường mỗi tỉnh 2000 cân, Hà Tiên 1000 cân; cấp đại bác mỗi tỉnh từ 5 đến 10 khẩu, số đạn mỗi khẩu 100 viên.",
+          "metadata": {
+            "title": "Chiến tranh Việt – Xiêm (1833–1834)"
+          }
+        },
+        {
+          "text": "Một hôm, nghĩa quân phục kích, tiêu diệt một toán lính gồm hai viên quan Pháp và 15 lính nguỵ Việt mang súng áp tải một hòm bạc để phát lương cho lính đóng ở đồn Phố Châu. Thu được 17 khẩu súng trường, hơn 600 viên đạn và mấy nghìn đồng bạc. Có súng Pháp, Cao Thắng đã tập trung những thợ rèn giỏi nghiên cứu và rèn đúc theo mẫu.\nĐề cập đến việc Cao Thắng rèn đúc vũ khí, nhà sử học Phạm Văn Sơn kể:",
+          "metadata": {
+            "title": "Cao Thắng"
+          }
+        }
+      ],
+      "contexts": [
+        "Theo Việt Nam sử lược, quân đội thời Minh Mạng gồm bộ binh, thủy binh, tượng binh, kị binh và pháo thủ binh. Bộ binh gồm kinh binh và cơ binh. Kị binh được chia làm doanh, vệ, đội, đóng ở Kinh thành hoặc đóng ở các tỉnh. Mỗi doanh có 5 vệ, mỗi vệ có 10 đội, mỗi đội có 50 người, có đội trưởng và suất đội cai quản. Vũ khí của mỗi vệ gồm 2 khẩu thần công, 200 khẩu điểu thương và 21 ngọn cờ. Cơ binh là lính riêng của từng tỉnh, cũng được chia làm cơ và đội. Cơ có các quản cơ, đội có các suất đội cai quản. Tượng binh chia làm đội, mỗi đội có 40 con voi.",
+        "Năm 1822, Đại sứ Anh John Crawfurd sang thăm Việt Nam đã có ghi chép về quân đội nhà Nguyễn thời Minh Mạng. Lính được trang bị súng hỏa mai, lưỡi lê hoặc giáo. Súng được bảo quản tốt, quân lính có kỷ luật và diễn tập theo chiến thuật châu Âu. Lính Nguyễn nhìn chung dễ bảo và biết nghe lệnh; tuy thấp bé nhưng mạnh mẽ, linh hoạt và bền bỉ. Tuy nhiên, Crawfurd cho rằng lính nhà Nguyễn không có đủ can đảm. Sự cưỡng bức phục vụ quân đội gây ra nhiều hệ lụy, tinh thần và kỹ năng của quân lính kém cỏi.",
+        "Tổ chức biên chế\nLực lượng nghĩa quân Ba Đình có lúc đông tới hai vạn người, tuyển từ ba làng và các vùng Thanh Hóa, bao gồm cả người Kinh, Thái, Mường. Nghĩa quân có 10 toán, mỗi toán có một hiệp quản chỉ huy. Về vũ khí, nghĩa quân tự trang bị bằng súng hỏa mai, giáo mác, cung nỏ.",
+        "Tin cấp báo về đến Huế rằng quân Xiêm đang tấn công ồ ạt vào Hà Tiên, cả triều đình lẫn vua Minh Mạng vẫn còn \"bán tín bán nghi\". Tuy nhiên nhà vua vẫn khẩn cấp điều động một đơn vị cấm quân cùng 500 hương dũng dùng thuyền đi vào Nam Bộ. Đồng thời, vua Minh Mạng cấp cho tỉnh An Giang 10 chiến thuyền; các tỉnh Vĩnh Long, Định Tường, Hà Tiên mỗi tỉnh 5 đến 7 chiếc; cấp cho Vĩnh Long 3000 cân thuốc súng; An Giang và Định Tường mỗi tỉnh 2000 cân, Hà Tiên 1000 cân; cấp đại bác mỗi tỉnh từ 5 đến 10 khẩu, số đạn mỗi khẩu 100 viên.",
+        "Một hôm, nghĩa quân phục kích, tiêu diệt một toán lính gồm hai viên quan Pháp và 15 lính nguỵ Việt mang súng áp tải một hòm bạc để phát lương cho lính đóng ở đồn Phố Châu. Thu được 17 khẩu súng trường, hơn 600 viên đạn và mấy nghìn đồng bạc. Có súng Pháp, Cao Thắng đã tập trung những thợ rèn giỏi nghiên cứu và rèn đúc theo mẫu.\nĐề cập đến việc Cao Thắng rèn đúc vũ khí, nhà sử học Phạm Văn Sơn kể:"
+      ],
+      "timing_breakdown": {
+        "llm_seconds": 3.3131977999873925
+      }
+    },
+    {
+      "id": "Q003",
+      "category": "fact_retrieval",
+      "question": "Vì sao trong trận cửa biển Đà Nẵng năm 1847, triều đình vua Thiệu Trị lại ra lệnh cấm tàu của nước Phật Lan Tây cập cảng nhưng không cấm tàu của nước Phú Lãng Sa?",
+      "ground_truth": "Vì triều đình nhà Nguyễn lúc đó không biết nước Phật Lan Tây thực chất là nước Pháp, trước đó chỉ biết nước Pháp qua tên gọi Phú Lãng Sa.",
+      "source_titles": [
+        "Thiệu Trị"
+      ],
+      "evidences": [
+        "Đáng lưu ý, triều đình nhà Nguyễn không biết nước Phật Lan Tây là nước nào. Nước Pháp từ trước đến giờ chỉ được hiểu là nước Phú Lãng Sa. Do đó, bên cạnh việc ra lệnh tiếp tục cấm đạo Thiên chúa, triều đình cũng cấm tàu của nước Phật Lan Tây cập cảng (các nước Tây dương khác, kể cả Phú Lãng Sa, không bị ảnh hưởng)."
+      ],
+      "answer": "Dựa trên các đoạn ngữ cảnh được cung cấp, triều đình vua Thiệu Trị ra lệnh cấm tàu của nước Phật Lan Tây cập cảng nhưng không cấm tàu của nước Phú Lãng Sa là vì triều đình lúc đó **không biết nước Phật Lan Tây là nước nào**, trong khi nước Pháp từ trước đến giờ chỉ được hiểu là nước Phú Lãng Sa (các nước Tây dương khác, kể cả Phú Lãng Sa, không bị ảnh hưởng bởi lệnh cấm này). \n\n*(Theo các bài viết: Thiệu Trị và Chiến dịch Nam Kỳ)*",
+      "finish_reason": "stop",
+      "token_usage": {
+        "prompt_tokens": 848,
+        "completion_tokens": 120,
+        "total_tokens": 968,
+        "source": "openai_usage"
+      },
+      "model_name": "gemini-2.5-flash",
+      "status": "ok",
+      "retrieved_chunks": [
+        {
+          "text": "Nước Pháp từ trước đến giờ chỉ được hiểu là nước Phú Lãng Sa. Do đó, bên cạnh việc ra lệnh tiếp tục cấm đạo Thiên chúa, triều đình cũng cấm tàu của nước Phật Lan Tây cập cảng (các nước Tây dương khác, kể cả Phú Lãng Sa, không bị ảnh hưởng). Ngoài ra, không có chỉ dụ nào về việc xử tử tất cả người theo đạo Thiên chúa đang bị giam giữ để trả đũa.",
+          "metadata": {
+            "title": "Thiệu Trị"
+          }
+        },
+        {
+          "text": "Nước Pháp từ trước đến giờ chỉ được hiểu là nước Phú Lãng Sa. Do đó, bên cạnh việc ra lệnh tiếp tục cấm đạo Thiên chúa, triều đình cũng cấm tàu của nước Phật Lan Tây cập cảng (các nước Tây dương khác, kể cả Phú Lãng Sa, không bị ảnh hưởng). Ngoài ra, không có chỉ dụ nào về việc xử tử tất cả người theo đạo Thiên chúa đang bị giam giữ để trả đũa.",
+          "metadata": {
+            "title": "Chiến dịch Nam Kỳ"
+          }
+        },
+        {
+          "text": "Khi Thiệu Trị nối ngôi có thái độ mềm mỏng hơn, cho thả một số linh mục bị bắt và tỏ ý sẽ cho tàu sang Châu Âu mua bán nhưng sự kiện đụng độ tại Đà Nẵng năm 1847 giữa tàu Pháp và Việt khiến nhà vua tức giận và ông ra lệnh xử tử ngay tại chỗ tất cả người Âu bắt được tại Việt Nam. Theo Đại Nam thực lục: cuộc tấn công năm 1847 do tàu của nước Phật Lan Tây gây ra, triều đình nhà Nguyễn không biết nước Phật Lan Tây là nước nào. Nước Pháp từ trước đến giờ chỉ được hiểu là nước Phú Lãng Sa.",
+          "metadata": {
+            "title": "Chiến dịch Nam Kỳ"
+          }
+        },
+        {
+          "text": "Theo Đại Nam thực lục: Đinh Mùi, Thiệu Trị năm thứ 7 , mùa xuân, tháng 2 (âm lịch), có 2 chiếc quân thuyền của nước Phật Lan Tây [Pháp] đậu ở cửa biển Đà Nẵng, cầm đầu bởi Lạp Biệt Nhĩ [Đại tá Augustin de Lapierre] và Charles Rigault de Genouilly. Tham tri bộ Lễ là Lý Văn Phức không chịu nhận thư thương nghị, về Huế xin chỉ dụ. Có 5 chiếc thuyền đồng của quân Nguyễn bị kẹt lại trong cửa biển. Triều đình Thiệu Trị sai quân và 4 chiếc thuyền đồng đến làm kế đánh phá.",
+          "metadata": {
+            "title": "Thiệu Trị"
+          }
+        },
+        {
+          "text": "Choi nêu khả năng sau lệnh cấm người Hoa vận chuyển gạo bằng đường biển năm 1827, thương nhân đăng ký tàu dưới tên người Việt, kể cả vợ hoặc người thiếp Việt Nam, để tránh lệnh cấm. Để củng cố giả thuyết này, tác giả dẫn việc phần lớn tàu ở Gia Định được đăng ký dưới tên phụ nữ. Một trường hợp dùng giấy phép giả bị phát hiện năm 1837, sau mười năm hoạt động.",
+          "metadata": {
+            "title": "Lê Văn Duyệt"
+          }
+        }
+      ],
+      "contexts": [
+        "Nước Pháp từ trước đến giờ chỉ được hiểu là nước Phú Lãng Sa. Do đó, bên cạnh việc ra lệnh tiếp tục cấm đạo Thiên chúa, triều đình cũng cấm tàu của nước Phật Lan Tây cập cảng (các nước Tây dương khác, kể cả Phú Lãng Sa, không bị ảnh hưởng). Ngoài ra, không có chỉ dụ nào về việc xử tử tất cả người theo đạo Thiên chúa đang bị giam giữ để trả đũa.",
+        "Nước Pháp từ trước đến giờ chỉ được hiểu là nước Phú Lãng Sa. Do đó, bên cạnh việc ra lệnh tiếp tục cấm đạo Thiên chúa, triều đình cũng cấm tàu của nước Phật Lan Tây cập cảng (các nước Tây dương khác, kể cả Phú Lãng Sa, không bị ảnh hưởng). Ngoài ra, không có chỉ dụ nào về việc xử tử tất cả người theo đạo Thiên chúa đang bị giam giữ để trả đũa.",
+        "Khi Thiệu Trị nối ngôi có thái độ mềm mỏng hơn, cho thả một số linh mục bị bắt và tỏ ý sẽ cho tàu sang Châu Âu mua bán nhưng sự kiện đụng độ tại Đà Nẵng năm 1847 giữa tàu Pháp và Việt khiến nhà vua tức giận và ông ra lệnh xử tử ngay tại chỗ tất cả người Âu bắt được tại Việt Nam. Theo Đại Nam thực lục: cuộc tấn công năm 1847 do tàu của nước Phật Lan Tây gây ra, triều đình nhà Nguyễn không biết nước Phật Lan Tây là nước nào. Nước Pháp từ trước đến giờ chỉ được hiểu là nước Phú Lãng Sa.",
+        "Theo Đại Nam thực lục: Đinh Mùi, Thiệu Trị năm thứ 7 , mùa xuân, tháng 2 (âm lịch), có 2 chiếc quân thuyền của nước Phật Lan Tây [Pháp] đậu ở cửa biển Đà Nẵng, cầm đầu bởi Lạp Biệt Nhĩ [Đại tá Augustin de Lapierre] và Charles Rigault de Genouilly. Tham tri bộ Lễ là Lý Văn Phức không chịu nhận thư thương nghị, về Huế xin chỉ dụ. Có 5 chiếc thuyền đồng của quân Nguyễn bị kẹt lại trong cửa biển. Triều đình Thiệu Trị sai quân và 4 chiếc thuyền đồng đến làm kế đánh phá.",
+        "Choi nêu khả năng sau lệnh cấm người Hoa vận chuyển gạo bằng đường biển năm 1827, thương nhân đăng ký tàu dưới tên người Việt, kể cả vợ hoặc người thiếp Việt Nam, để tránh lệnh cấm. Để củng cố giả thuyết này, tác giả dẫn việc phần lớn tàu ở Gia Định được đăng ký dưới tên phụ nữ. Một trường hợp dùng giấy phép giả bị phát hiện năm 1837, sau mười năm hoạt động."
+      ],
+      "timing_breakdown": {
+        "llm_seconds": 1.1363987000077032
+      }
+    },
+    {
+      "id": "Q004",
+      "category": "fact_retrieval",
+      "question": "Vì lý do gì bộ sử Đại Nam thật lục lại bị đổi chữ và đọc thành Đại Nam thực lục dưới triều vua Thiệu Trị?",
+      "ground_truth": "Vì chữ \"實\" (thật) kỵ húy với tên chính thất của vua Minh Mạng là Tá Thiên Hoàng hậu (Hồ Thị Hoa), thân mẫu của vua Thiệu Trị, nên bị đổi thành chữ \"寔\" và đọc là \"thực\".",
+      "source_titles": [
+        "Đại Nam thực lục"
+      ],
+      "evidences": [
+        "Ban đầu, bộ sách mang tên \"Đại Nam thật lục\" (chữ Hán: 大南實錄). Tới đời vua Thiệu Trị, chữ \"實\" bị đổi thành \"寔\", và đọc là \"thực\", vì chữ \"實\" kỵ húy với tên của chính thất của vua Minh Mạng là Tá Thiên Hoàng hậu, thân mẫu của vua Thiệu Trị."
+      ],
+      "answer": "Dựa trên các tài liệu được cung cấp, ngữ cảnh không đề cập đến lý do bộ sử \"Đại Nam thật lục\" bị đổi chữ và đọc thành \"Đại Nam thực lục\" dưới triều vua Thiệu Trị. Do đó, tài liệu không chứa đủ thông tin để trả lời câu hỏi này.",
+      "finish_reason": "stop",
+      "token_usage": {
+        "prompt_tokens": 914,
+        "completion_tokens": 66,
+        "total_tokens": 980,
+        "source": "openai_usage"
+      },
+      "model_name": "gemini-2.5-flash",
+      "status": "ok",
+      "retrieved_chunks": [
+        {
+          "text": "Năm 1830, một đoàn sứ giả Đại Nam sang chầu nhà Thanh, Trung Quốc. Đoàn sứ thần có một nhiệm vụ bí mật: tìm cách mang về bộ sử Minh thực lục. Dường như đoàn sứ giả Đại Nam đã mang về được bộ sử Minh triều vào năm 1833. Tiếp đó, Minh Mạng cho viết lại bộ bản thảo trước kia dựa theo phong cách của Minh thực lục. Phiên bản mới của bộ sách sử được dâng lên cho nhà vua năm 1835. Là một người tinh thông Hán học, Minh Mạng không hài lòng với chất lượng của bộ sử; sau đó, nhà vua trực tiếp tu chỉnh nó.",
+          "metadata": {
+            "title": "Đại Nam thực lục"
+          }
+        },
+        {
+          "text": "Lịch sử biên soạn\nGia Long cho chuẩn bị viết bộ sử ngay sau khi tuyên bố làm hoàng đế. Nhưng nhiều tài liệu bị mất mát trong cuộc nổi dậy của nhà Tây Sơn. Năm 1811, Gia Long lại ban lệnh thu thập các tài liệu lịch sử.\nMãi tới triều Minh Mạng, Quốc sử quán mới được thành lập (1821) để ghi chép biên niên sử hoàng gia. Nguyễn Văn Nhơn giữ chức Tổng tài, còn Trịnh Hoài Đức làm Phó tổng tài. Bản thảo bộ sử hoàn thành năm 1824.",
+          "metadata": {
+            "title": "Đại Nam thực lục"
+          }
+        },
+        {
+          "text": "Như một kiểu kiểm duyệt, các vị vua Đại Nam (gồm Minh Mạng, Thiệu Trị và Tự Đức) trực tiếp tham gia vào việc viết và tu bổ bộ sách. Quy định kiểm duyệt này tới sau khi vua Tự Đức mất mới chấm dứt.",
+          "metadata": {
+            "title": "Đại Nam thực lục"
+          }
+        },
+        {
+          "text": "Bản dịch quốc ngữ đầu tiên\nNăm 1897, Trương Vĩnh Ký đã dùng bản Thực lục do Duy Minh Thị in năm 1873 để biên soạn sách về Bá Đa Lộc. Nội dung sách gần như là một bản dịch rút gọn của thực lục.\nVào năm 1962, Viện Sử học bắt đầu cho công bố bản dịch bộ Đại Nam thực lục, tập 1, phần Tiền biên, do Nhà xuất bản Sử học xuất bản. Sau đó đến năm 1978 (16 năm sau) thì phần Chính biên gồm 37 tập được hoàn thành với sự hợp tác của Nhà xuất bản Khoa học xã hội, kết thúc công việc xuất bản trọn bộ Đại Nam thực lục.",
+          "metadata": {
+            "title": "Đại Nam thực lục"
+          }
+        },
+        {
+          "text": "Thiệu Trị được sử sách mô tả là một hoàng đế thông minh, tận tụy chăm lo việc nước, uyên bác Nho học, yêu thích thơ ca. Nhưng Thiệu Trị không đưa ra cải cách gì mới, chỉ duy trì các chính sách hành chính, kinh tế, giáo dục, luật pháp, quân sự... từ thời Minh Mạng. Khi Thiệu Trị lên ngôi, chính sách bành trướng của Minh Mạng đã khiến lãnh thổ Đại Nam đạt đến mức rộng nhất trong lịch sử. Đại Nam đô hộ vùng đông nam Chân Lạp, đặt ra Trấn Tây Thành nhưng sự hà khắc của quan quân Việt đã gây nên sự căm phẫn và nổi dậy liên miên của người Chân Lạp, chi phí quân sự khiến quốc khố ngày càng cạn kiệt.",
+          "metadata": {
+            "title": "Thiệu Trị"
+          }
+        }
+      ],
+      "contexts": [
+        "Năm 1830, một đoàn sứ giả Đại Nam sang chầu nhà Thanh, Trung Quốc. Đoàn sứ thần có một nhiệm vụ bí mật: tìm cách mang về bộ sử Minh thực lục. Dường như đoàn sứ giả Đại Nam đã mang về được bộ sử Minh triều vào năm 1833. Tiếp đó, Minh Mạng cho viết lại bộ bản thảo trước kia dựa theo phong cách của Minh thực lục. Phiên bản mới của bộ sách sử được dâng lên cho nhà vua năm 1835. Là một người tinh thông Hán học, Minh Mạng không hài lòng với chất lượng của bộ sử; sau đó, nhà vua trực tiếp tu chỉnh nó.",
+        "Lịch sử biên soạn\nGia Long cho chuẩn bị viết bộ sử ngay sau khi tuyên bố làm hoàng đế. Nhưng nhiều tài liệu bị mất mát trong cuộc nổi dậy của nhà Tây Sơn. Năm 1811, Gia Long lại ban lệnh thu thập các tài liệu lịch sử.\nMãi tới triều Minh Mạng, Quốc sử quán mới được thành lập (1821) để ghi chép biên niên sử hoàng gia. Nguyễn Văn Nhơn giữ chức Tổng tài, còn Trịnh Hoài Đức làm Phó tổng tài. Bản thảo bộ sử hoàn thành năm 1824.",
+        "Như một kiểu kiểm duyệt, các vị vua Đại Nam (gồm Minh Mạng, Thiệu Trị và Tự Đức) trực tiếp tham gia vào việc viết và tu bổ bộ sách. Quy định kiểm duyệt này tới sau khi vua Tự Đức mất mới chấm dứt.",
+        "Bản dịch quốc ngữ đầu tiên\nNăm 1897, Trương Vĩnh Ký đã dùng bản Thực lục do Duy Minh Thị in năm 1873 để biên soạn sách về Bá Đa Lộc. Nội dung sách gần như là một bản dịch rút gọn của thực lục.\nVào năm 1962, Viện Sử học bắt đầu cho công bố bản dịch bộ Đại Nam thực lục, tập 1, phần Tiền biên, do Nhà xuất bản Sử học xuất bản. Sau đó đến năm 1978 (16 năm sau) thì phần Chính biên gồm 37 tập được hoàn thành với sự hợp tác của Nhà xuất bản Khoa học xã hội, kết thúc công việc xuất bản trọn bộ Đại Nam thực lục.",
+        "Thiệu Trị được sử sách mô tả là một hoàng đế thông minh, tận tụy chăm lo việc nước, uyên bác Nho học, yêu thích thơ ca. Nhưng Thiệu Trị không đưa ra cải cách gì mới, chỉ duy trì các chính sách hành chính, kinh tế, giáo dục, luật pháp, quân sự... từ thời Minh Mạng. Khi Thiệu Trị lên ngôi, chính sách bành trướng của Minh Mạng đã khiến lãnh thổ Đại Nam đạt đến mức rộng nhất trong lịch sử. Đại Nam đô hộ vùng đông nam Chân Lạp, đặt ra Trấn Tây Thành nhưng sự hà khắc của quan quân Việt đã gây nên sự căm phẫn và nổi dậy liên miên của người Chân Lạp, chi phí quân sự khiến quốc khố ngày càng cạn kiệt."
+      ],
+      "timing_breakdown": {
+        "llm_seconds": 0.6321672000049148
+      }
+    },
+    {
+      "id": "Q005",
+      "category": "fact_retrieval",
+      "question": "Dưới triều vua Tự Đức vào tháng 10 năm 1857, công trình nào được xây thêm ở phía sau tòa nhà chính của Quốc sử quán và nhằm mục đích gì?",
+      "ground_truth": "Vua Tự Đức cho xây thêm Tàng bản đường nằm phía sau tòa nhà chính để chứa các tài liệu biên soạn và in ấn.",
+      "source_titles": [
+        "Quốc sử quán (nhà Nguyễn)"
+      ],
+      "evidences": [
+        "Tháng 10 năm 1857, vua Tự Đức cho xây thêm Tàng bản đường nằm ở phía sau tòa nhà chính để đáp ứng nhu cầu chứa các tài liệu biên soạn và in ấn."
+      ],
+      "answer": "Dựa vào tài liệu [Đoạn 1 | Bài viết: Quốc sử quán (nhà Nguyễn)], vào tháng 10 năm 1857, vua Tự Đức cho xây thêm **Tàng bản đường** nằm ở phía sau tòa nhà chính. \n\n**Mục đích:** Đáp ứng nhu cầu chứa các tài liệu biên soạn và in ấn.",
+      "finish_reason": "stop",
+      "token_usage": {
+        "prompt_tokens": 1041,
+        "completion_tokens": 77,
+        "total_tokens": 1118,
+        "source": "openai_usage"
+      },
+      "model_name": "gemini-2.5-flash",
+      "status": "ok",
+      "retrieved_chunks": [
+        {
+          "text": "Đến tháng 11 năm 1841, Quốc Sử Quán có thêm hai tòa nhà phụ nữa nằm ở hai bên do vua Thiệu Trị xây: tòa nằm bên trái dành cho các toản tu tên là Công thự, bên phải dành cho các biên tu tên là Giải vũ đài. Tháng 10 năm 1857, vua Tự Đức cho xây thêm Tàng bản đường nằm ở phía sau tòa nhà chính để đáp ứng nhu cầu chứa các tài liệu biên soạn và in ấn. Đến tháng 2 năm 1884, một dãy nhà ngói 7 gian 2 chái được xây thêm để dùng cho việc viên soạn Đại Nam thực lục chính biên kỷ thứ tư.",
+          "metadata": {
+            "title": "Quốc sử quán (nhà Nguyễn)"
+          }
+        },
+        {
+          "text": "Tòa Thương Bạc\nTòa Thương Bạc tọa lạc bên bờ Nam sông Hương, bên ngoài cổng Thượng Tứ được vua Tự Đức cho xây dựng năm 1936, tại vị trí hiện nay, cách vị trí Thương Bạc Viện cũ khoảng 100m để ghi nhớ di tích Thương Bạc Viện. Đây là trụ sở để đón tiếp các sứ thần nước ngoài. Công trình này được xây bằng vật liệu mới như xi măng, sắt thép; mặt nền hình bát giác, mái chia 2 tầng lợp ngói lưu ly, cấu trúc thanh nhã, hài hòa với cảnh vật xung quanh.",
+          "metadata": {
+            "title": "Quần thể di tích Cố đô Huế"
+          }
+        },
+        {
+          "text": "Lăng Tự Đức\nLăng Tự Đức được chính vua Tự Đức cho xây dựng khi còn tại vị, là một quần thể công trình kiến trúc, trong đó có nơi chôn cất vua Tự Đức tọa lạc trong một thung lũng hẹp thuộc làng Dương Xuân Thượng, tổng Cư Chánh (cũ), nay là thôn Thượng Ba, phường Thủy Xuân, thành phố Huế. Lúc mới xây dựng, lăng có tên là Vạn Niên Cơ, sau cuộc nổi loạn Chày Vôi, Tự Đức bèn đổi tên thành Khiêm Cung. Sau khi Tự Đức mất, lăng được đổi tên thành Khiêm Lăng. Lăng có kiến trúc cầu kỳ, phong cảnh sơn thủy hữu tình và là một trong những lăng tẩm đẹp nhất của vua chúa nhà Nguyễn.",
+          "metadata": {
+            "title": "Quần thể di tích Cố đô Huế"
+          }
+        },
+        {
+          "text": "Ngày Tân sửu (ngày 6), đặt án cúng ở cung Gia Thọ, mỗi ngày tế điện ba lần. Hôm ấy tế điện buổi sáng, vua đích thân tới làm lễ, trở đi sai tôn tước luân phiên làm lễ.\nNgày Nhâm tuất (ngày 27) xây dựng sơn lăng. Trước là trong niên hiệu Tự Đức đã cho xây thạch thất huyền cung và thành gạch ba mặt trong Vạn niên đại cát cục bên trái Xương lăng (ở sơn phận xã Cư Chính huyện Hương Trà), đều đã xây xong, đến lúc ấy vua cử Thống chưởng Nhất vệ kinh binh Nguyễn Phúc Hồng Đơn đi chỉnh lý đôn đá giường đá và tường thành, tuân chiểu quy thức lăng Hiếu Đông mà làm.",
+          "metadata": {
+            "title": "Từ Dụ"
+          }
+        },
+        {
+          "text": "Việc xây thành Phú Xuân và đào kênh Vĩnh Tế phải huy động hàng vạn dân phu đi lao dịch. Một người Pháp là Borel viết năm 1818 mô tả việc xây thành Phú Xuân (Huế): \"Nhà vua sử dụng tất cả nhân lực vào việc xây tòa thành và các công trình công cộng khác. Khi tôi đến Huế, đã có đến 8 vạn người được điều động từ các nơi trong cả nước đang khẩn trương xây dựng một tòa thành rộng lớn bằng gạch... Riêng việc xây bờ thành đã tốn kém những khoản tiền khổng lồ và làm thiệt hàng ngàn nhân mạng vì phải khổ dịch liên tục...",
+          "metadata": {
+            "title": "Nhà Nguyễn"
+          }
+        }
+      ],
+      "contexts": [
+        "Đến tháng 11 năm 1841, Quốc Sử Quán có thêm hai tòa nhà phụ nữa nằm ở hai bên do vua Thiệu Trị xây: tòa nằm bên trái dành cho các toản tu tên là Công thự, bên phải dành cho các biên tu tên là Giải vũ đài. Tháng 10 năm 1857, vua Tự Đức cho xây thêm Tàng bản đường nằm ở phía sau tòa nhà chính để đáp ứng nhu cầu chứa các tài liệu biên soạn và in ấn. Đến tháng 2 năm 1884, một dãy nhà ngói 7 gian 2 chái được xây thêm để dùng cho việc viên soạn Đại Nam thực lục chính biên kỷ thứ tư.",
+        "Tòa Thương Bạc\nTòa Thương Bạc tọa lạc bên bờ Nam sông Hương, bên ngoài cổng Thượng Tứ được vua Tự Đức cho xây dựng năm 1936, tại vị trí hiện nay, cách vị trí Thương Bạc Viện cũ khoảng 100m để ghi nhớ di tích Thương Bạc Viện. Đây là trụ sở để đón tiếp các sứ thần nước ngoài. Công trình này được xây bằng vật liệu mới như xi măng, sắt thép; mặt nền hình bát giác, mái chia 2 tầng lợp ngói lưu ly, cấu trúc thanh nhã, hài hòa với cảnh vật xung quanh.",
+        "Lăng Tự Đức\nLăng Tự Đức được chính vua Tự Đức cho xây dựng khi còn tại vị, là một quần thể công trình kiến trúc, trong đó có nơi chôn cất vua Tự Đức tọa lạc trong một thung lũng hẹp thuộc làng Dương Xuân Thượng, tổng Cư Chánh (cũ), nay là thôn Thượng Ba, phường Thủy Xuân, thành phố Huế. Lúc mới xây dựng, lăng có tên là Vạn Niên Cơ, sau cuộc nổi loạn Chày Vôi, Tự Đức bèn đổi tên thành Khiêm Cung. Sau khi Tự Đức mất, lăng được đổi tên thành Khiêm Lăng. Lăng có kiến trúc cầu kỳ, phong cảnh sơn thủy hữu tình và là một trong những lăng tẩm đẹp nhất của vua chúa nhà Nguyễn.",
+        "Ngày Tân sửu (ngày 6), đặt án cúng ở cung Gia Thọ, mỗi ngày tế điện ba lần. Hôm ấy tế điện buổi sáng, vua đích thân tới làm lễ, trở đi sai tôn tước luân phiên làm lễ.\nNgày Nhâm tuất (ngày 27) xây dựng sơn lăng. Trước là trong niên hiệu Tự Đức đã cho xây thạch thất huyền cung và thành gạch ba mặt trong Vạn niên đại cát cục bên trái Xương lăng (ở sơn phận xã Cư Chính huyện Hương Trà), đều đã xây xong, đến lúc ấy vua cử Thống chưởng Nhất vệ kinh binh Nguyễn Phúc Hồng Đơn đi chỉnh lý đôn đá giường đá và tường thành, tuân chiểu quy thức lăng Hiếu Đông mà làm.",
+        "Việc xây thành Phú Xuân và đào kênh Vĩnh Tế phải huy động hàng vạn dân phu đi lao dịch. Một người Pháp là Borel viết năm 1818 mô tả việc xây thành Phú Xuân (Huế): \"Nhà vua sử dụng tất cả nhân lực vào việc xây tòa thành và các công trình công cộng khác. Khi tôi đến Huế, đã có đến 8 vạn người được điều động từ các nơi trong cả nước đang khẩn trương xây dựng một tòa thành rộng lớn bằng gạch... Riêng việc xây bờ thành đã tốn kém những khoản tiền khổng lồ và làm thiệt hàng ngàn nhân mạng vì phải khổ dịch liên tục..."
+      ],
+      "timing_breakdown": {
+        "llm_seconds": 1.2927044999960344
+      }
+    },
+    {
+      "id": "Q006",
+      "category": "fact_retrieval",
+      "question": "Theo bài về Quần thể di tích Cố đô Huế, lăng của vị vua nào là lăng duy nhất quay mặt về hướng Tây Bắc và ban đầu lăng Tự Đức có tên gọi là gì trước khi đổi thành Khiêm Cung?",
+      "ground_truth": "Lăng Thiệu Trị (Xương Lăng) là lăng duy nhất quay mặt về hướng Tây Bắc; còn lăng Tự Đức lúc mới xây dựng có tên là Vạn Niên Cơ trước khi đổi thành Khiêm Cung sau cuộc nổi loạn Chày Vôi.",
+      "source_titles": [
+        "Quần thể di tích Cố đô Huế"
+      ],
+      "evidences": [
+        "Đây là lăng duy nhất quay mặt về hướng Tây Bắc, một hướng ít được dùng trong kiến trúc cung điện và lăng tẩm thời Nguyễn.",
+        "Lúc mới xây dựng, lăng có tên là Vạn Niên Cơ, sau cuộc nổi loạn Chày Vôi, Tự Đức bèn đổi tên thành Khiêm Cung."
+      ],
+      "answer": "Dựa trên tài liệu được cung cấp:\n\n* Lăng của vị vua duy nhất quay mặt về hướng Tây Bắc là **lăng Thiệu Trị**.\n* Ban đầu, lăng Tự Đức có tên gọi là **Vạn Niên Cơ** trước khi đổi thành Khiêm Cung.",
+      "finish_reason": "stop",
+      "token_usage": {
+        "prompt_tokens": 920,
+        "completion_tokens": 63,
+        "total_tokens": 983,
+        "source": "openai_usage"
+      },
+      "model_name": "gemini-2.5-flash",
+      "status": "ok",
+      "retrieved_chunks": [
+        {
+          "text": "Lăng Thiệu Trị\nLăng Thiệu Trị còn gọi là Xương Lăng nằm ở địa phận thôn Cư Chánh, xã Thủy Bằng, thành phố Huế. Được vua Tự Đức cho xây dựng vào năm 1847 để chôn cất vua cha Thiệu Trị. là nơi chôn cất hoàng đế Thiệu Trị. So với lăng tẩm các vua tiền nhiệm và kế vị, lăng Thiệu Trị có những nét riêng. Đây là lăng duy nhất quay mặt về hướng Tây Bắc, một hướng ít được dùng trong kiến trúc cung điện và lăng tẩm thời Nguyễn.",
+          "metadata": {
+            "title": "Quần thể di tích Cố đô Huế"
+          }
+        },
+        {
+          "text": "Lăng Tự Đức\nLăng Tự Đức được chính vua Tự Đức cho xây dựng khi còn tại vị, là một quần thể công trình kiến trúc, trong đó có nơi chôn cất vua Tự Đức tọa lạc trong một thung lũng hẹp thuộc làng Dương Xuân Thượng, tổng Cư Chánh (cũ), nay là thôn Thượng Ba, phường Thủy Xuân, thành phố Huế. Lúc mới xây dựng, lăng có tên là Vạn Niên Cơ, sau cuộc nổi loạn Chày Vôi, Tự Đức bèn đổi tên thành Khiêm Cung. Sau khi Tự Đức mất, lăng được đổi tên thành Khiêm Lăng. Lăng có kiến trúc cầu kỳ, phong cảnh sơn thủy hữu tình và là một trong những lăng tẩm đẹp nhất của vua chúa nhà Nguyễn.",
+          "metadata": {
+            "title": "Quần thể di tích Cố đô Huế"
+          }
+        },
+        {
+          "text": "Tử Cấm thành\nTử Cấm Thành nguyên gọi là Cung Thành là vòng tường thành thứ ba của Kinh đô Huế, giới hạn khu vực làm việc, ăn ở và sinh hoạt của vua và hoàng gia.\nCác di tích trong Tử cấm thành gồm:\n\nTả Vu và Hữu Vu\nTả Vu và Hữu Vu được xây dựng vào đầu thế kỷ 19, và cải tạo vào năm 1899. Tả Vu là toà nhà dành cho các quan văn, còn Hữu Vu là toà nhà dành cho các quan võ; đây là nơi các quan chuẩn bị nghi thức trước khi thiết triều, nơi làm việc của cơ mật viện, nơi tổ chức thi đình và yến tiệc.",
+          "metadata": {
+            "title": "Quần thể di tích Cố đô Huế"
+          }
+        },
+        {
+          "text": "Lăng Dục Đức",
+          "metadata": {
+            "title": "Quần thể di tích Cố đô Huế"
+          }
+        },
+        {
+          "text": "Sau khi vua Tự Đức qua đời vào tháng 7 năm 1883, mặc dù các Phụ chính đại thần Nguyễn Văn Tường và Tôn Thất Thuyết nắm trọn quyền hành trong việc phế bỏ vua này truất ngôi vua khác nhưng lại rất bị động trong việc tìm người trong Hoàng gia có cùng chí hướng để đưa lên ngôi. Trước thời Hàm Nghi, cả ba vua Dục Đức, Hiệp Hòa và Kiến Phúc đều lần lượt đi ngược lại đường lối của phái chủ chiến hoặc bị mất sớm, trở thành những phần tử không thể không bị loại bỏ khỏi triều chính đang rối ren. Vua Kiến Phúc đột ngột qua đời trong lúc tình hình đang có lợi cho phái chủ chiến trong triều đình Huế.",
+          "metadata": {
+            "title": "Hàm Nghi"
+          }
+        }
+      ],
+      "contexts": [
+        "Lăng Thiệu Trị\nLăng Thiệu Trị còn gọi là Xương Lăng nằm ở địa phận thôn Cư Chánh, xã Thủy Bằng, thành phố Huế. Được vua Tự Đức cho xây dựng vào năm 1847 để chôn cất vua cha Thiệu Trị. là nơi chôn cất hoàng đế Thiệu Trị. So với lăng tẩm các vua tiền nhiệm và kế vị, lăng Thiệu Trị có những nét riêng. Đây là lăng duy nhất quay mặt về hướng Tây Bắc, một hướng ít được dùng trong kiến trúc cung điện và lăng tẩm thời Nguyễn.",
+        "Lăng Tự Đức\nLăng Tự Đức được chính vua Tự Đức cho xây dựng khi còn tại vị, là một quần thể công trình kiến trúc, trong đó có nơi chôn cất vua Tự Đức tọa lạc trong một thung lũng hẹp thuộc làng Dương Xuân Thượng, tổng Cư Chánh (cũ), nay là thôn Thượng Ba, phường Thủy Xuân, thành phố Huế. Lúc mới xây dựng, lăng có tên là Vạn Niên Cơ, sau cuộc nổi loạn Chày Vôi, Tự Đức bèn đổi tên thành Khiêm Cung. Sau khi Tự Đức mất, lăng được đổi tên thành Khiêm Lăng. Lăng có kiến trúc cầu kỳ, phong cảnh sơn thủy hữu tình và là một trong những lăng tẩm đẹp nhất của vua chúa nhà Nguyễn.",
+        "Tử Cấm thành\nTử Cấm Thành nguyên gọi là Cung Thành là vòng tường thành thứ ba của Kinh đô Huế, giới hạn khu vực làm việc, ăn ở và sinh hoạt của vua và hoàng gia.\nCác di tích trong Tử cấm thành gồm:\n\nTả Vu và Hữu Vu\nTả Vu và Hữu Vu được xây dựng vào đầu thế kỷ 19, và cải tạo vào năm 1899. Tả Vu là toà nhà dành cho các quan văn, còn Hữu Vu là toà nhà dành cho các quan võ; đây là nơi các quan chuẩn bị nghi thức trước khi thiết triều, nơi làm việc của cơ mật viện, nơi tổ chức thi đình và yến tiệc.",
+        "Lăng Dục Đức",
+        "Sau khi vua Tự Đức qua đời vào tháng 7 năm 1883, mặc dù các Phụ chính đại thần Nguyễn Văn Tường và Tôn Thất Thuyết nắm trọn quyền hành trong việc phế bỏ vua này truất ngôi vua khác nhưng lại rất bị động trong việc tìm người trong Hoàng gia có cùng chí hướng để đưa lên ngôi. Trước thời Hàm Nghi, cả ba vua Dục Đức, Hiệp Hòa và Kiến Phúc đều lần lượt đi ngược lại đường lối của phái chủ chiến hoặc bị mất sớm, trở thành những phần tử không thể không bị loại bỏ khỏi triều chính đang rối ren. Vua Kiến Phúc đột ngột qua đời trong lúc tình hình đang có lợi cho phái chủ chiến trong triều đình Huế."
+      ],
+      "timing_breakdown": {
+        "llm_seconds": 1.4969994999992196
+      }
+    },
+    {
+      "id": "Q007",
+      "category": "fact_retrieval",
+      "question": "Hoàng thành Huế có kích thước mặt bằng, chiều cao tường thành và 4 cửa ra vào ở bốn hướng như thế nào?",
+      "ground_truth": "Hoàng thành có mặt bằng gần vuông mỗi bề khoảng 600 mét, tường gạch cao 4m, dày 1m; có 4 cửa: Ngọ Môn (phía Nam), Hiển Nhơn (phía Đông), Chương Đức (phía Tây) và Hòa Bình (phía Bắc).",
+      "source_titles": [
+        "Hoàng thành Huế"
+      ],
+      "evidences": [
+        "Hoàng thành có mặt bằng gần vuông, mỗi bề khoảng 600 mét, xây bằng gạch, cao 4m, dày 1m, xung quanh có hào bảo vệ, có 4 cửa để ra vào: Cửa chính (phía Nam) là Ngọ Môn, phía Đông có cửa Hiển Nhơn, phía Tây có cửa Chương Đức, phía Bắc có cửa Hòa Bình."
+      ],
+      "answer": "Dựa vào tài liệu cung cấp, Hoàng thành Huế có các thông tin về kích thước và cửa ra vào như sau:\n\n* **Kích thước mặt bằng:** Gần vuông, mỗi bề khoảng 600 mét (Đoạn 1).\n* **Chiều cao tường thành:** Cao 4m, dày 1m (Đoạn 1).\n* **4 cửa ra vào ở bốn hướng:** \n  * Phía Nam (cửa chính): Ngọ Môn (Đoạn 1, Đoạn 2).\n  * Phía Đông: Cửa Hiển Nhơn (Đoạn 1).\n  * Phía Tây: Cửa Chương Đức (Đoạn 1).\n  * Phía Bắc: Cửa Hòa Bình (Đoạn 1).",
+      "finish_reason": "stop",
+      "token_usage": {
+        "prompt_tokens": 985,
+        "completion_tokens": 172,
+        "total_tokens": 1157,
+        "source": "openai_usage"
+      },
+      "model_name": "gemini-2.5-flash",
+      "status": "ok",
+      "retrieved_chunks": [
+        {
+          "text": "Lịch sử\nHoàng thành được xây dựng năm 1804, nhưng mãi đến năm 1833 đời vua Minh Mạng mới hoàn chỉnh toàn bộ hệ thống cung điện với khoảng 147 công trình.\nHoàng thành có mặt bằng gần vuông, mỗi bề khoảng 600 mét, xây bằng gạch, cao 4m, dày 1m, xung quanh có hào bảo vệ, có 4 cửa để ra vào: Cửa chính (phía Nam) là Ngọ Môn, phía Đông có cửa Hiển Nhơn, phía Tây có cửa Chương Đức, phía Bắc có cửa Hòa Bình. Các cầu và hồ được đào chung quanh phía ngoài thành đều có tên Kim Thủy.",
+          "metadata": {
+            "title": "Hoàng thành Huế"
+          }
+        },
+        {
+          "text": "Hoàng thành\nLà vòng thành thứ hai bên trong kinh thành Huế, nơi ở của vua và Hoàng gia, cũng là nơi làm việc của triều đình. Ngoài ra Hoàng thành Huế còn là nơi thờ tự tổ tiên và các vị vua nhà Nguyễn.\nHoàng Thành được xây dựng năm 1804, nhưng để hoàn chỉnh toàn bộ hệ thống cung điện với khoảng hơn 100 công trình thì phải đến thời vua Minh Mạng vào năm 1833, mọi việc mới được hoàn tất. Hoàng Thành có 4 cửa được bố trí ở 4 mặt, trong đó cửa chính (ở phía Nam) là Ngọ Môn.",
+          "metadata": {
+            "title": "Kinh thành Huế"
+          }
+        },
+        {
+          "text": "Thành có hình chữ nhật, cạnh nam và bắc dài 341m, cạnh đông và tây dài 308m, chu vi 1298m. Ở mặt trước, phía nam là cửa chính là Đại Cung Môn. Mặt bắc có 2 cửa Tường Loan và Nghi Phụng, thời Bảo Đại, sau khi xây lầu Ngự Tiền Văn phòng mở thêm cửa Văn phòng. Mặt đông có hai cửa Hưng Khánh và Đông An, về sau lấp cửa Đông An, mở thêm cửa Duyệt Thị ở phía đông Duyệt Thị Đường. Mặt tây có 2 cửa: Gia Tường và Tây An. Bên trong Tử Cấm thành bao gồm hàng chục công trình kiến trúc với quy mô lớn nhỏ khác nhau, được phân chia làm nhiều khu vực.",
+          "metadata": {
+            "title": "Kinh thành Huế"
+          }
+        },
+        {
+          "text": "Hiển Lâm Các là một công trình kiến trúc bằng gỗ cao 3 tầng, được dựng trên khối nền cao hình chữ nhật, nền lát gạch Bát Tràng, xây bó bằng gạch vồ, vôi vữa và đắp nổi mảnh sành để trang trí. Từ dưới bước lên mặt nền bằng hai hệ thống bậc cấp được làm từ đá xanh Thanh Hóa, ở trước và sau mỗi hệ thống có 9 cấp bậc. Hai bên thành bậc cấp đắp hình rồng ở giữa là giới hạn lối đi chỉ dành riêng cho vua.",
+          "metadata": {
+            "title": "Hoàng thành Huế"
+          }
+        },
+        {
+          "text": "Điện có kết cấu gỗ lớn và đẹp nhất trong Tử Cấm thành. Nền đài cao gần 1m, bó vỉa bằng gạch vồ và đá thanh với diện tích mặt nền gần 1000m2. Chính điện có 5 gian, 2 chái kép; tiền điện 7 gian, 2 chái đơn, hai bên đông tây có 4 hồi lang mỗi bên 5 gian nối qua điện Văn Minh, Võ Hiển và qua Tả Vu, Hữu Vu. Bộ khung gỗ gồm 80 chiếc cột bằng gỗ lim. Phần lớn kết cấu bộ khung bên trên (như xuyên, trến, kèo, đòn tay, hệ thống con-xon, các liên ba...) đều được chạm trổ trang trí rất tinh xảo, công phu.",
+          "metadata": {
+            "title": "Hoàng thành Huế"
+          }
+        }
+      ],
+      "contexts": [
+        "Lịch sử\nHoàng thành được xây dựng năm 1804, nhưng mãi đến năm 1833 đời vua Minh Mạng mới hoàn chỉnh toàn bộ hệ thống cung điện với khoảng 147 công trình.\nHoàng thành có mặt bằng gần vuông, mỗi bề khoảng 600 mét, xây bằng gạch, cao 4m, dày 1m, xung quanh có hào bảo vệ, có 4 cửa để ra vào: Cửa chính (phía Nam) là Ngọ Môn, phía Đông có cửa Hiển Nhơn, phía Tây có cửa Chương Đức, phía Bắc có cửa Hòa Bình. Các cầu và hồ được đào chung quanh phía ngoài thành đều có tên Kim Thủy.",
+        "Hoàng thành\nLà vòng thành thứ hai bên trong kinh thành Huế, nơi ở của vua và Hoàng gia, cũng là nơi làm việc của triều đình. Ngoài ra Hoàng thành Huế còn là nơi thờ tự tổ tiên và các vị vua nhà Nguyễn.\nHoàng Thành được xây dựng năm 1804, nhưng để hoàn chỉnh toàn bộ hệ thống cung điện với khoảng hơn 100 công trình thì phải đến thời vua Minh Mạng vào năm 1833, mọi việc mới được hoàn tất. Hoàng Thành có 4 cửa được bố trí ở 4 mặt, trong đó cửa chính (ở phía Nam) là Ngọ Môn.",
+        "Thành có hình chữ nhật, cạnh nam và bắc dài 341m, cạnh đông và tây dài 308m, chu vi 1298m. Ở mặt trước, phía nam là cửa chính là Đại Cung Môn. Mặt bắc có 2 cửa Tường Loan và Nghi Phụng, thời Bảo Đại, sau khi xây lầu Ngự Tiền Văn phòng mở thêm cửa Văn phòng. Mặt đông có hai cửa Hưng Khánh và Đông An, về sau lấp cửa Đông An, mở thêm cửa Duyệt Thị ở phía đông Duyệt Thị Đường. Mặt tây có 2 cửa: Gia Tường và Tây An. Bên trong Tử Cấm thành bao gồm hàng chục công trình kiến trúc với quy mô lớn nhỏ khác nhau, được phân chia làm nhiều khu vực.",
+        "Hiển Lâm Các là một công trình kiến trúc bằng gỗ cao 3 tầng, được dựng trên khối nền cao hình chữ nhật, nền lát gạch Bát Tràng, xây bó bằng gạch vồ, vôi vữa và đắp nổi mảnh sành để trang trí. Từ dưới bước lên mặt nền bằng hai hệ thống bậc cấp được làm từ đá xanh Thanh Hóa, ở trước và sau mỗi hệ thống có 9 cấp bậc. Hai bên thành bậc cấp đắp hình rồng ở giữa là giới hạn lối đi chỉ dành riêng cho vua.",
+        "Điện có kết cấu gỗ lớn và đẹp nhất trong Tử Cấm thành. Nền đài cao gần 1m, bó vỉa bằng gạch vồ và đá thanh với diện tích mặt nền gần 1000m2. Chính điện có 5 gian, 2 chái kép; tiền điện 7 gian, 2 chái đơn, hai bên đông tây có 4 hồi lang mỗi bên 5 gian nối qua điện Văn Minh, Võ Hiển và qua Tả Vu, Hữu Vu. Bộ khung gỗ gồm 80 chiếc cột bằng gỗ lim. Phần lớn kết cấu bộ khung bên trên (như xuyên, trến, kèo, đòn tay, hệ thống con-xon, các liên ba...) đều được chạm trổ trang trí rất tinh xảo, công phu."
+      ],
+      "timing_breakdown": {
+        "llm_seconds": 1.9056415000231937
+      }
+    },
+    {
+      "id": "Q008",
+      "category": "fact_retrieval",
+      "question": "Theo Hòa ước Nhâm Tuất năm 1862, ngoài việc nhượng ba tỉnh miền Đông Nam Kỳ và Côn Đảo, triều đình Huế phải bồi thường chiến phí bao nhiêu và trả trong thời hạn mấy năm?",
+      "ground_truth": "Triều đình Huế phải bồi thường chiến phí lên đến 4 triệu franc Pháp (tương đương 2.880.000 lạng bạc) trong vòng 10 năm theo điều 8 của hòa ước.",
+      "source_titles": [
+        "Hòa ước Nhâm Tuất (1862)"
+      ],
+      "evidences": [
+        "Hiệp ước Nhâm Tuất (1862) gồm 12 điều, hai nội dung quan trọng và nặng nề nhất là triều đình Huế phải nhượng cho Pháp ba tỉnh miền Đông Nam kỳ và Côn Đảo với tất cả chủ quyền (điều 3), và bồi thường chiến phí với số tiền lên đến 4 triệu franc Pháp (tương đương 2.880.000 lạng bạc) trong vòng 10 năm (điều 8)."
+      ],
+      "answer": "Dựa trên các tài liệu được cung cấp, theo Hòa ước Nhâm Tuất (1862), triều đình Huế phải bồi thường chiến phí với số tiền là **4 triệu franc Pháp** (hoặc 4 triệu piastre, tương đương 2.880.000 lạng bạc) trong thời hạn **10 năm**. \n\n*(Nguồn: Bài viết \"Hòa ước Nhâm Tuất (1862)\" và \"Phan Thanh Giản\")*",
+      "finish_reason": "stop",
+      "token_usage": {
+        "prompt_tokens": 1155,
+        "completion_tokens": 107,
+        "total_tokens": 1262,
+        "source": "openai_usage"
+      },
+      "model_name": "gemini-2.5-flash",
+      "status": "ok",
+      "retrieved_chunks": [
+        {
+          "text": "Hiệp ước Nhâm Tuất (1862) gồm 12 điều, hai nội dung quan trọng và nặng nề nhất là triều đình Huế phải nhượng cho Pháp ba tỉnh miền Đông Nam kỳ và Côn Đảo với tất cả chủ quyền (điều 3), và bồi thường chiến phí với số tiền lên đến 4 triệu franc Pháp (tương đương 2.880.000 lạng bạc) trong vòng 10 năm (điều 8). Đây chính là hòa ước bất bình đẳng \"đầu tiên\" của Việt Nam ký với Pháp, mở đầu cho \"cuốn vong quốc sử Việt Nam\" từ nửa đầu thế kỷ 19 đến nửa đầu thế kỷ 20 trong lịch sử Việt Nam.",
+          "metadata": {
+            "title": "Hòa ước Nhâm Tuất (1862)"
+          }
+        },
+        {
+          "text": "Hiệp ước gồm 12 khoản, theo đó: 3 tỉnh Biên Hòa, Gia Định, Định Tường và đảo Côn Lôn (Côn Đảo) phải nhượng cho Pháp (khoản 3 Hiệp ước); triều đình phải trả cho Pháp và Tây Ban Nha một khoản bồi thường chiến phí là 4 triệu piastre trong 10 năm, mỗi năm 400.000 đồng (quy ra bạc là 288 nghìn lạng - khoản 8 Hiệp ước); đổi lại, người Pháp sẽ trả lại tỉnh Vĩnh Long cho triều đình Huế, nhưng kèm theo điều kiện là triều đình phải có biện pháp chấm dứt các cuộc khởi nghĩa chống lại người Pháp ở các tỉnh (khoản 11 Hiệp ước).",
+          "metadata": {
+            "title": "Phan Thanh Giản"
+          }
+        },
+        {
+          "text": "Theo tiến sĩ Nguyễn Xuân Thọ, ngân khố hoàng gia kiệt quệ khiến Tự Đức gặp khó khăn trong việc thanh toán việc bồi thường chiến phí đã quy định trong Hiệp ước 1862, nhà vua phải dùng mọi biện pháp xoay xở tài chính. Năm 1861, nhà vua cho phép các phạm nhân được trả tiền mặt để chuộc lấy tự do. Năm 1864, nhà vua lại cho phép bỏ tiền ra mua chức tước và phẩm hàm: 1.000 quan chức cửu phẩm, 10.000 quan cho chức lục phẩm (1 quan lúc đó tương đương 1 francs). Năm 1864-1865, nhà vua sai các quan lại đi tìm và khai thác mỏ khoáng sản.",
+          "metadata": {
+            "title": "Hòa ước Nhâm Tuất (1862)"
+          }
+        },
+        {
+          "text": "Năm 1864-1865, nhà vua sai các quan lại đi tìm và khai thác mỏ khoáng sản. Năm 1865, nhà vua ra lệnh cho Thượng thư Bộ Lại và Bộ Lễ thu hồi vàng bạc ở các đồ thờ trong cung điện: 72.000 lượng bạc góp được qua việc thu hồi này, trị giá 100.000 đồng (450.000 francs) vẫn chưa đủ để trả nợ. Tự Đức phái Trương Văn Uyển vào Nam kỳ, nhằm thu góp tất cả các bạc vàng, các ngân khố ba tỉnh miền Tây: Vĩnh Long, An Giang, Hà Tiên được 720 lượng vàng, 2.200 lượng bạc và 10.000 đồng. Cũng chưa thấm vào đâu. Năm 1869, nhà vua thiết lập khoản “thuế người Minh hương”.",
+          "metadata": {
+            "title": "Hòa ước Nhâm Tuất (1862)"
+          }
+        },
+        {
+          "text": "Khoản 10: Dân chúng ba tỉnh là Vĩnh Long, An Giang và Hà Tiên sẽ được tự do buôn bán trong ba tỉnh thuộc Pháp miễn tuân theo luật lệ hiện hành, nhưng những đoàn tàu chở binh lính, vũ khí, đạn dược hay lương thực giữa ba tỉnh nói trên và Nam Kỳ chỉ được thực hiện bằng đường biển. Tuy nhiên, hoàng đế nước Pháp thuận cho các đoàn tàu chở các thứ trên vào Cam Bốt được có cửa khẩu là lạch Mỹ Tho (Định Tường), gọi là Cửa Tiền, song với điều kiện là các giới chức Đại Nam phải báo trước cho đại diện của hoàng đế nước Pháp, vị đại diện này sẽ trao cho họ một giấy thông hành.",
+          "metadata": {
+            "title": "Hòa ước Nhâm Tuất (1862)"
+          }
+        }
+      ],
+      "contexts": [
+        "Hiệp ước Nhâm Tuất (1862) gồm 12 điều, hai nội dung quan trọng và nặng nề nhất là triều đình Huế phải nhượng cho Pháp ba tỉnh miền Đông Nam kỳ và Côn Đảo với tất cả chủ quyền (điều 3), và bồi thường chiến phí với số tiền lên đến 4 triệu franc Pháp (tương đương 2.880.000 lạng bạc) trong vòng 10 năm (điều 8). Đây chính là hòa ước bất bình đẳng \"đầu tiên\" của Việt Nam ký với Pháp, mở đầu cho \"cuốn vong quốc sử Việt Nam\" từ nửa đầu thế kỷ 19 đến nửa đầu thế kỷ 20 trong lịch sử Việt Nam.",
+        "Hiệp ước gồm 12 khoản, theo đó: 3 tỉnh Biên Hòa, Gia Định, Định Tường và đảo Côn Lôn (Côn Đảo) phải nhượng cho Pháp (khoản 3 Hiệp ước); triều đình phải trả cho Pháp và Tây Ban Nha một khoản bồi thường chiến phí là 4 triệu piastre trong 10 năm, mỗi năm 400.000 đồng (quy ra bạc là 288 nghìn lạng - khoản 8 Hiệp ước); đổi lại, người Pháp sẽ trả lại tỉnh Vĩnh Long cho triều đình Huế, nhưng kèm theo điều kiện là triều đình phải có biện pháp chấm dứt các cuộc khởi nghĩa chống lại người Pháp ở các tỉnh (khoản 11 Hiệp ước).",
+        "Theo tiến sĩ Nguyễn Xuân Thọ, ngân khố hoàng gia kiệt quệ khiến Tự Đức gặp khó khăn trong việc thanh toán việc bồi thường chiến phí đã quy định trong Hiệp ước 1862, nhà vua phải dùng mọi biện pháp xoay xở tài chính. Năm 1861, nhà vua cho phép các phạm nhân được trả tiền mặt để chuộc lấy tự do. Năm 1864, nhà vua lại cho phép bỏ tiền ra mua chức tước và phẩm hàm: 1.000 quan chức cửu phẩm, 10.000 quan cho chức lục phẩm (1 quan lúc đó tương đương 1 francs). Năm 1864-1865, nhà vua sai các quan lại đi tìm và khai thác mỏ khoáng sản.",
+        "Năm 1864-1865, nhà vua sai các quan lại đi tìm và khai thác mỏ khoáng sản. Năm 1865, nhà vua ra lệnh cho Thượng thư Bộ Lại và Bộ Lễ thu hồi vàng bạc ở các đồ thờ trong cung điện: 72.000 lượng bạc góp được qua việc thu hồi này, trị giá 100.000 đồng (450.000 francs) vẫn chưa đủ để trả nợ. Tự Đức phái Trương Văn Uyển vào Nam kỳ, nhằm thu góp tất cả các bạc vàng, các ngân khố ba tỉnh miền Tây: Vĩnh Long, An Giang, Hà Tiên được 720 lượng vàng, 2.200 lượng bạc và 10.000 đồng. Cũng chưa thấm vào đâu. Năm 1869, nhà vua thiết lập khoản “thuế người Minh hương”.",
+        "Khoản 10: Dân chúng ba tỉnh là Vĩnh Long, An Giang và Hà Tiên sẽ được tự do buôn bán trong ba tỉnh thuộc Pháp miễn tuân theo luật lệ hiện hành, nhưng những đoàn tàu chở binh lính, vũ khí, đạn dược hay lương thực giữa ba tỉnh nói trên và Nam Kỳ chỉ được thực hiện bằng đường biển. Tuy nhiên, hoàng đế nước Pháp thuận cho các đoàn tàu chở các thứ trên vào Cam Bốt được có cửa khẩu là lạch Mỹ Tho (Định Tường), gọi là Cửa Tiền, song với điều kiện là các giới chức Đại Nam phải báo trước cho đại diện của hoàng đế nước Pháp, vị đại diện này sẽ trao cho họ một giấy thông hành."
+      ],
+      "timing_breakdown": {
+        "llm_seconds": 1.3560459000000264
+      }
+    },
+    {
+      "id": "Q010",
+      "category": "fact_retrieval",
+      "question": "Cao Thắng đã khắc phục hạn chế của mẫu súng nhồi thuốc đầu nòng ban đầu và chế tạo súng trường kiểu Pháp cho nghĩa quân Hương Khê bằng cách nào?",
+      "ground_truth": "Nghĩa quân phục kích một toán lính áp tải bạc ở đồn Phố Châu, thu được 17 khẩu súng trường Pháp và hơn 600 viên đạn; từ mẫu súng thu được đó, Cao Thắng tập trung thợ rèn giỏi nghiên cứu và rèn đúc theo mẫu (khoảng 500 khẩu kiểu súng Pháp năm 1874).",
+      "source_titles": [
+        "Cao Thắng"
+      ],
+      "evidences": [
+        "Một hôm, nghĩa quân phục kích, tiêu diệt một toán lính gồm hai viên quan Pháp và 15 lính nguỵ Việt mang súng áp tải một hòm bạc để phát lương cho lính đóng ở đồn Phố Châu. Thu được 17 khẩu súng trường, hơn 600 viên đạn và mấy nghìn đồng bạc. Có súng Pháp, Cao Thắng đã tập trung những thợ rèn giỏi nghiên cứu và rèn đúc theo mẫu."
+      ],
+      "answer": "Dựa trên tài liệu được cung cấp, để chế tạo súng trường kiểu Pháp, Cao Thắng đã thực hiện các cách sau:\n\n* **Lấy mẫu và nghiên cứu:** Trong một trận giáp chiến, ông đã đoạt được 17 khẩu súng trường (súng bắn mau / súng năm 1874) của quân Pháp và dùng làm mẫu. Ông đã tháo một khẩu súng ra thành từng mảnh, xem xét kỹ kích thước, công dụng của từng bộ phận, sau đó đốc thúc thợ rèn cứ theo đúng kích thước mà làm, nếu hỏng thì rèn lại cho đến kỳ được mới thôi.\n* **Khắc phục vấn đề nòng súng (sau khi nòng súng thử nghiệm ban đầu bị vỡ):** \n  * Ông cử Cao Đạt sang Xiêm khảo cứu cách làm súng và mua bột nổ, được quân Anh ở Xiêm hướng dẫn cách làm nòng súng đặc bằng thép non, rồi khoan bằng thép già cho thành nòng súng, sau đó tôi nòng súng cho già (Đoạn 1).\n  * Trong một phần mô tả khác (có thể liên quan đến nguồn vật liệu hoặc giai đoạn khác), tài liệu cho biết riêng nòng súng thì phải làm từ gọng ô (Đoạn 5).\n* **Tập trung thợ rèn:** Ông giao cho những thợ rèn giỏi ở các làng (như Vân Chàng, Trung Lương) để rèn đúc.\n* **Chuẩn bị nguyên liệu:** Sắt làm súng được thu gom trong nhân dân; vỏ đạn được làm bằng cách góp nhặt mâm đồng, nồi đồng đập dẹp, dát mỏng rồi cuốn lại; thuốc súng dùng từ diêm tiêu đào tìm trong hang núi.\n\nNhờ đó, sau vài tháng, nghĩa binh đã chế tạo thành công 350 khẩu súng trường hệt kiểu súng của Pháp.",
+      "finish_reason": "stop",
+      "token_usage": {
+        "prompt_tokens": 966,
+        "completion_tokens": 416,
+        "total_tokens": 1382,
+        "source": "openai_usage"
+      },
+      "model_name": "gemini-2.5-flash",
+      "status": "ok",
+      "retrieved_chunks": [
+        {
+          "text": "Làm được súng rồi, khi bắn thử thì nòng súng vỡ ra bởi chất lượng sắt không tốt, nên nòng súng không chịu được hơi thuốc đạn. Không nản chí, Cao Thắng liền cử Cao Đạt sang Xiêm khảo cứu cách làm súng và mua bột nổ. Bấy giờ, quân Anh ở Xiêm có bất hòa với Pháp, nên đã bày cho cách làm nòng súng đặc bằng thép non, rồi khoan bằng thép già cho thành nòng súng, sau tôi nòng súng cho già. Nhờ đó, nghĩa binh đã chế tạo được súng. Sau hai tháng, Cao Thắng cùng với những người thợ đã chế tạo được 350 súng trường kiểu Pháp.",
+          "metadata": {
+            "title": "Cao Thắng"
+          }
+        },
+        {
+          "text": "Giúp nghĩa quân chế tạo súng\nThấy nghĩa quân trang bị thiếu thốn, Cao Thắng ngày đêm suy nghĩ cách chế súng đánh giặc. Buổi đầu, ông nhờ thợ rèn hai làng Trung Lương và Văn Trung (Hà Tĩnh) rèn được 200 khẩu súng trường theo mẫu thiết kế của ông. Đó là loại súng nhồi thuốc ở đầu nòng, dùng kim hỏa đánh lửa đốt thuốc phóng ở đạn. Tuy nhiên, loại súng mà Cao Thắng thiết kế còn nhiều hạn chế, do nạp đạn ở đằng nòng nên việc nạp đạn khá lâu. Từ đó, ông suy nghĩ phải chế được một khẩu súng trường dựa theo kiểu của Pháp.",
+          "metadata": {
+            "title": "Cao Thắng"
+          }
+        },
+        {
+          "text": "Một sự khó khăn nhất bấy giờ đối với nghĩa quân là vấn đề vũ khí. Kinh nghiệm cho thấy gươm giáo, gậy guộc không chống nổi súng đồng...Cho nên Cao Thắng liền nghĩ cách chế tạo súng đạn...Trong một trận giáp chiến trên đường Nghệ An-Hương Sơn, Cao Thắng đoạt được 17 khẩu súng bắn mau của quân Pháp...Ông liền cho thợ rèn ở hai làng là Vân Chàng và Trung Lương (Hà Tĩnh) lấy súng làm mẫu... Sau mấy tháng ròng đúc được 350 khẩu như hệt kiểu súng năm 1874 của Pháp...",
+          "metadata": {
+            "title": "Cao Thắng"
+          }
+        },
+        {
+          "text": "Một hôm, nghĩa quân phục kích, tiêu diệt một toán lính gồm hai viên quan Pháp và 15 lính nguỵ Việt mang súng áp tải một hòm bạc để phát lương cho lính đóng ở đồn Phố Châu. Thu được 17 khẩu súng trường, hơn 600 viên đạn và mấy nghìn đồng bạc. Có súng Pháp, Cao Thắng đã tập trung những thợ rèn giỏi nghiên cứu và rèn đúc theo mẫu.\nĐề cập đến việc Cao Thắng rèn đúc vũ khí, nhà sử học Phạm Văn Sơn kể:",
+          "metadata": {
+            "title": "Cao Thắng"
+          }
+        },
+        {
+          "text": "Cao Thắng đã tháo một khẩu súng ra thành từng mảnh, xem xét kích thước, công dụng của từng bộ phận, rồi đốc thúc thợ rèn cứ theo đúng kích thước mà làm, nếu hỏng thì rèn lại... cho đến kỳ được mới thôi. Sắt làm súng được thu gom trong nhân dân, còn vỏ đạn thì góp nhặt những mâm đồng, nồi đồng đập dẹp, dát mỏng mà cuốn lại. Thuốc súng thì dùng từ diêm tiêu đào tìm trong hang núi. Riêng nòng súng thì phải làm từ gọng ô.",
+          "metadata": {
+            "title": "Cao Thắng"
+          }
+        }
+      ],
+      "contexts": [
+        "Làm được súng rồi, khi bắn thử thì nòng súng vỡ ra bởi chất lượng sắt không tốt, nên nòng súng không chịu được hơi thuốc đạn. Không nản chí, Cao Thắng liền cử Cao Đạt sang Xiêm khảo cứu cách làm súng và mua bột nổ. Bấy giờ, quân Anh ở Xiêm có bất hòa với Pháp, nên đã bày cho cách làm nòng súng đặc bằng thép non, rồi khoan bằng thép già cho thành nòng súng, sau tôi nòng súng cho già. Nhờ đó, nghĩa binh đã chế tạo được súng. Sau hai tháng, Cao Thắng cùng với những người thợ đã chế tạo được 350 súng trường kiểu Pháp.",
+        "Giúp nghĩa quân chế tạo súng\nThấy nghĩa quân trang bị thiếu thốn, Cao Thắng ngày đêm suy nghĩ cách chế súng đánh giặc. Buổi đầu, ông nhờ thợ rèn hai làng Trung Lương và Văn Trung (Hà Tĩnh) rèn được 200 khẩu súng trường theo mẫu thiết kế của ông. Đó là loại súng nhồi thuốc ở đầu nòng, dùng kim hỏa đánh lửa đốt thuốc phóng ở đạn. Tuy nhiên, loại súng mà Cao Thắng thiết kế còn nhiều hạn chế, do nạp đạn ở đằng nòng nên việc nạp đạn khá lâu. Từ đó, ông suy nghĩ phải chế được một khẩu súng trường dựa theo kiểu của Pháp.",
+        "Một sự khó khăn nhất bấy giờ đối với nghĩa quân là vấn đề vũ khí. Kinh nghiệm cho thấy gươm giáo, gậy guộc không chống nổi súng đồng...Cho nên Cao Thắng liền nghĩ cách chế tạo súng đạn...Trong một trận giáp chiến trên đường Nghệ An-Hương Sơn, Cao Thắng đoạt được 17 khẩu súng bắn mau của quân Pháp...Ông liền cho thợ rèn ở hai làng là Vân Chàng và Trung Lương (Hà Tĩnh) lấy súng làm mẫu... Sau mấy tháng ròng đúc được 350 khẩu như hệt kiểu súng năm 1874 của Pháp...",
+        "Một hôm, nghĩa quân phục kích, tiêu diệt một toán lính gồm hai viên quan Pháp và 15 lính nguỵ Việt mang súng áp tải một hòm bạc để phát lương cho lính đóng ở đồn Phố Châu. Thu được 17 khẩu súng trường, hơn 600 viên đạn và mấy nghìn đồng bạc. Có súng Pháp, Cao Thắng đã tập trung những thợ rèn giỏi nghiên cứu và rèn đúc theo mẫu.\nĐề cập đến việc Cao Thắng rèn đúc vũ khí, nhà sử học Phạm Văn Sơn kể:",
+        "Cao Thắng đã tháo một khẩu súng ra thành từng mảnh, xem xét kích thước, công dụng của từng bộ phận, rồi đốc thúc thợ rèn cứ theo đúng kích thước mà làm, nếu hỏng thì rèn lại... cho đến kỳ được mới thôi. Sắt làm súng được thu gom trong nhân dân, còn vỏ đạn thì góp nhặt những mâm đồng, nồi đồng đập dẹp, dát mỏng mà cuốn lại. Thuốc súng thì dùng từ diêm tiêu đào tìm trong hang núi. Riêng nòng súng thì phải làm từ gọng ô."
+      ],
+      "timing_breakdown": {
+        "llm_seconds": 2.5842419000109658
+      }
+    }
+  ]
+}

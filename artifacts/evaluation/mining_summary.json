@@ -1,0 +1,287 @@
+{
+  "overall": {
+    "group": "all",
+    "n": 80,
+    "delta": 0.06875,
+    "low": -0.034999999999999996,
+    "high": 0.1675,
+    "base": 0.6125,
+    "graph": 0.68125,
+    "recall_n": 72,
+    "recall_base": 0.5569444444444445,
+    "recall_graph": 0.64125,
+    "wins": 28,
+    "ties": 38,
+    "losses": 14
+  },
+  "categories": [
+    {
+      "group": "fact_retrieval",
+      "n": 24,
+      "delta": -0.25,
+      "low": -0.4583333333333333,
+      "high": -0.041666666666666664,
+      "base": 0.8125,
+      "graph": 0.5625,
+      "recall_n": 24,
+      "recall_base": 0.8125,
+      "recall_graph": 0.5125,
+      "wins": 2,
+      "ties": 13,
+      "losses": 9
+    },
+    {
+      "group": "complex_reasoning",
+      "n": 24,
+      "delta": 0.2708333333333333,
+      "low": 0.10416666666666667,
+      "high": 0.4375,
+      "base": 0.4791666666666667,
+      "graph": 0.75,
+      "recall_n": 24,
+      "recall_base": 0.4583333333333333,
+      "recall_graph": 0.7458333333333333,
+      "wins": 14,
+      "ties": 7,
+      "losses": 3
+    },
+    {
+      "group": "contextual_summarization",
+      "n": 12,
+      "delta": 0.09166666666666667,
+      "low": -0.11666666666666665,
+      "high": 0.2916666666666667,
+      "base": 0.6416666666666666,
+      "graph": 0.7333333333333334,
+      "recall_n": 12,
+      "recall_base": 0.6166666666666667,
+      "recall_graph": 0.8166666666666667,
+      "wins": 5,
+      "ties": 5,
+      "losses": 2
+    },
+    {
+      "group": "creative_generation",
+      "n": 12,
+      "delta": 0.325,
+      "low": 0.15,
+      "high": 0.5083333333333334,
+      "base": 0.19166666666666665,
+      "graph": 0.5166666666666667,
+      "recall_n": 12,
+      "recall_base": 0.18333333333333335,
+      "recall_graph": 0.5141666666666667,
+      "wins": 7,
+      "ties": 5,
+      "losses": 0
+    },
+    {
+      "group": "unanswerable",
+      "n": 8,
+      "delta": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "base": 1.0,
+      "graph": 1.0,
+      "recall_n": 0,
+      "recall_base": null,
+      "recall_graph": null,
+      "wins": 0,
+      "ties": 8,
+      "losses": 0
+    }
+  ],
+  "sources": [
+    {
+      "group": 1,
+      "n": 26,
+      "delta": -0.24615384615384614,
+      "low": -0.4423076923076923,
+      "high": -0.05384615384615384,
+      "base": 0.7961538461538461,
+      "graph": 0.55,
+      "recall_n": 26,
+      "recall_base": 0.7923076923076923,
+      "recall_graph": 0.5038461538461538,
+      "wins": 3,
+      "ties": 13,
+      "losses": 10
+    },
+    {
+      "group": 2,
+      "n": 21,
+      "delta": 0.21428571428571427,
+      "low": 0.047619047619047616,
+      "high": 0.35714285714285715,
+      "base": 0.4523809523809524,
+      "graph": 0.6666666666666666,
+      "recall_n": 21,
+      "recall_base": 0.47619047619047616,
+      "recall_graph": 0.6523809523809524,
+      "wins": 10,
+      "ties": 9,
+      "losses": 2
+    },
+    {
+      "group": 3,
+      "n": 18,
+      "delta": 0.3277777777777778,
+      "low": 0.13333333333333333,
+      "high": 0.5111111111111111,
+      "base": 0.40555555555555556,
+      "graph": 0.7333333333333334,
+      "recall_n": 18,
+      "recall_base": 0.34444444444444444,
+      "recall_graph": 0.7427777777777778,
+      "wins": 12,
+      "ties": 4,
+      "losses": 2
+    },
+    {
+      "group": 4,
+      "n": 7,
+      "delta": 0.21428571428571427,
+      "low": 0.07142857142857142,
+      "high": 0.42857142857142855,
+      "base": 0.5,
+      "graph": 0.7142857142857143,
+      "recall_n": 7,
+      "recall_base": 0.4714285714285714,
+      "recall_graph": 0.8571428571428571,
+      "wins": 3,
+      "ties": 4,
+      "losses": 0
+    }
+  ],
+  "correlations": [
+    {
+      "feature": "nodes",
+      "target": "recall",
+      "n": 72,
+      "rho": 0.053860934760291454
+    },
+    {
+      "feature": "nodes",
+      "target": "accuracy",
+      "n": 72,
+      "rho": 0.07315821384669549
+    },
+    {
+      "feature": "edges",
+      "target": "recall",
+      "n": 72,
+      "rho": 0.06704375460923502
+    },
+    {
+      "feature": "edges",
+      "target": "accuracy",
+      "n": 72,
+      "rho": 0.09930064678898526
+    },
+    {
+      "feature": "degree",
+      "target": "recall",
+      "n": 72,
+      "rho": -0.08830153046094368
+    },
+    {
+      "feature": "degree",
+      "target": "accuracy",
+      "n": 72,
+      "rho": -0.11526399372673489
+    },
+    {
+      "feature": "density",
+      "target": "recall",
+      "n": 72,
+      "rho": -0.06033077276132702
+    },
+    {
+      "feature": "density",
+      "target": "accuracy",
+      "n": 72,
+      "rho": -0.0729826964321548
+    },
+    {
+      "feature": "clustering",
+      "target": "recall",
+      "n": 72,
+      "rho": -0.009708004518513107
+    },
+    {
+      "feature": "clustering",
+      "target": "accuracy",
+      "n": 72,
+      "rho": -0.008766897561488445
+    }
+  ],
+  "strategies": [
+    {
+      "method": "rag_rerank",
+      "accuracy": 0.6125,
+      "tokens": 1092.7625,
+      "graph_queries": 0
+    },
+    {
+      "method": "lightrag",
+      "accuracy": 0.68125,
+      "tokens": 10935.75,
+      "graph_queries": 80
+    },
+    {
+      "method": "adaptive",
+      "accuracy": 0.72375,
+      "tokens": 5484.6,
+      "graph_queries": 35
+    }
+  ],
+  "report_sha256": "12a4b11690b698397fa0f30d0c35e370660803dddfc8295c778b794e8f9788f8",
+  "aliases": {
+    "before": {
+      "nodes": 4287,
+      "edges": 4260,
+      "isolates": 1433,
+      "largest": 2515,
+      "components": 1577,
+      "clustering": 0.05793149786575773
+    },
+    "after": {
+      "nodes": 4283,
+      "edges": 4233,
+      "isolates": 1432,
+      "largest": 2512,
+      "components": 1576,
+      "clustering": 0.05815391373216265
+    },
+    "changes": [
+      {
+        "alias": "Nguyễn Ánh",
+        "name": "Gia Long",
+        "alias_degree": 105,
+        "degree": 123,
+        "merged_degree": 208
+      },
+      {
+        "alias": "Nguyễn Phúc Đảm",
+        "name": "Minh Mạng",
+        "alias_degree": 3,
+        "degree": 143,
+        "merged_degree": 141
+      },
+      {
+        "alias": "Nguyễn Phúc Thì",
+        "name": "Tự Đức",
+        "alias_degree": 0,
+        "degree": 98,
+        "merged_degree": 98
+      },
+      {
+        "alias": "Vĩnh Thụy",
+        "name": "Bảo Đại",
+        "alias_degree": 7,
+        "degree": 116,
+        "merged_degree": 116
+      }
+    ]
+  }
+}
