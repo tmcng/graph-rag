@@ -35,54 +35,64 @@ logger = logging.getLogger(__name__)
 
 
 def load_questions(questions_path: str | Path) -> list[dict[str, Any]]:
-    """Đọc danh sách câu hỏi từ JSON (hỗ trợ list[str], list[dict], hoặc {'questions': [...]})."""
+    """Đọc danh sách câu hỏi từ 1 file JSON hoặc gộp toàn bộ `questions_*.json` trong thư mục."""
     path = Path(questions_path)
     if not path.exists():
-        raise FileNotFoundError(f"Không tìm thấy file câu hỏi JSON: {path}")
+        raise FileNotFoundError(f"Không tìm thấy file/thư mục câu hỏi JSON: {path}")
 
-    raw = json.loads(path.read_text(encoding="utf-8-sig"))
-    if isinstance(raw, dict):
-        items = raw.get("questions") or raw.get("data") or raw.get("items")
-        if not isinstance(items, list):
-            raise ValueError("File JSON dạng object phải chứa danh sách trong key 'questions'.")
-    elif isinstance(raw, list):
-        items = raw
-    else:
-        raise ValueError("Định dạng file câu hỏi JSON không hợp lệ.")
+    files = sorted(path.glob("questions_*.json")) if path.is_dir() else [path]
+    if not files:
+        raise ValueError(f"Không tìm thấy file questions_*.json nào trong thư mục: {path}")
 
     normalized: list[dict[str, Any]] = []
-    for idx, entry in enumerate(items, start=1):
-        if isinstance(entry, str):
-            q_text = entry.strip()
-            if not q_text:
-                continue
-            normalized.append(
-                {
-                    "id": f"Q{idx:03d}",
-                    "question": q_text,
-                    "ground_truth": None,
-                    "category": None,
-                }
-            )
-        elif isinstance(entry, dict):
-            q_text = str(entry.get("question") or entry.get("query") or "").strip()
-            if not q_text:
-                continue
-            gt = (
-                entry.get("ground_truth")
-                if "ground_truth" in entry
-                else entry.get("expected_answer", entry.get("reference_answer"))
-            )
-            normalized.append(
-                {
-                    "id": str(entry.get("id", f"Q{idx:03d}")),
-                    "question": q_text,
-                    "ground_truth": gt,
-                    "category": entry.get("category") or entry.get("type"),
-                }
-            )
+    for file_item in files:
+        raw = json.loads(file_item.read_text(encoding="utf-8-sig"))
+        if isinstance(raw, dict):
+            items = raw.get("questions") or raw.get("data") or raw.get("items")
+            if not isinstance(items, list):
+                raise ValueError(
+                    f"File JSON dạng object phải chứa danh sách trong key 'questions': {file_item}"
+                )
+        elif isinstance(raw, list):
+            items = raw
+        else:
+            raise ValueError(f"Định dạng file câu hỏi JSON không hợp lệ: {file_item}")
+
+        for entry in items:
+            idx = len(normalized) + 1
+            if isinstance(entry, str):
+                q_text = entry.strip()
+                if not q_text:
+                    continue
+                normalized.append(
+                    {
+                        "id": f"Q{idx:03d}",
+                        "question": q_text,
+                        "ground_truth": None,
+                        "category": None,
+                    }
+                )
+            elif isinstance(entry, dict):
+                q_text = str(entry.get("question") or entry.get("query") or "").strip()
+                if not q_text:
+                    continue
+                gt = (
+                    entry.get("ground_truth")
+                    if "ground_truth" in entry
+                    else entry.get("expected_answer", entry.get("reference_answer"))
+                )
+                normalized.append(
+                    {
+                        "id": str(entry.get("id", f"Q{idx:03d}")),
+                        "question": q_text,
+                        "ground_truth": gt,
+                        "category": entry.get("category") or entry.get("type"),
+                    }
+                )
     if not normalized:
-        raise ValueError(f"Không có câu hỏi hợp lệ nào trong file: {path}")
+        raise ValueError(f"Không có câu hỏi hợp lệ nào trong: {path}")
+    if path.is_dir():
+        normalized.sort(key=lambda item: item["id"])
     return normalized
 
 
@@ -522,6 +532,18 @@ def _build_arg_parser() -> argparse.ArgumentParser:
 
     parser.add_argument("--top-k", type=int, default=None, help="Số đoạn truy xuất từ FAISS (mặc định: 15).")
     parser.add_argument("--top-n", type=int, default=None, help="Số đoạn cuối cùng đưa vào LLM (mặc định: 5).")
+    parser.add_argument(
+        "--embedding-provider",
+        choices=["local", "api"],
+        default=None,
+        help="Ghi đè embedding provider ('local' hoặc 'api').",
+    )
+    parser.add_argument(
+        "--embedding-model",
+        type=str,
+        default=None,
+        help="Ghi đè tên model embedding (VD: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2).",
+    )
     return parser
 
 
@@ -540,6 +562,10 @@ def main() -> None:
         cfg.top_n = args.top_n
     if args.use_rerank is not None:
         cfg.use_rerank = args.use_rerank
+    if args.embedding_provider is not None:
+        cfg.embedding_provider = args.embedding_provider
+    if args.embedding_model is not None:
+        cfg.embedding_model = args.embedding_model
     cfg.validate()
 
     report = run_batch(

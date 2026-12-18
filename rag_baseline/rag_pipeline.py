@@ -11,6 +11,7 @@ from __future__ import annotations
 import inspect
 import json
 import logging
+import re
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -859,16 +860,28 @@ class BaselineRAG:
         question: str,
         contexts: list[dict[str, Any]],
         system_prompt: Optional[str] = None,
+        history: Optional[list[dict[str, str]]] = None,
     ) -> dict[str, Any]:
         """Gọi LLM qua chuẩn OpenAI SDK (tương thích Ollama, OpenAI, Gemini, Groq)."""
         client = self._get_llm_client()
         sys_prompt = system_prompt if system_prompt is not None else self.config.system_prompt
         user_prompt = self.build_context_prompt(question, contexts)
+        messages = list(history or [])
+        if messages:
+            sys_prompt += (
+                " Khi có lịch sử hội thoại, hãy dùng lịch sử đó để hiểu câu hỏi tiếp nối, "
+                "các đại từ, và trả lời trực tiếp các câu hỏi về chính cuộc trò chuyện "
+                "(ví dụ: trước đó người dùng hỏi gì, đã trao đổi nội dung nào). "
+                "Đối với các sự kiện hay kiến thức thực tế, vẫn chỉ sử dụng tài liệu truy xuất."
+            )
+            if messages[-1]["role"] == "user":
+                user_prompt = messages.pop()["content"] + "\n\n" + user_prompt
 
         create_kwargs: dict[str, Any] = {
             "model": self.config.model_name,
             "messages": [
                 {"role": "system", "content": sys_prompt},
+                *messages,
                 {"role": "user", "content": user_prompt},
             ],
             "temperature": self.config.temperature,
@@ -931,12 +944,30 @@ class BaselineRAG:
     # KHỐI 5: TRUY VẤN END-TO-END + ĐO THỜI GIAN & TOKEN CHÍNH XÁC
     # --------------------------------------------------------------------------
 
+    def _overview_lead(self, question: str) -> Optional[dict[str, Any]]:
+        """Find the opening passage for a chat request about a named article."""
+        topic = " ".join(question.casefold().split()).strip(" .?!")
+        topic = re.sub(
+            r"^(?:(?:hãy|xin|bạn|cho tôi|cho mình) )*(?:nói về|kể về|giới thiệu(?: về)?|"
+            r"tóm tắt về|thông tin về|cho biết về) ", "", topic,
+        )
+        topic = re.sub(r" (?:là ai|là gì)$", "", topic)
+        topics = {topic, topic.removeprefix("vua "), topic.removeprefix("hoàng đế ")}
+        for chunk in self.chunks:
+            meta = chunk["metadata"]
+            if meta.get("chunk_index_in_doc") == 0 and meta.get("title", "").casefold() in topics:
+                return chunk
+        return None
+
     def query(
         self,
         question: str,
         use_rerank: Optional[bool] = None,
         top_k: Optional[int] = None,
         top_n: Optional[int] = None,
+        history: Optional[list[dict[str, str]]] = None,
+        retrieval_query: Optional[str] = None,
+        include_overview: bool = False,
     ) -> dict[str, Any]:
         """Thực hiện toàn bộ pipeline RAG cho 1 câu hỏi, đo latency_seconds và token_usage."""
         if not question or not question.strip():
@@ -959,21 +990,26 @@ class BaselineRAG:
 
         # Bước 1: Vector retrieval
         t_ret_start = time.perf_counter()
-        candidates = self.retrieve(question=question, top_k=effective_top_k)
+        candidates = self.retrieve(question=retrieval_query or question, top_k=effective_top_k)
         retrieval_seconds = round(time.perf_counter() - t_ret_start, 4)
 
         # Bước 2: Rerank (có thể bật/tắt qua cờ use_rerank để đối chứng)
         rerank_seconds = 0.0
         if active_use_rerank:
             t_rerank_start = time.perf_counter()
-            final_contexts = self.rerank(question=question, candidates=candidates, top_n=n)
+            final_contexts = self.rerank(question=retrieval_query or question, candidates=candidates, top_n=n)
             rerank_seconds = round(time.perf_counter() - t_rerank_start, 4)
         else:
             final_contexts = candidates[:n]
 
+        if include_overview:
+            lead = self._overview_lead(question)
+            if lead and all(ctx["chunk_id"] != lead["chunk_id"] for ctx in final_contexts):
+                final_contexts = [dict(lead, vector_score=None, rerank_score=None), *final_contexts[:n-1]]
+
         # Bước 3: Gọi LLM và ghi nhận token usage
         t_llm_start = time.perf_counter()
-        llm_output = self.call_llm(question=question, contexts=final_contexts)
+        llm_output = self.call_llm(question=question, contexts=final_contexts, history=history)
         llm_seconds = round(time.perf_counter() - t_llm_start, 4)
 
         latency_seconds = round(time.perf_counter() - t_total_start, 4)
