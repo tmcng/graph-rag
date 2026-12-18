@@ -12,6 +12,8 @@ import pandas as pd
 import streamlit as st
 
 from demo_app.adapters import discover_eval_report
+from evaluation.mining import paired_answers
+from demo_app.research import research_panel
 from graph_analysis.analyzer import PAPER_GRAPH_BENCHMARK
 from demo_app.theme import render_booktabs_table
 
@@ -45,19 +47,20 @@ COST = {
     "p50": "P50 (s)",
     "p95": "P95 (s)",
     "retrieval_seconds": "Truy xuất (s)",
-    "graph_retrieval_seconds": "Duyệt đồ thị (s)",
+    "graph_retrieval_seconds": "Truy xuất đồ thị (s)",
     "rerank_seconds": "Rerank (s)",
-    "llm_seconds": "Sinh văn bản (s)",
+    "llm_seconds": "LLM (s)",
     "prompt_tokens": "Token đầu vào",
     "completion_tokens": "Token đầu ra",
     "total_tokens": "Tổng token",
-    "cost_usd": "USD / câu",
+    "cost_usd": "USD ước tính / câu",
 }
 
 
 def summarize(stats, rows):
     result = dict(stats)
     valid = [r for r in rows if r.get("status", "ok") in ("ok", "success")]
+    result["unanswerable_only"] = bool(valid) and all(r["category"] == "unanswerable" for r in valid)
     times = [r["latency_seconds"] for r in valid if r.get("latency_seconds") is not None]
     if times:
         result["p50"], result["p95"] = np.percentile(times, [50, 95])
@@ -73,6 +76,18 @@ def summarize(stats, rows):
     return result
 
 
+def missing_label(method, key, scores):
+    if ((method in ("rag_rerank", "rag_no_rerank") and key == "graph_retrieval_seconds")
+            or (method == "rag_no_rerank" and key == "rerank_seconds")
+            or (method == "lightrag" and key == "rerank_seconds" and scores.get("rerank_enabled") is False)):
+        return "Không áp dụng"
+    if method == "lightrag" and key == "retrieval_seconds" and scores.get("graph_retrieval_seconds") is not None:
+        return "Gộp trong truy xuất đồ thị"
+    if scores.get("unanswerable_only") and key in ("evidence_coverage", "source_hit", "evidence_recall"):
+        return "Không áp dụng"
+    return "—"
+
+
 def comparison(stats, metrics):
     baseline = stats.get("rag_rerank", {})
     rows = []
@@ -82,7 +97,7 @@ def comparison(stats, metrics):
             value = scores.get(key)
             ref = baseline.get(key)
             if value is None:
-                row.append("—")
+                row.append(missing_label(method, key, scores))
                 continue
             pct = key in QUALITY or key in RETRIEVAL
             fmt = ".1%" if pct else ".6f" if key == "cost_usd" else ",.1f" if key.endswith("tokens") else ".3f"
@@ -160,6 +175,16 @@ def graph_tables(report):
             [[name, *[str(g.get(k, "—")) for k in ("num_nodes", "num_edges", "avg_degree", "avg_clustering")]]
              for name, g in graphs.items()],
         )
+        total = graph.get("num_nodes")
+        isolated = graph.get("isolated_nodes")
+        giant = graph.get("largest_component_nodes")
+        if total and total > 1 and isolated is not None and giant is not None and giant > 1:
+            st.markdown("#### Mức độ liên thông")
+            for col, label, size in zip(st.columns(3),
+                    ["Thành phần lớn nhất", "Đỉnh cô lập", "Các nhóm nhỏ còn lại"],
+                    [giant, isolated, total - giant - isolated]):
+                col.metric(label, f"{size/total:.2%}", border=True)
+                col.caption(f"{size:,} đỉnh")
         st.caption("Bậc và hệ số phân cụm mô tả cấu trúc. Muốn đánh giá truy xuất, xem Evidence Recall và Context Relevance trên cùng bộ câu hỏi.")
     else:
         st.info("Báo cáo chưa có số liệu đồ thị.")
@@ -177,16 +202,9 @@ def indexing_table(report):
                   cost.get("completion_tokens", cost.get("output_tokens")),
                   cost.get("total_tokens"), cost.get("cost_usd")]
         rows.append([METHODS.get(name, name), *[f"{v:,}" if v is not None else "—" for v in values]])
-    render_booktabs_table(["Phương pháp", "Thời gian (s)", "Token vào", "Token ra", "Tổng token", "USD"], rows)
-
-
-def paired_answers(rows):
-    pairs = defaultdict(dict)
-    for r in rows:
-        if r.get("status", "ok") in ("ok", "success") and r.get("accuracy") is not None:
-            pairs[(r["id"], r.get("question"))][r["system"]] = r
-    return [(p["rag_rerank"], p["lightrag"]) for p in pairs.values()
-            if "rag_rerank" in p and "lightrag" in p]
+    render_booktabs_table(["Phương pháp", "Thời gian (s)", "Token LLM vào", "Token LLM ra", "Tổng token LLM", "USD ước tính"], rows)
+    if (report["overall_comparison"].get("rag_rerank", {}).get("indexing_cost") or {}).get("embedding_provider") == "local":
+        st.caption("RAG dựng FAISS bằng MiniLM trên máy, không gọi LLM. Bảng chỉ tính chi phí API, chưa tính điện và phần cứng.")
 
 
 def errors(rows):
@@ -195,6 +213,7 @@ def errors(rows):
         st.info("Chưa có câu nào được chấm Accuracy cho cả RAG + rerank và LightRAG trong nhóm này.")
         return
     options = {
+        "Chênh lệch lớn nhất": None,
         "LightRAG đúng, RAG sai": (0, 1),
         "RAG đúng, LightRAG sai": (1, 0),
         "Tất cả câu đã chấm": None,
@@ -202,7 +221,9 @@ def errors(rows):
     choice = st.radio("Lọc kết quả", list(options), horizontal=True)
     target = options[choice]
     matches = [(a,b) for a,b in pairs if target is None or (a["accuracy"], b["accuracy"]) == target]
-    st.caption(f"{len(matches)}/{len(pairs)} cặp · Đúng = 1, sai = 0. Điểm một phần chỉ xuất hiện trong danh sách đầy đủ.")
+    if choice == "Chênh lệch lớn nhất":
+        matches.sort(key=lambda p: -abs(p[1]["accuracy"] - p[0]["accuracy"]))
+    st.caption(f"{len(matches)}/{len(pairs)} cặp · Đúng = 1, sai = 0. Cặp có điểm một phần vẫn được tính khi xếp theo chênh lệch.")
     if not matches:
         return
     st.dataframe([{"ID": a["id"], "Câu hỏi": a["question"], "RAG + rerank": a["accuracy"],
@@ -221,7 +242,11 @@ def errors(rows):
             with st.expander("Ngữ cảnh và đồ thị con"):
                 if row.get("subgraph"):
                     st.write(row["subgraph"])
-                for context in row.get("contexts") or []:
+                labels = row.get("context_labels") or []
+                for i, context in enumerate(row.get("contexts") or []):
+                    if i < len(labels):
+                        verdict = "Hữu ích" if labels[i] else "Không hữu ích"
+                        st.caption(f"Đoạn {i + 1} · {verdict}")
                     st.write(context)
                 if not row.get("contexts") and not row.get("subgraph"):
                     st.caption("Báo cáo chưa lưu bằng chứng truy xuất.")
@@ -245,11 +270,18 @@ def quality_panel(stats, groups):
     with st.expander("Cách tính và mốc tham chiếu của bài báo"):
         st.latex(r"AC=0.75\,FC+0.25\,SS,\qquad FC=\frac{2TP}{2TP+FP+FN}")
         st.write("Slide 19 kết hợp độ đúng sự kiện (FC) và độ tương đồng ngữ nghĩa (SS). "
-                 "Slide 26 ghi nhận LightRAG trên Novel L2–L3 có Recall 82,34–87,02% "
+                 "Slide 26 ghi nhận LightRAG trên Novel L2–L3 có Recall 85,52–87,59% "
                  "nhưng Context Relevance chỉ 33,08–38,48%. Các mốc này thuộc bộ Novel.")
         st.write("Evidence Recall dùng đối chiếu từ vựng khi thiếu điểm LLM. Noise Ratio = 1 − Context Precision khi có tỷ lệ đoạn hữu ích.")
+    for key in ("context_precision", "noise_ratio"):
+        metrics[key] = RETRIEVAL[key]
     chart_grid(groups, metrics)
     comparison(stats, {**QUALITY, **RETRIEVAL})
+    for method, values in stats.items():
+        if values.get("contexts_count"):
+            st.caption(f"{METHODS.get(method, method)} · {values['useful_contexts']}/{values['contexts_count']} đoạn hữu ích.")
+    if any(s.get("contexts_count") for s in stats.values()):
+        st.caption("Context Precision là trung bình tỷ lệ đoạn hữu ích của từng câu. Noise Ratio là phần còn lại. Xem nhãn từng đoạn trong Phân tích lỗi & Live.")
 
 
 def live_panel():
@@ -279,16 +311,25 @@ def render_dashboard(root: Path, graph_path: Path, is_sample_graph: bool):
         st.warning("Benchmark minh họa · Các số liệu mẫu không phải kết quả thực nghiệm trên bộ Nhà Nguyễn.")
     else:
         st.caption(f"{filename} · {info.get('timestamp_utc', '—')} · {info.get('evaluated_questions', '—')} câu trong bộ đề")
+        if info.get("context_judge_model"):
+            st.caption(f"Model chấm từng đoạn truy xuất · {info['context_judge_model']}")
+        if info.get("use_llm_judge") is False:
+            st.caption("Chấm theo từ vựng. Chưa có điểm LLM Judge trong báo cáo này.")
         versions = info.get("versions", {})
+        models = info.get("answer_models", {})
         with st.expander("Cấu hình từng phương pháp"):
+            for method, counts in models.items():
+                if counts:
+                    details = ", ".join(f"{model} ({n} câu)" for model, n in counts.items())
+                    st.write(f"{METHODS.get(method, method)} dùng {details}.")
             st.dataframe([{"Phương pháp": METHODS.get(m, m), **versions.get(m, {})}
                           for m in report["overall_comparison"]], hide_index=True)
-        if not versions or any(not v.get(k) for v in versions.values() for k in ("prompt_version", "model_id", "chunk_size")):
-            st.caption("Thiếu thông tin phiên bản để xác nhận các cấu hình tương đương.")
-        elif any(len({v[k] for v in versions.values()}) > 1 for k in ("prompt_version", "model_id", "chunk_size")):
-            st.warning("Các phương pháp khác phiên bản prompt, model hoặc kích thước đoạn. Xem cấu hình trước khi so sánh.")
-    tabs = st.tabs(["Q1 & Q2 · Chất lượng", "Q3 · Đồ thị", "Q4 · Chi phí", "Phân tích lỗi & Live"],
+    tabs = st.tabs(["Q1 & Q2 · Chất lượng", "Q3 · Đồ thị", "Q4 · Chi phí", "Phân tích lỗi & Live", "Khai phá dữ liệu"],
                    key="research_tab", on_change="rerun")
+    if tabs[4].open:
+        with tabs[4]:
+            research_panel(folder / filename, report, sample, LEVELS, METHODS)
+        return
     if tabs[1].open:
         with tabs[1]:
             graph_tables(report)
@@ -328,6 +369,8 @@ def render_dashboard(root: Path, graph_path: Path, is_sample_graph: bool):
             live_panel()
             return
         st.caption("L1–L4 theo GraphRAG-Bench · Nhóm không có đáp án do nhóm bổ sung · Dấu — biểu thị thiếu dữ liệu.")
+        if selected == "unanswerable":
+            st.caption("Nhóm không có đáp án không có bằng chứng và nguồn chuẩn để tính Evidence Coverage, Evidence Recall hay Source Hit.")
         stats = summary(selected, systems if selected == "all" else by_cat[selected])
         groups = {c: summary(c, by_cat[c]) for c in cats if selected in ("all", c)}
         if tabs[0].open:
@@ -336,6 +379,9 @@ def render_dashboard(root: Path, graph_path: Path, is_sample_graph: bool):
             st.markdown("#### Chi phí mỗi câu hỏi")
             st.caption("Chênh lệch so với RAG + rerank. P50 và P95 tính từ thời gian toàn truy vấn từng câu. Các giai đoạn và token là trung bình.")
             comparison(stats, COST)
+            if info.get("baseline_rates_usd_per_million"):
+                st.caption("USD là ước tính theo đơn giá tham khảo của dự án, không phải hóa đơn. RAG dùng 0,15 USD / triệu token vào và 0,60 USD / triệu token ra. LightRAG dùng ước tính đã ghi trong batch.")
+                st.caption("LightRAG ghi thời gian truy xuất chung bằng độ trễ toàn truy vấn trừ thời gian LLM. Bước này bao gồm cả phần xử lý ngoài LLM.")
             if not any(s.get("prompt_tokens") is not None and s.get("latency_seconds") is not None
                        for g in groups.values() for s in g.values()):
                 st.caption("Chưa đủ số đo token đầu vào và độ trễ theo nhóm. Biểu đồ chỉ hiển thị các chỉ số đã có.")

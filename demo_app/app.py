@@ -5,11 +5,12 @@ from __future__ import annotations
 import html
 import hashlib
 import json
+import re
 import sys
 import tempfile
 from io import BytesIO
 from pathlib import Path
-from typing import Any, Optional
+from typing import Any
 
 import matplotlib.pyplot as plt
 import networkx as nx
@@ -19,6 +20,10 @@ import streamlit.components.v1 as components
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
+
+from demo_app.runtime import refresh_chat_imports
+
+refresh_chat_imports()
 
 from demo_app.adapters import (
     BaselineRAGAdapter,
@@ -70,9 +75,26 @@ st.set_page_config(
 )
 
 
-@st.cache_resource
-def get_adapters() -> tuple[BaselineRAGAdapter, GraphRAGAdapter]:
+@st.cache_resource(max_entries=1)
+def _cached_adapters(class_ids: tuple[int, int], source_versions: tuple[int, int]) -> tuple[BaselineRAGAdapter, GraphRAGAdapter]:
+    # Reuse expensive models only while the imported adapter classes stay the same.
     return BaselineRAGAdapter(PROJECT_ROOT), GraphRAGAdapter(PROJECT_ROOT)
+
+
+def get_adapters() -> tuple[BaselineRAGAdapter, GraphRAGAdapter]:
+    versions = ((PROJECT_ROOT / "demo_app/adapters.py").stat().st_mtime_ns,
+                (PROJECT_ROOT / "rag_baseline/rag_pipeline.py").stat().st_mtime_ns)
+    return _cached_adapters((id(BaselineRAGAdapter), id(GraphRAGAdapter)), versions)
+
+
+def _restart_pipelines() -> None:
+    refresh_chat_imports()
+    _cached_adapters.clear()
+    if "graph_rag" in sys.modules:
+        sys.modules["graph_rag"].reset_cached_pipeline()
+    st.session_state.pop("pipeline_status", None)
+    st.session_state["rag_enabled"] = True
+    st.session_state["graphrag_enabled"] = True
 
 
 @st.cache_data
@@ -130,27 +152,21 @@ def _render_community_legend(leiden_info: dict[str, Any], max_show: int = 8) -> 
     )
 
 
-def _render_community_header(leiden_info: dict[str, Any]) -> None:
-    """Place a compact community key in Streamlit's top header, beside its toolbar."""
-    communities = leiden_info.get("communities", [])
-    if not communities:
+def _render_community_header(sizes: dict[int, int]) -> None:
+    """Keep the full size-ordered Leiden legend in a five-column scroll area."""
+    if not sizes:
         return
     badges = []
-    for comm in communities:
-        cid = comm["community_id"]
+    for cid, size in sizes.items():
         color = COMMUNITY_PALETTE[cid % len(COMMUNITY_PALETTE)]
         badges.append(
-            f"<span style='display:inline-block;flex:0 0 auto;margin:2px 7px 4px 0;padding:2px 9px;"
-            f"border-radius:999px;background:#ffffff;border:1px solid {color};"
-            f"font-family:JetBrains Mono,monospace;font-size:11.5px;color:#25282e;'>"
-            f"<b style='color:{color};'>● C{cid}</b> ({comm['size']} đỉnh)</span>"
+            f'<span class="fh-community-chip" style="--community-color:{color}" '
+            f'title="C{cid} ({size} đỉnh)"><b>C{cid}</b><span>({size} đỉnh)</span></span>'
         )
     st.markdown(
-        f"<style>.fh-community-header{{position:fixed!important;top:4px!important;right:125px!important;z-index:2147483000!important;"
-        "display:flex!important;flex-wrap:nowrap;align-items:center;width:max-content;max-width:calc(100vw - 420px);overflow:visible;"
-        "white-space:nowrap;scrollbar-width:none;background:#fff;padding:2px 4px;border-radius:3px;"
-        "box-shadow:0 0 0 1px #e5e7eb}}</style>"
-        f"<div class='fh-community-header'>{''.join(badges)}</div>",
+        '<div class="fh-community-header" tabindex="0" role="region" '
+        'aria-label="Cộng đồng Leiden theo số đỉnh giảm dần. Cuộn ngang để xem thêm.">'
+        + "".join(badges) + "</div>",
         unsafe_allow_html=True,
     )
 
@@ -180,30 +196,33 @@ def _render_sidebar() -> dict[str, Any]:
         key="demo_page",
         label_visibility="collapsed",
     )
-    with st.sidebar.expander("📓 Sổ tay cấu hình", expanded=False):
+    if page != "Hỏi đáp":
+        # Keep the user's choices while Streamlit removes inactive widgets.
+        for key in ("rag_enabled", "graphrag_enabled", "qa_graph_backend", "sidebar_graph_select"):
+            if key in st.session_state:
+                st.session_state[key] = st.session_state[key]
+        if "active_graph" in st.session_state:
+            graph_path, is_sample = st.session_state["active_graph"]
+        else:
+            _, graph_path, is_sample = discover_graph_files(PROJECT_ROOT)[0]
+        return {"page": page, "graph_path": graph_path, "is_sample_graph": is_sample, "physics": True}
+
+    with st.sidebar.expander("📓 Sổ tay cấu hình", expanded=True):
         rag_status_slot, graphrag_status_slot = _render_sidebar_settings()
 
     cfg = st.session_state["sidebar_cfg"] | {"page": page}
     cfg["rag_status_slot"] = rag_status_slot
     cfg["graphrag_status_slot"] = graphrag_status_slot
     baseline_adapter, graphrag_adapter = get_adapters()
-    prior = st.session_state.get("pipeline_status", {})
-    for key, adapter, mode in (
-        ("rag", baseline_adapter, cfg["rag_mode"]),
-        ("graphrag", graphrag_adapter, cfg["graphrag_mode"]),
-    ):
-        same_graph = key != "graphrag" or prior.get(key, {}).get("graph_path") == str(cfg["graph_path"])
+    for key in ("rag", "graphrag"):
         if not cfg[f"{key}_enabled"]:
             _show_pipeline_status(cfg, key, "off")
-        elif prior.get(key, {}).get("mode") == mode and same_graph and prior[key]["state"] != "off":
-            saved = prior[key]
-            _show_pipeline_status(cfg, key, saved["state"], saved.get("detail", ""))
-        elif key == "rag" and mode == "live" and (reason := adapter.live_unavailable_reason()):
+        elif key == "rag" and cfg["rag_mode"] == "live" and (reason := baseline_adapter.live_unavailable_reason()):
             _show_pipeline_status(cfg, key, "error", reason)
-        elif key == "graphrag" and mode == "live" and not adapter.is_live_module_available():
-            _show_pipeline_status(cfg, key, "error", "Thiếu module graph_rag")
+        elif key == "graphrag" and cfg["graphrag_mode"] == "live" and (reason := graphrag_adapter.lightrag_unavailable_reason()):
+            _show_pipeline_status(cfg, key, "error", reason)
         else:
-            _show_pipeline_status(cfg, key, "ready")
+            _show_pipeline_status(cfg, key, "ready", cfg[f"{key}_mode"])
     return cfg
 
 
@@ -211,6 +230,7 @@ def _show_pipeline_status(cfg: dict[str, Any], key: str, state: str, detail: str
     name = "RAG thường" if key == "rag" else "GraphRAG"
     detail = {
         "live": "Live",
+        "graph_live": "GraphML + LLM",
         "batch_cache": "Batch Cache",
         "demo_offline": "Demo Offline",
         "demo_ppr": "Demo Graph-PPR",
@@ -246,6 +266,20 @@ def _render_sidebar_settings() -> tuple[Any, Any]:
         graphrag_status_slot = _status_slot("graphrag", "GraphRAG")
     with graph_switch:
         graphrag_enabled = st.toggle("Bật GraphRAG", value=True, key="graphrag_enabled", label_visibility="collapsed")
+    graph_modes = {
+        "graph_live": "Live · GraphML + LLM",
+        "live": "Live · LightRAG",
+        "demo_ppr": "Demo · Graph-PPR",
+    }
+    reason = get_adapters()[1].lightrag_unavailable_reason()
+    if reason:
+        del graph_modes["live"]
+    graph_mode = st.selectbox("Chế độ GraphRAG", list(graph_modes), format_func=graph_modes.get,
+                              key="qa_graph_backend", disabled=not graphrag_enabled)
+    if reason and graphrag_enabled:
+        st.caption(f"LightRAG chưa khả dụng vì {reason}.")
+    st.button("Kích hoạt lại cả hai", key="restart_pipelines", icon=":material/refresh:",
+              width="stretch", on_click=_restart_pipelines)
     graph_options = discover_graph_files(PROJECT_ROOT)
     real_graphs = [path for _, path, sample in graph_options if not sample]
     if len(real_graphs) > 1:
@@ -266,7 +300,7 @@ def _render_sidebar_settings() -> tuple[Any, Any]:
         "graph_path": graph_path,
         "is_sample_graph": is_sample_graph,
         "rag_mode": "live",
-        "graphrag_mode": "auto",
+        "graphrag_mode": graph_mode,
         "rag_enabled": rag_enabled,
         "graphrag_enabled": graphrag_enabled,
         "uploaded_file": uploaded_file,
@@ -347,82 +381,126 @@ def _prepare_uploaded_data(cfg: dict[str, Any]) -> None:
             graph_path.write_bytes(payload)
         cfg["graph_path"] = graph_path
         cfg["is_sample_graph"] = False
+        # An uploaded graph has no matching native index or associated corpus.
+        cfg["graphrag_mode"] = "demo_ppr"
         _show_pipeline_status(cfg, "graphrag", "ready", "Đồ thị tải lên")
     if cfg["rag_enabled"]:
         cfg["rag_enabled"] = False
         _show_pipeline_status(cfg, "rag", "off", "File đồ thị không phải tài liệu RAG")
 
 
-@st.fragment
-def _question_inputs(questions: list[dict[str, Any]]) -> None:
-    col_filter, col_select = st.columns([1, 2])
+def _open_chat(history: dict, index: int | None, *, clear: bool = False) -> None:
+    if clear:
+        history["chats"].clear()
+    history["active"] = index
+    if index is None:
+        st.session_state["qa_history_search"] = ""
+    st.session_state["qa_benchmark"] = None
+    st.session_state["qa_question"] = ""
+
+
+def _render_chat_history(history: dict) -> None:
+    chats = history["chats"]
+    with st.sidebar.container(key="qa_history_panel"):
+        st.divider()
+        st.button("Đoạn chat mới", icon=":material/add:", key="qa_new", width="stretch",
+                  on_click=_open_chat, args=(history, None))
+        st.markdown("**Lịch sử trò chuyện**")
+        if not chats:
+            st.caption("Các cuộc trò chuyện trong phiên này sẽ xuất hiện ở đây.")
+            return
+        search = normalized_question(st.text_input(
+            "Tìm trong lịch sử", placeholder="Tìm trong đoạn chat…", label_visibility="collapsed",
+            icon=":material/search:", key="qa_history_search",
+        ))
+        matches = [i for i in reversed(range(len(chats)))
+                   if not search or any(search in normalized_question(t["question"]) for t in chats[i])]
+        with st.container(key="qa_turns"):
+            if not matches:
+                st.caption("Không tìm thấy đoạn chat phù hợp.")
+            for i in matches:
+                title = " ".join(chats[i][0]["question"].split())
+                label = re.sub(r"([\\`*_{}\[\]()<>!~|$])", r"\\\1", title)
+                st.button(
+                    label, type="tertiary", width="stretch", key=f"qa_chat_{i}",
+                    icon=":material/chat_bubble:" if history["active"] == i else None,
+                    help=f"{len(chats[i])} lượt · {label}", on_click=_open_chat, args=(history, i),
+                )
+        with st.popover("Xóa lịch sử", icon=":material/delete_outline:", type="tertiary"):
+            st.write("Xóa tất cả đoạn chat của nguồn dữ liệu này trong phiên hiện tại?")
+            st.button("Xác nhận xóa", key="qa_clear", on_click=_open_chat,
+                      args=(history, None), kwargs={"clear": True})
+
+
+def _fill_question() -> None:
+    st.session_state["qa_question"] = st.session_state["qa_benchmark"] or ""
+
+
+def _benchmark_picker(questions: list[dict[str, Any]], compact: bool) -> None:
+    col_filter, col_select = (st.container(), st.container()) if compact else st.columns([1, 2])
     with col_filter:
-        cat_choice = st.selectbox(
-            "Lọc nhóm câu hỏi",
-            list(CATEGORY_LABELS.keys()),
-            format_func=lambda c: CATEGORY_LABELS[c],
-            filter_mode=None,
+        category = st.selectbox(
+            "Lọc nhóm câu hỏi", list(CATEGORY_LABELS),
+            format_func=CATEGORY_LABELS.get, filter_mode=None,
+        )
+    labels = {q["question"]: f"[{q['id']}] {q['question'][:90]}" for q in questions
+              if category == "all" or q["category"] == category}
+    with col_select:
+        st.selectbox(
+            "Chọn nhanh từ bộ câu hỏi benchmark", list(labels), index=None,
+            format_func=labels.get, placeholder="Chọn để điền vào ô chat",
+            key="qa_benchmark", on_change=_fill_question,
         )
 
-    filtered_qs = (
-        questions
-        if cat_choice == "all"
-        else [q for q in questions if q["category"] == cat_choice]
-    )
 
-    selected_q_obj: Optional[dict[str, Any]] = None
-    with col_select:
-        if filtered_qs:
-            q_labels = [
-                f"[{q['id']} | {q['category']}] {q['question'][:90]}" for q in filtered_qs
-            ]
-            chosen_idx = st.selectbox(
-                "Chọn nhanh từ bộ câu hỏi benchmark",
-                range(len(q_labels)),
-                index=None,
-                format_func=lambda idx: q_labels[idx],
-                placeholder="Tìm kiếm dựa trên bộ lọc",
-            )
-            if chosen_idx is not None:
-                selected_q_obj = filtered_qs[chosen_idx]
-
-    default_q = selected_q_obj["question"] if selected_q_obj else ""
-    if st.session_state.get("qa_default") != default_q:
-        st.session_state["qa_default"] = default_q
-        st.session_state["qa_question"] = default_q
-    st.text_area(
-        "Câu hỏi kiểm thử",
-        key="qa_question",
-        height=84,
-        placeholder="Nhập câu hỏi tự do hoặc chọn một câu trong bộ 80 ở phía trên",
-    )
+def _turn_failed(turn: dict) -> bool:
+    return all(result is None or result.error for result in (turn["rag"], turn["graphrag"]))
 
 
 def _render_tab_qa(cfg: dict[str, Any], graph: Any, analysis: dict[str, Any]) -> None:
     questions = get_benchmark_questions()
     benchmark_by_text = {normalized_question(q["question"]): q for q in questions}
+    histories = st.session_state.setdefault("qa_histories", {})
+    history = histories.setdefault(cfg["data_key"], {"chats": [], "active": None})
+    if "turns" in history:
+        # Existing independent queries must not become one conversation on hot reload.
+        history["chats"] = [[turn] for turn in history.pop("turns")]
+    if st.session_state.get("qa_source") != cfg["data_key"]:
+        st.session_state["qa_source"] = cfg["data_key"]
+        _open_chat(history, history["active"])
+    chats = history["chats"]
+    active = history["active"]
+    turns = chats[active] if active is not None else []
 
-    st.markdown(
-        "<div class='fh-sec-head qa-section-heading'><h2 class='fh-h2'><span>Hỏi đáp song song: RAG thường vs. GraphRAG</span></h2>"
-        "<div class='fh-sec-sub'>Chọn từ bộ 80 câu benchmark Nhà Nguyễn (5 loại) hoặc tự đặt câu hỏi để kiểm chứng sự khác biệt.</div></div>",
-        unsafe_allow_html=True,
-    )
-
-    _question_inputs(questions)
-    user_question = st.session_state["qa_question"]
-    run_clicked = st.button("Chạy đối chứng RAG vs. GraphRAG", type="primary", use_container_width=True)
-
-    if run_clicked:
+    user_question = (st.chat_input(
+        "Nhập câu hỏi hoặc hỏi tiếp trong đoạn chat này…", key="qa_question"
+    ) or "").strip()
+    if turns or user_question:
+        with st.container(key="qa_toolbar", horizontal=True, vertical_alignment="center"):
+            st.markdown("**RAG thường & GraphRAG**")
+            jump = st.empty()
+            with st.popover("Bộ câu hỏi", icon=":material/quiz:"):
+                _benchmark_picker(questions, compact=True)
+    else:
+        render_masthead()
+        render_hero()
+        render_section_heading("Hỏi đáp song song: RAG thường vs. GraphRAG")
+        _benchmark_picker(questions, compact=False)
+    retry = bool(turns and _turn_failed(turns[-1]) and not user_question
+                 and st.button("Thử lại câu hỏi vừa lỗi", icon=":material/refresh:", key="qa_retry"))
+    if retry:
+        user_question = turns[-1]["question"]
+    if user_question:
         if not cfg["rag_enabled"] and not cfg["graphrag_enabled"]:
             st.warning("Hãy bật ít nhất một pipeline trong sidebar.")
-        elif user_question.strip():
-            with st.spinner("Đang truy xuất song song từ hai pipeline..."):
+        else:
+            with st.spinner("Đang truy xuất và trả lời…"):
                 active_benchmark = benchmark_by_text.get(normalized_question(user_question))
                 for key in ("rag", "graphrag"):
                     if cfg[f"{key}_enabled"]:
                         _show_pipeline_status(cfg, key, "starting")
                 rag_res, graph_res = run_queries(
-                    cfg, user_question.strip(), active_benchmark, get_adapters(), graph,
+                    cfg, user_question, active_benchmark, get_adapters(), graph, turns=turns,
                 )
                 for key, result in (("rag", rag_res), ("graphrag", graph_res)):
                     if result:
@@ -431,29 +509,84 @@ def _render_tab_qa(cfg: dict[str, Any], graph: Any, analysis: dict[str, Any]) ->
                 sub_res = None
                 if graph_res and not graph_res.error:
                     sub_res = extract_query_subgraph(
-                        graph=graph, query_text=user_question.strip(),
+                        graph=graph, query_text=user_question,
                         retrieved_entities=graph_res.entities or None,
                         hops=cfg["hops"], max_nodes=min(45, cfg["max_nodes"]),
                     )
-                st.session_state["last_qa_result"] = {
-                    "question": user_question.strip(),
-                    "rag": rag_res,
-                    "graphrag": graph_res,
-                    "subgraph": sub_res,
-                    "benchmark": active_benchmark,
-                    "data_key": cfg["data_key"],
-                }
+                    sub_res.pop("subgraph", None)
+                if retry:
+                    turns.pop()
+                turns.append({
+                    "question": user_question, "rag": rag_res, "graphrag": graph_res,
+                    "subgraph": sub_res, "benchmark": active_benchmark,
+                    "graph_version": cfg.get("graph_version"),
+                })
+                if active is not None:
+                    chats.pop(active)
+                chats.append(turns)
+                history["active"] = len(chats) - 1
+                st.session_state["qa_history_search"] = ""
 
-        else:
-            st.warning("Hãy nhập một câu hỏi trước khi chạy đối chứng.")
-
-    state = st.session_state.get("last_qa_result")
-    if not state or state.get("data_key") != cfg["data_key"]:
+    _render_chat_history(history)
+    if not turns:
         return
 
-    st.caption(f"Kết quả cho: {state['question']}")
-    st.caption("Xem số đo Live trong Dashboard · Phân tích lỗi & Live. Điểm benchmark chỉ cập nhật sau khi chấm theo đợt.")
+    latest = turns[-1]
+    has_graph = (latest["subgraph"] is not None and graph is not None
+                 and latest["graph_version"] == cfg.get("graph_version"))
+    if has_graph:
+        jump.markdown('<a class="qa-jump" href="#qa-activated">↓ Đồ thị kích hoạt</a>', unsafe_allow_html=True)
 
+    # ChatGPT-style chronological order: older turns above, latest turn pinned in view below.
+    view_id = f"{id(turns)}_{len(turns)}"
+    last_idx = len(turns) - 1
+    with st.container(key=f"qa_pages_{view_id}", autoscroll=False):
+        with st.container(key=f"qa_thread_{view_id}", border=False, autoscroll=False):
+            for idx, turn in enumerate(turns):
+                is_latest = idx == last_idx
+                if is_latest and last_idx > 0:
+                    st.divider()
+                turn_box = st.container(key=f"qa_latest_{view_id}") if is_latest else st.container()
+                with turn_box:
+                    if idx == 0 and last_idx > 0:
+                        st.markdown(f"**Các lượt trước** · {last_idx}")
+                    elif idx > 0 and not is_latest:
+                        st.divider()
+                    with st.chat_message("user"):
+                        st.text(turn["question"])
+                    if _turn_failed(turn):
+                        with st.expander("Lượt hỏi chưa thành công · Xem lỗi", expanded=is_latest):
+                            _render_answer(turn)
+                    else:
+                        _render_answer(turn)
+            if last_idx > 0:
+                st.html(
+                    f"""<script>
+                    (function() {{
+                      const viewId = {json.dumps(view_id)};
+                      const thread = document.querySelector('[class*="st-key-qa_thread_' + viewId + '"]');
+                      if (!thread || thread.dataset.pinned === viewId) return;
+                      thread.dataset.pinned = viewId;
+                      const pin = () => {{
+                        const latest = document.querySelector('[class*="st-key-qa_latest_' + viewId + '"]');
+                        if (!latest) return;
+                        thread.scrollTop = Math.max(
+                          0,
+                          latest.getBoundingClientRect().top - thread.getBoundingClientRect().top + thread.scrollTop
+                        );
+                      }};
+                      requestAnimationFrame(pin);
+                      setTimeout(pin, 80);
+                    }})();
+                    </script>""",
+                    unsafe_allow_javascript=True,
+                )
+
+        if has_graph:
+            _render_activated_graph(latest, cfg, graph, analysis)
+
+
+def _render_answer(state: dict) -> None:
     rag_res = state["rag"]
     graph_res = state["graphrag"]
     sub_res = state["subgraph"]
@@ -467,7 +600,7 @@ def _render_tab_qa(cfg: dict[str, Any], graph: Any, analysis: dict[str, Any]) ->
         elif rag_res.error:
             st.error(rag_res.error)
         else:
-            if rag_res.mode != "live":
+            if rag_res.mode == "demo_offline":
                 st.warning(
                     "RAG đang dùng kết quả lưu sẵn hoặc Demo Offline; "
                     "đây không phải kết quả truy vấn FAISS + Reranker + LLM trực tiếp."
@@ -487,7 +620,7 @@ def _render_tab_qa(cfg: dict[str, Any], graph: Any, analysis: dict[str, Any]) ->
                     score_str = f"vec={v_score}" if v_score is not None else ""
                     if r_score is not None:
                         score_str += f" | rerank={r_score}"
-                    st.markdown(f"**{i}. [{ctx.get('title', 'Nguồn')}]** `{score_str}`")
+                    st.markdown(f"**{i}. [{ctx.get('title') or (ctx.get('metadata') or {}).get('title', 'Nguồn')}]** `{score_str}`")
                     st.write(ctx.get("text", ""))
 
     with right_col:
@@ -496,7 +629,7 @@ def _render_tab_qa(cfg: dict[str, Any], graph: Any, analysis: dict[str, Any]) ->
         elif graph_res.error:
             st.error(graph_res.error)
         else:
-            if graph_res.mode != "live":
+            if graph_res.mode == "demo_ppr":
                 st.warning("GraphRAG đang dùng dữ liệu Demo hoặc Cache; đây chưa phải kết quả Live.")
             tags_html = "".join(
                 f"<span class='fh-tag rose'>{html.escape(str(n))}</span>"
@@ -506,11 +639,17 @@ def _render_tab_qa(cfg: dict[str, Any], graph: Any, analysis: dict[str, Any]) ->
                 f"<div class='fh-paper-card graphrag'>"
                 f"<div class='fh-card-title'>🕸️ {html.escape(graph_res.system_name)}</div>"
                 f"<div class='fh-card-note'>{html.escape(graph_res.note)}</div>"
-                f"<div>{tags_html}</div>"
                 f"</div>",
                 unsafe_allow_html=True,
             )
             st.markdown(graph_res.answer)
+            if tags_html:
+                st.markdown(tags_html, unsafe_allow_html=True)
+            if graph_res.contexts:
+                with st.expander(f"Xem ngữ cảnh GraphRAG đã lấy ({len(graph_res.contexts)} đoạn)"):
+                    for i, ctx in enumerate(graph_res.contexts, 1):
+                        st.write(f"{i}. {ctx.get('title', 'GraphRAG')}")
+                        st.text(ctx.get("text", ""))
             with st.expander(
                 f"Xem đường đi đồ thị & điểm PPR ({len(sub_res['paths'])} cạnh)"
             ):
@@ -519,7 +658,7 @@ def _render_tab_qa(cfg: dict[str, Any], graph: Any, analysis: dict[str, Any]) ->
                         st.markdown(f"- {p}")
                 if sub_res["ppr_scores"]:
                     render_booktabs_table(
-                        headers=["Thực thể", "Điểm HippoRAG PPR"],
+                        headers=["Thực thể", "Điểm PPR"],
                         rows=[[n, f"{s:.5f}"] for n, s in sub_res["ppr_scores"][:8]],
                         highlight_rows={0, 1},
                     )
@@ -538,12 +677,10 @@ def _render_tab_qa(cfg: dict[str, Any], graph: Any, analysis: dict[str, Any]) ->
             for idx, ev in enumerate(bench.get("evidences", []), start=1):
                 st.markdown(f"- *Bằng chứng {idx}:* {ev}")
 
-    # Đồ thị con tương tác ngay dưới câu hỏi
-    if sub_res is None:
-        return
-    render_section_heading(
-        "2. Vùng đồ thị tri thức được kích hoạt",
-    )
+
+def _render_activated_graph(state: dict, cfg: dict, graph: Any, analysis: dict) -> None:
+    sub_res = state["subgraph"]
+    st.subheader("Đồ thị được kích hoạt", anchor="qa-activated")
     _render_community_legend(analysis["leiden"])
 
     ppr_dict = {n: s for n, s in sub_res["ppr_scores"]}
@@ -553,7 +690,7 @@ def _render_tab_qa(cfg: dict[str, Any], graph: Any, analysis: dict[str, Any]) ->
         highlight_nodes=sub_res["matched_nodes"],
         neighbor_nodes=sub_res["neighbor_nodes"],
         pagerank_scores=ppr_dict,
-        height="520px",
+        height="calc(100vh - 12px)",
         max_nodes=cfg["max_nodes"],
         physics=cfg["physics"],
         theme="light",
@@ -565,25 +702,29 @@ def _render_tab_qa(cfg: dict[str, Any], graph: Any, analysis: dict[str, Any]) ->
 def _render_tab_graph_explorer(cfg: dict[str, Any], graph: Any, analysis: dict[str, Any]) -> None:
     leiden = analysis["leiden"]
     node_to_comm = leiden["node_to_community"]
-    _render_community_header(leiden)
+    sizes = {c["community_id"]: c["size"] for c in leiden["communities"]}
+    _render_community_header(sizes)
 
     controls, depth = st.columns([1, 1])
-    max_nodes = controls.slider("Số đỉnh tối đa (PyVis)", 25, 200, 80, step=5)
-    hops = depth.radio("Độ sâu mở rộng (hops)", [1, 2], horizontal=True,
+    max_nodes = controls.slider("Số đỉnh tối đa (PyVis)", 25, 200, 75, step=5)
+    hops = depth.radio("Độ sâu mở rộng (hops)", [1, 2], index=1, horizontal=True,
                        help="Số cạnh tối đa tính từ thực thể hạt giống. Bỏ hết hạt giống để xem toàn bộ phạm vi đã chọn.")
     c1, c2 = st.columns([1, 1.8])
     with c1:
         community = st.selectbox(
-            "Lọc theo cộng đồng Leiden", [None, *sorted(set(node_to_comm.values()))],
-            format_func=lambda cid: "Tất cả cộng đồng" if cid is None else f"Cộng đồng C{cid}",
-            filter_mode=None,
+            "Lọc theo cộng đồng Leiden", [None, *sizes],
+            format_func=lambda cid: "Tất cả cộng đồng" if cid is None else f"C{cid} · {sizes[cid]:,} đỉnh",
+            help="Nhập mã cộng đồng, ví dụ C12, để tìm nhanh.",
         )
         scope = graph if community is None else graph.subgraph(
             [node for node in graph if node_to_comm.get(node) == community]
         )
         nodes = sorted(scope.nodes(), key=str)
+        default_seeds = []
+        if community is None:
+            default_seeds = ["Hoàng Hoa Thám"] if "Hoàng Hoa Thám" in scope else nodes[:1]
         seed_entities = st.multiselect(
-            "Thực thể hạt giống", nodes, default=nodes[:1] if community is None else [], max_selections=4,
+            "Thực thể hạt giống", nodes, default=default_seeds, max_selections=4,
         )
 
     ppr_map = {}
@@ -624,12 +765,12 @@ def _render_tab_graph_explorer(cfg: dict[str, Any], graph: Any, analysis: dict[s
         highlight_nodes=seed_entities,
         neighbor_nodes=neighbor_nodes,
         pagerank_scores=ppr_map,
-        height="400px",
+        height="calc(100vh - 12px)",
         max_nodes=max_nodes,
         physics=cfg["physics"],
         theme="light",
     )
-    components.html(html_str, height=420, scrolling=False)
+    st.iframe(html_str, height="stretch")
 
 
 def _render_tab_data_mining(cfg: dict[str, Any], graph: Any, analysis: dict[str, Any]) -> None:
@@ -699,15 +840,15 @@ def _render_tab_data_mining(cfg: dict[str, Any], graph: Any, analysis: dict[str,
 def main() -> None:
     inject_freehand_css()
     cfg = _render_sidebar()
-    _prepare_uploaded_data(cfg)
-    uploaded = cfg["uploaded_file"]
-    upload_key = (
-        hashlib.sha256(Path(uploaded.name).suffix.lower().encode() + b"\0" + uploaded.getvalue()).hexdigest()
-        if uploaded is not None else "default"
-    )
-    cfg["data_key"] = (
-        upload_key, cfg["rag_enabled"], cfg["graphrag_enabled"], str(cfg["graph_path"])
-    )
+    if cfg["page"] == "Hỏi đáp":
+        _prepare_uploaded_data(cfg)
+        st.session_state["active_graph"] = (cfg["graph_path"], cfg["is_sample_graph"])
+        uploaded = cfg["uploaded_file"]
+        upload_key = (
+            hashlib.sha256(Path(uploaded.name).suffix.lower().encode() + b"\0" + uploaded.getvalue()).hexdigest()
+            if uploaded is not None else "default"
+        )
+        cfg["data_key"] = (upload_key, str(cfg["graph_path"]), cfg["rag_mode"])
 
     if cfg["page"] == "Dashboard":
         try:
@@ -715,10 +856,6 @@ def main() -> None:
         except Exception as exc:
             st.error(f"Không tải được dữ liệu Dashboard: {exc}")
         return
-
-    if cfg["page"] == "Hỏi đáp":
-        render_masthead()
-        render_hero()
 
     if cfg["page"] == "Hỏi đáp" and not cfg["graphrag_enabled"]:
         _render_tab_qa(cfg, None, {})
@@ -729,21 +866,22 @@ def main() -> None:
         graph, analysis = load_and_analyze_graph(*cfg["graph_version"])
     except Exception as exc:
         st.error(f"Không đọc được file đồ thị `{cfg['graph_path']}`: {exc}")
-        _show_pipeline_status(cfg, "graphrag", "error", "Không đọc được đồ thị")
+        if cfg["page"] == "Hỏi đáp":
+            _show_pipeline_status(cfg, "graphrag", "error", "Không đọc được đồ thị")
+        if cfg["page"] == "Hỏi đáp" and cfg["rag_enabled"]:
+            cfg["graphrag_enabled"] = False
+            _render_tab_qa(cfg, None, {})
         return
 
     if cfg["page"] == "Hỏi đáp":
         _render_tab_qa(cfg, graph, analysis)
     else:
-        st.markdown("## Đồ thị tri thức")
-        source = "Đồ thị mẫu" if cfg["is_sample_graph"] else cfg["graph_path"].name
-        st.caption(f"{source} · {graph.number_of_nodes():,} đỉnh · {graph.number_of_edges():,} cạnh")
         explore, analyze = st.tabs(["Khám phá", "Phân tích chuyên sâu"], key="graph_tab", on_change="rerun")
         if explore.open:
-            with explore:
+            with explore, st.container(key="graph_explore", gap="xsmall", border=False):
                 _render_tab_graph_explorer(cfg, graph, analysis)
         if analyze.open:
-            with analyze:
+            with analyze, st.container(key="graph_analyze", gap="xsmall", border=False):
                 _render_tab_data_mining(cfg, graph, analysis)
 
 
