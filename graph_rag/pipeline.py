@@ -542,6 +542,7 @@ class GraphRAGPipeline:
         question: str,
         mode: Optional[str] = None,
         top_k: Optional[int] = None,
+        history: Optional[list[dict[str, str]]] = None,
     ) -> Dict[str, Any]:
         """Truy vấn GraphRAG và trả về output chuẩn tương thích cả demo_app lẫn evaluation."""
         if not self.is_index_available():
@@ -563,6 +564,7 @@ class GraphRAGPipeline:
             max_relation_tokens=self.config.max_relation_tokens,
             max_total_tokens=self.config.max_total_tokens,
             enable_rerank=False,
+            conversation_history=list(history or []),
         )
 
         rag = await self._create_rag()
@@ -667,5 +669,6 @@ class GraphRAGPipeline:
         question: str,
         mode: Optional[str] = None,
         top_k: Optional[int] = None,
+        history: Optional[list[dict[str, str]]] = None,
     ) -> Dict[str, Any]:
-        return _run_coro(self.aquery(question=question, mode=mode, top_k=top_k))
+        return _run_coro(self.aquery(question=question, mode=mode, top_k=top_k, history=history))
