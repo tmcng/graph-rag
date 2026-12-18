@@ -304,52 +304,29 @@ def export_slide_figures(
     sub = graph.subgraph(display_nodes)
 
     if sub.number_of_nodes() > 0:
-        pos = nx.spring_layout(sub, k=1.2 / np.sqrt(max(1, sub.number_of_nodes())), iterations=80, seed=42)
-        node_colors = [_community_color(node_to_comm.get(str(n), -1)) for n in sub.nodes()]
-        node_sizes = [120 + sub.degree(n) * 45 for n in sub.nodes()]
-
-        nx.draw_networkx_edges(sub, pos, ax=ax1, alpha=0.4, width=0.95, edge_color=MUTED_COLOR)
-        nx.draw_networkx_nodes(
-            sub,
-            pos,
-            ax=ax1,
-            node_color=node_colors,
-            node_size=node_sizes,
-            edgecolors=INK_COLOR,
-            linewidths=1.1,
-            alpha=0.94,
-        )
-
-        top_label_nodes = sorted(sub.nodes(), key=lambda n: (-sub.degree(n), str(n)))[:15]
-        labels = {n: str(n) for n in top_label_nodes}
-        nx.draw_networkx_labels(
-            sub,
-            pos,
-            labels=labels,
-            ax=ax1,
-            font_size=8,
-            font_weight="bold",
-            font_color=INK_COLOR,
-            bbox={"boxstyle": "round,pad=0.18", "facecolor": "#ffffff", "alpha": 0.85, "edgecolor": HAIR_COLOR},
-        )
-
-    info_text = (
-        f"Đỉnh: {metrics['num_nodes']} | Cạnh: {metrics['num_edges']}\n"
-        f"Bậc TB: {metrics['avg_degree']:.2f} | Clustering TB: {metrics['avg_clustering']:.3f}\n"
-        f"Leiden: {leiden['num_communities']} cụm (Modularity={leiden['modularity']:.3f})"
-    )
-    ax1.text(
-        0.02,
-        0.02,
-        info_text,
-        transform=ax1.transAxes,
-        fontsize=9,
-        color=INK_COLOR,
-        bbox={"boxstyle": "round,pad=0.45", "facecolor": "#ffffff", "edgecolor": INK_COLOR, "linewidth": 1.1},
-    )
-    ax1.set_title("Đồ thị tri thức tiếng Việt — Phân cụm cộng đồng Leiden", fontsize=13, fontweight="bold", color=INK_COLOR)
+        # A disconnected hub can otherwise compress the entire layout into a corner.
+        sub = sub.subgraph(max(nx.connected_components(sub), key=len))
+        pos = nx.kamada_kawai_layout(sub, weight=None)
+        colors = [_community_color(node_to_comm.get(str(n), -1)) for n in sub]
+        sizes = [50 + 22 * sub.degree(n) for n in sub]
+        nx.draw_networkx_edges(sub, pos, ax=ax1, alpha=.30, width=.85, edge_color=MUTED_COLOR)
+        nx.draw_networkx_nodes(sub, pos, ax=ax1, node_color=colors, node_size=sizes,
+                               edgecolors=INK_COLOR, linewidths=.65)
+        hubs = sorted(sub, key=lambda n: (-graph.degree(n), str(n)))[:10]
+        ax1.text(1.01, .90, "Thực thể và bậc toàn đồ thị", transform=ax1.transAxes, weight="bold")
+        for rank, node in enumerate(hubs, 1):
+            ax1.text(*pos[node], str(rank), ha="center", va="center", fontsize=8, weight="bold",
+                     bbox=dict(boxstyle="circle,pad=.18", fc="white", ec="none"))
+            ax1.text(1.01, .90 - .063*rank, f"{rank:2}.  {node}  ({graph.degree(node)})",
+                     fontsize=10, transform=ax1.transAxes)
+    ax1.text(1.01, .08,
+             f"{len(sub)} đỉnh trong hình\n{metrics['num_nodes']:,} đỉnh toàn đồ thị\n"
+             f"{metrics['num_edges']:,} cạnh toàn đồ thị\n{leiden['num_communities']:,} cộng đồng",
+             transform=ax1.transAxes, linespacing=1.6, fontsize=10, color=INK_COLOR)
+    ax1.set_title(f"Đồ thị tri thức Nhà Nguyễn • Màu theo cộng đồng ({leiden['algorithm']})",
+                  fontsize=13, fontweight="bold", color=INK_COLOR)
     ax1.axis("off")
-    fig1.tight_layout()
+    fig1.subplots_adjust(right=.72)
     path1 = out_dir / f"{prefix}_communities.png"
     fig1.savefig(path1, dpi=300, bbox_inches="tight", facecolor="#ffffff")
     plt.close(fig1)
@@ -367,6 +344,8 @@ def export_slide_figures(
         xs = list(deg_hist.keys())
         ys = list(deg_hist.values())
         ax_hist.bar(xs, ys, color=GRAY_BAR, edgecolor=INK_COLOR, linewidth=1.25)
+        if max(ys) > 100:
+            ax_hist.set_yscale("log")
         ax_hist.axvline(
             metrics["avg_degree"],
             color=FH_MAGENTA,

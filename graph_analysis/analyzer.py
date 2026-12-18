@@ -240,6 +240,9 @@ def compute_extended_graph_analysis(
             )
         return rows
 
+    component_sizes = Counter(map(len, nx.connected_components(graph)))
+    core = Counter(nx.core_number(graph).values())
+    isolated_types = Counter(graph.nodes[n].get("entity_type") or "UNKNOWN" for n in nx.isolates(graph))
     type_counter: Counter[str] = Counter()
     for _, attrs in graph.nodes(data=True):
         etype = str(attrs.get("entity_type") or "UNKNOWN").strip() or "UNKNOWN"
@@ -258,6 +261,9 @@ def compute_extended_graph_analysis(
         "top_by_pagerank": _top_records(pr_dict, decimals=5),
         "top_by_betweenness": _top_records(btw_dict, decimals=4),
         "entity_type_counts": dict(type_counter.most_common()),
+        "isolated_types": dict(isolated_types.most_common()),
+        "component_sizes": dict(sorted(component_sizes.items())),
+        "core_numbers": dict(sorted(core.items())),
         "paper_comparison": PAPER_GRAPH_BENCHMARK,
     }
 
@@ -423,6 +429,7 @@ def render_graph_analysis_markdown(analysis: dict[str, Any], graph_name: str) ->
         f"| Trung vị / P90 / Max bậc | {deg['median']} / {deg['p90']} / {deg['max']} |",
         f"| Hệ số phân cụm TB (Avg Clustering) | {m['avg_clustering']:.4f} |",
         f"| Mật độ đồ thị (Density) | {m['density']:.6f} |",
+        f"| Đỉnh cô lập | {m.get('isolated_nodes', 0):,} ({m.get('isolated_nodes', 0)/max(1, m['num_nodes']):.2%}) |",
         f"| Số thành phần liên thông | {m['num_connected_components']} |",
         f"| Thành phần liên thông lớn nhất | {m['largest_component_nodes']} ({m['largest_component_ratio'] * 100:.1f}%) |",
         f"| Thuật toán phát hiện cộng đồng | `{leiden['algorithm']}` |",
@@ -443,13 +450,24 @@ def render_graph_analysis_markdown(analysis: dict[str, Any], graph_name: str) ->
             f"×{ref['token_ratio_vs_rag']} |"
         )
 
-    lines.extend(["", "## 3. Top 10 thực thể trung tâm (theo Bậc & PageRank)", ""])
-    lines.append("| Thực thể | Loại | Bậc | Cộng đồng Leiden |")
-    lines.append("|---|---|---:|---:|")
-    for row in analysis["top_by_degree"][:10]:
-        lines.append(
-            f"| {row['node']} | `{row['entity_type']}` | {row['degree']} | C{row['community_id']} |"
-        )
-
-    lines.append("")
+    lines.extend(["", "## 3. Các thực thể trung tâm", "",
+                  "| Hạng | Theo bậc | Theo PageRank | Theo trung tâm trung gian |",
+                  "|---:|---|---|---|"])
+    for rank, rows in enumerate(zip(analysis["top_by_degree"], analysis["top_by_pagerank"],
+                                    analysis["top_by_betweenness"]), 1):
+        if rank > 10:
+            break
+        lines.append(f"| {rank} | " + " | ".join(f"{r['node']} ({r['score']})" for r in rows) + " |")
+    if m["num_nodes"] > 300:
+        lines.extend(["", "Trung tâm trung gian được ước lượng từ 200 đỉnh, seed 42."])
+    lines.extend(["", "## 4. Mức độ phân mảnh", "",
+                  "| Loại thực thể | Tổng | Cô lập | Tỷ lệ trong loại |", "|---|---:|---:|---:|"])
+    for name, n in analysis["entity_type_counts"].items():
+        count = analysis["isolated_types"].get(name, 0)
+        lines.append(f"| {name} | {n} | {count} | {count/n:.1%} |")
+    for title, key in [("Kích thước thành phần → số thành phần", "component_sizes"),
+                       ("Chỉ số lõi k → số đỉnh có chỉ số đó", "core_numbers")]:
+        lines.extend(["", title, "", ", ".join(f"{k} → {v}" for k,v in analysis.get(key, {}).items())])
+    lines.extend(["", "Đỉnh cô lập không tham gia đường đi qua cạnh. Truy xuất vector vẫn có thể tìm được nội dung liên quan.",
+                  "Cộng đồng và thành phần liên thông là hai khái niệm khác nhau. So sánh với bài báo chỉ mang tính mô tả.", ""])
     return "\n".join(lines)
