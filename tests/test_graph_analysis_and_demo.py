@@ -29,6 +29,43 @@ from graph_analysis.visualizer import build_pyvis_html, export_slide_figures
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
 
+def test_graph_picker_excludes_reports(tmp_path: Path) -> None:
+    folder = tmp_path / "artifacts" / "graph_rag"
+    folder.mkdir(parents=True)
+    (folder / "stats.json").write_text('{"nodes": 42, "edges": 23}')
+    (folder / "indexing_cost_report.json").write_text('{"total_tokens": 42}')
+    (folder / "broken.json").write_text("{")
+    (folder / "graph.json").write_text('{"nodes": [], "links": []}')
+    assert [p.name for _, p, sample in discover_graph_files(tmp_path) if not sample] == ["graph.json"]
+
+
+def test_graph_explorer_defaults() -> None:
+    from streamlit.testing.v1 import AppTest
+
+    app = AppTest.from_file(str(PROJECT_ROOT / "demo_app/app.py"), default_timeout=90).run()
+    assert not app.exception
+    app.radio(key="demo_page").set_value("Đồ thị tri thức").run()
+    assert not app.exception
+    assert next(w.value for w in app.selectbox if w.label == "Lọc theo cộng đồng Leiden") is None
+    assert next(w.value for w in app.multiselect if w.label == "Thực thể hạt giống") == ["Hoàng Hoa Thám"]
+    assert next(w.value for w in app.radio if w.label == "Độ sâu mở rộng (hops)") == 2
+    assert next(w.value for w in app.slider if w.label == "Số đỉnh tối đa (PyVis)") == 75
+    assert any("Hiển thị 75 /" in w.value for w in app.caption)
+
+    def legend():
+        return next(w.value for w in app.markdown if '<div class="fh-community-header"' in w.value)
+
+    picker = next(w for w in app.selectbox if w.label == "Lọc theo cộng đồng Leiden")
+    initial = legend()
+    assert initial.count('class="fh-community-chip"') == len(picker.options) - 1
+    assert [item.split("</b>")[0] for item in initial.split("<b>")[1:7]] == [
+        "C0", "C1", "C2", "C3", "C4", "C5"
+    ]
+    picker.set_value(6).run()
+    assert not app.exception
+    assert legend() == initial
+
+
 def test_sample_graph_file_roundtrip(tmp_path: Path) -> None:
     graph_path = tmp_path / "sample_nha_nguyen.graphml"
     created_path = ensure_sample_graph_file(graph_path)
