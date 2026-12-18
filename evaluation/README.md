@@ -11,8 +11,8 @@ Module chấm điểm pipeline dựa trên bộ thước đo của **GraphRAG-Be
 ### 1. Chấm nhanh không gọi LLM (chỉ ROUGE-L, Evidence Recall từ vựng, Token & Latency)
 ```powershell
 .\.venv\Scripts\python.exe evaluation/evaluate.py `
-  --questions data/questions_nha_nguyen.json `
-  --system rag_rerank=rag_baseline/batch_results_real.json `
+  --questions data `
+  --system rag_rerank=artifacts/rag_baseline/batch_results_rerank.json `
   --no-llm
 ```
 
@@ -20,13 +20,19 @@ Module chấm điểm pipeline dựa trên bộ thước đo của **GraphRAG-Be
 Đọc sẵn cấu hình `BASE_URL`, `API_KEY`, `MODEL_NAME` từ `.env` (hoặc ghi đè bằng `JUDGE_BASE_URL`, `JUDGE_API_KEY`, `JUDGE_MODEL_NAME`):
 ```powershell
 .\.venv\Scripts\python.exe evaluation/evaluate.py `
-  --questions data/questions_nha_nguyen.json `
-  --system rag_rerank=rag_baseline/batch_results_real.json `
-  --system rag_no_rerank=rag_baseline/batch_results_no_rerank.json `
-  --system lightrag=graph_rag/lightrag_results.json `
-  --graph lightrag=graph_rag/graph_chunk_entity_relation.graphml `
-  --resume
+  --questions data `
+  --system rag_rerank=artifacts/rag_baseline/batch_results_rerank.json `
+  --system lightrag=artifacts/graph_rag/lightrag_results.json `
+  --graph lightrag=artifacts/graph_rag/graph_chunk_entity_relation.graphml `
+  --judge-batch-size 4 --judge-delay 6 --resume
 ```
+
+Với `--questions data`, chương trình gộp các file `questions_*.json` và sắp xếp theo ID.
+Mỗi yêu cầu Judge mặc định gồm 4 câu của cùng một hệ thống và chấm cả câu trả lời lẫn ngữ cảnh.
+Nếu dư một câu, nhóm cuối nhận thêm câu đó. Khi chỉ còn một câu trong toàn bộ lượt chấm của hệ thống, chương trình dừng để tránh gửi riêng lẻ.
+Gộp câu giúp giảm số yêu cầu nhưng vẫn tiêu tốn hạn mức token.
+Chương trình kiểm tra ID và điểm trước khi ghi checkpoint của từng nhóm. Dùng `--resume` với cùng model để tiếp tục.
+Khi đổi model, kết quả chấm cũ không được dùng lại. Đặt `JUDGE_MODEL_NAME` trong `.env` để chọn model chấm độc lập với model trả lời.
 
 Đầu ra mặc định:
 - `artifacts/evaluation/eval_report.json`: dữ liệu chi tiết theo từng câu (`per_question`), tổng hợp chung (`overall_comparison`), tách theo 5 loại câu hỏi (`by_category`) và chỉ số đồ thị (`graph_metrics`).
@@ -65,3 +71,25 @@ Báo cáo mới giữ lại các trường sau từ kết quả batch nếu có 
   và khả dụng. Số đo từng lượt được ghi nền vào `live.jsonl` trong thư mục tạm riêng
   của phiên, không lưu câu hỏi hoặc câu trả lời vào nhật ký này. Nhãn từ khóa
   chỉ để tham khảo, không quyết định pipeline và không tham gia chấm benchmark.
+
+### Chấm từng đoạn truy xuất và bổ sung số liệu Dashboard
+
+Sau khi chấm câu trả lời, chạy từ thư mục gốc với cùng model Judge.
+
+```bash
+python -m evaluation.context_precision
+python -m evaluation.complete_report
+```
+
+Lệnh đầu gửi các đoạn đã lưu theo nhóm 4 câu, gộp các hệ thống trong cùng yêu cầu.
+Nhãn 1 nghĩa là đoạn có thông tin trực tiếp giúp trả lời hoặc bác bỏ tiền đề của câu hỏi.
+Nhãn 0 nghĩa là đoạn không hữu ích. File `artifacts/evaluation/context_labels.json`
+lưu nhãn theo hàm băm của model, hướng dẫn chấm, câu hỏi và các đoạn theo thứ tự.
+Chạy lại dùng nhãn đã lưu khi các đầu vào khớp. Lệnh thứ hai chạy offline,
+ghi lại báo cáo hiện hành và Markdown khi có đủ nhãn cho toàn bộ các đoạn.
+
+Context Precision là trung bình tỷ lệ đoạn hữu ích của từng câu. Noise Ratio là
+trung bình tỷ lệ đoạn không hữu ích. Mỗi câu có cùng trọng số dù số đoạn khác nhau.
+Các cột USD dùng đơn giá tham khảo của dự án và số token batch ghi nhận.
+Không tính phần cứng, chi phí Judge hoặc ưu đãi tài khoản. Token dựng chỉ mục
+chỉ tính LLM, tách riêng với token nguồn và phép nhúng MiniLM trên máy.

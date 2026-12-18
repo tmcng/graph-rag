@@ -51,7 +51,7 @@ def _detect_communities(graph: nx.Graph) -> dict[str, Any]:
         edges = [(node_to_idx[u], node_to_idx[v]) for u, v in graph.edges() if u != v]
 
         ig_graph = ig.Graph(n=len(nodes), edges=edges, directed=False)
-        partition = leidenalg.find_partition(ig_graph, leidenalg.ModularityVertexPartition)
+        partition = leidenalg.find_partition(ig_graph, leidenalg.ModularityVertexPartition, seed=42)
         sizes = sorted((len(comm) for comm in partition), reverse=True)
         return {
             "community_algorithm": "leiden",
