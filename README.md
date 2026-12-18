@@ -1,8 +1,41 @@
-# Graph-RAG — Module `rag_baseline`
+# GraphRAG trên dữ liệu lịch sử Nhà Nguyễn · Data Mining
+
+[Phân tích kết quả và kịch bản bảo vệ](docs/bao_cao_khai_pha.md) · [Báo cáo thực nghiệm](artifacts/evaluation/eval_summary.md) · [Đồ thị thật](artifacts/evaluation/graph_analysis.md)
+
+Từ thư mục dự án, dùng môi trường Python đã cài requirements.txt.
+
+```powershell
+python -m streamlit run demo_app/app.py
+```
+
+Dashboard đọc báo cáo đã lưu. Để trình diễn ngoại tuyến, vào Hỏi đáp và bật **Xem lại benchmark đã lưu** trước khi gửi câu hỏi. Chế độ Live có thể gọi API.
+
+### Tái tạo các phân tích ngoại tuyến
+
+```powershell
+python -m graph_analysis.cli --graph artifacts/graph_rag/graph_chunk_entity_relation.graphml --prefix nha_nguyen
+python -m evaluation.retrieval_control
+python -m evaluation.export_research
+python -m unittest tests.test_research tests.test_context_precision tests.test_judge_batch
+```
+
+Lệnh retrieval_control cần FAISS, chỉ mục Nhà Nguyễn và MiniLM trong cache. Lệnh export_research chỉ cần báo cáo gốc và GraphML, tạo lại bảng dữ liệu, hình và phiếu chấm mẫu. Hãy chấm trên bản sao của phiếu. Các tệp sample_nha_nguyen thuộc đồ thị ví dụ.
+
+### Đối chứng qua API khi có quota
+
+```powershell
+python -X utf8 -m evaluation.paired_run
+```
+
+Lệnh này có phí tùy tài khoản. Mỗi phương pháp dùng tối đa 5 đoạn văn đã lưu, mỗi đoạn lấy 600 ký tự đầu. Dùng Gemini 2.5 Flash, nhiệt độ 0, giới hạn đầu ra 2.048 token. Kết quả lưu riêng trong artifacts/evaluation/paired, chỉ gửi các lượt chưa có khi chạy tiếp. Sau khi đủ hai bộ, Gemini 3.5 Flash Lite chấm theo nhóm. Chọn eval_report_paired.json trên Dashboard để xem kết quả. Đây là đối chứng phần sinh từ các đoạn đã lưu. Chi phí truy xuất và quan hệ riêng của LightRAG không nằm trong lượt sinh lại.
+
+---
+
+## Module `rag_baseline`
 
 Hệ thống **Baseline RAG** dùng để đối chứng với GraphRAG trong đồ án, triển khai 5 khối:
 1. **Chunking**: `RecursiveCharacterTextSplitter` (`chunk_size=600`, `chunk_overlap=100`), giữ metadata tên bài viết.
-2. **Embedding & Vector Store**: `BAAI/bge-m3` + `FAISS` (`IndexFlatIP` chuẩn hóa L2), tách riêng `build_index()` và `load_index()`.
+2. **Embedding & Vector Store**: `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` cho thực nghiệm Nhà Nguyễn + `FAISS` (`IndexFlatIP` chuẩn hóa L2), tách riêng `build_index()` và `load_index()`.
 3. **Reranker**: `BAAI/bge-reranker-v2-m3` (`top_k=15` → `top_n=5`, hỗ trợ bật/tắt `use_rerank`).
 4. **LLM chuẩn OpenAI SDK**: Đọc `BASE_URL`, `API_KEY`, `MODEL_NAME` từ `.env` (chạy được với Ollama, OpenAI, Gemini, Groq).
 5. **Đo hiệu năng**: Ghi nhận `latency_seconds` (`time.perf_counter()`), `timing_breakdown`, và `token_usage` cho từng câu hỏi.
