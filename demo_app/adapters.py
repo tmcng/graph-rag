@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import hashlib
 import importlib.util
+import os
 import re
 import time
 import unicodedata
@@ -14,6 +15,7 @@ from typing import Any, Optional
 
 import networkx as nx
 
+from demo_app.conversation import retrieval_question
 from graph_analysis.analyzer import extract_query_subgraph
 from graph_analysis.mock_data import (
     SAMPLE_GRAPH_PATH,
@@ -22,6 +24,7 @@ from graph_analysis.mock_data import (
 )
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
+LOADED_MTIME = Path(__file__).stat().st_mtime_ns
 
 _VI_STOPWORDS = {
     "là", "và", "của", "trong", "cho", "với", "từ", "được", "nào", "những", "các",
@@ -111,8 +114,16 @@ def discover_graph_files(project_root: Path = PROJECT_ROOT) -> list[tuple[str, P
     if graph_dir.exists():
         for ext in ("*.graphml", "*.gml", "*.json"):
             for path in sorted(graph_dir.glob(ext)):
-                if ext == "*.json" and "result" in path.stem.lower():
-                    continue
+                if ext == "*.json":
+                    if "result" in path.stem.lower():
+                        continue
+                    try:
+                        data = json.loads(path.read_text(encoding="utf-8-sig"))
+                    except (OSError, ValueError):
+                        continue
+                    if not (isinstance(data, dict) and isinstance(data.get("nodes"), list)
+                            and any(isinstance(data.get(key), list) for key in ("links", "edges"))):
+                        continue
                 discovered.append((f"[Thật] {path.name}", path, False))
 
     sample_path = ensure_sample_graph_file(SAMPLE_GRAPH_PATH)
@@ -293,7 +304,7 @@ class BaselineRAGAdapter:
         candidates += sorted((self.project_root / "rag_baseline").glob("batch_results*.json"))
         return _load_batch_cache(candidates)
 
-    def _run_live(self, question: str, use_rerank: bool) -> PipelineResponse:
+    def _run_live(self, question: str, use_rerank: bool, history=None) -> PipelineResponse:
         from rag_baseline.config import RAGConfig
         from rag_baseline.rag_pipeline import BaselineRAG
 
@@ -311,7 +322,12 @@ class BaselineRAGAdapter:
             rag.warmup(use_rerank=use_rerank)
             self._live_rag = rag
 
-        res = self._live_rag.query(question=question, use_rerank=use_rerank)
+        res = self._live_rag.query(
+            question=question, use_rerank=use_rerank, history=history,
+            retrieval_query=retrieval_question(question, history), include_overview=True,
+        )
+        if not res.get("answer"):
+            raise RuntimeError(f"LLM trả về nội dung trống ({res.get('finish_reason')}).")
         contexts: list[dict[str, Any]] = []
         for ctx in res.get("contexts", []):
             meta = ctx.get("metadata") or {}
@@ -350,11 +366,12 @@ class BaselineRAGAdapter:
         mode: str = "auto",
         use_rerank: bool = True,
         benchmark_item: Optional[dict[str, Any]] = None,
+        history: Optional[list[dict[str, str]]] = None,
     ) -> PipelineResponse:
         """Truy vấn RAG thường theo chế độ Auto / Live / Demo Offline."""
         if mode == "live" or (mode == "auto" and self.is_index_available()):
             try:
-                return self._run_live(question=question, use_rerank=use_rerank)
+                return self._run_live(question=question, use_rerank=use_rerank, history=history)
             except Exception as exc:
                 if mode == "live":
                     return PipelineResponse(
@@ -364,9 +381,14 @@ class BaselineRAGAdapter:
                         error=f"Không thể chạy Live BaselineRAG: {exc}",
                     )
 
-        if mode in {"auto", "batch_cache"}:
-            cache = self._get_batch_cache()
+        if not history and mode in {"auto", "batch_cache"}:
+            if mode == "batch_cache":
+                cache = _load_batch_cache([self.project_root / "artifacts" / "rag_baseline/batch_results_rerank.json"])
+            else:
+                cache = self._get_batch_cache()
             hit = cache.get(question.strip().lower())
+            if mode == "batch_cache" and not hit:
+                return PipelineResponse("Benchmark", mode, "", error="Chọn một câu trong bộ benchmark đã lưu.")
             if hit:
                 usage = hit.get("token_usage") or {}
                 raw_ctxs = hit.get("retrieved_chunks") or hit.get("contexts") or []
@@ -375,7 +397,7 @@ class BaselineRAGAdapter:
                     for c in raw_ctxs
                 ]
                 return PipelineResponse(
-                    system_name="RAG thường (Batch Cache)",
+                    system_name="RAG + rerank · Benchmark",
                     mode="batch_cache",
                     answer=str(hit.get("answer") or ""),
                     contexts=norm_ctxs,
@@ -392,7 +414,7 @@ class BaselineRAGAdapter:
         # Fallback: Demo Offline truy xuất thực trên corpus 74 bài Wikipedia Nhà Nguyễn
         t0 = time.perf_counter()
         chunks = self._get_chunks()
-        top_contexts = _search_corpus_chunks(question, chunks, top_n=5, use_rerank=use_rerank)
+        top_contexts = _search_corpus_chunks(retrieval_question(question, history), chunks, top_n=5, use_rerank=use_rerank)
         ret_sec = round(time.perf_counter() - t0, 4)
 
         if top_contexts:
@@ -440,13 +462,42 @@ class GraphRAGAdapter:
         self.project_root = project_root
         self._corpus_chunks: Optional[list[dict[str, str]]] = None
 
-    def is_live_module_available(self) -> bool:
-        try:
-            import importlib.util
+    def lightrag_unavailable_reason(self) -> str:
+        missing = [pkg for pkg in ("lightrag", "tiktoken") if importlib.util.find_spec(pkg) is None]
+        folder = Path(os.getenv("GRAPHRAG_INDEX_DIR") or self.project_root / "graph_rag/index_store")
+        problems = []
+        if missing:
+            problems.append("thiếu " + ", ".join(missing))
+        if not (folder / "graph_chunk_entity_relation.graphml").is_file() or not (folder / "vdb_chunks.json").is_file():
+            problems.append("thiếu chỉ mục LightRAG")
+        return ", ".join(problems)
 
-            return importlib.util.find_spec("graph_rag") is not None
-        except Exception:
-            return False
+    def is_live_module_available(self) -> bool:
+        return all(importlib.util.find_spec(name) is not None for name in ("graph_rag", "lightrag", "tiktoken"))
+
+    def _generate_from_graph(self, question, history, contexts, matched, neighbors, paths, scores, start):
+        """Answer from retrieved graph evidence without relying on a LightRAG vector store."""
+        from rag_baseline.config import RAGConfig
+        from rag_baseline.rag_pipeline import BaselineRAG
+
+        config = RAGConfig()
+        if not contexts:
+            raise ValueError("Không tìm được bằng chứng trong đồ thị đang chọn.")
+        contexts = [dict(c, text=c["text"][:2400]) for c in contexts]
+        sources = [{"metadata": {"title": c["title"]}, "text": c["text"]} for c in contexts]
+        llm_start = time.perf_counter()
+        result = BaselineRAG(config=config).call_llm(question, sources, history=history)
+        end = time.perf_counter()
+        if not result["answer"]:
+            raise RuntimeError(f"LLM trả về nội dung trống ({result.get('finish_reason')}).")
+        return PipelineResponse(
+            system_name="GraphRAG (GraphML + PageRank)", mode="live", answer=result["answer"],
+            contexts=contexts, entities=matched + neighbors[:8], relations=paths, ppr_scores=scores,
+            latency_seconds=end - start, token_usage=result["token_usage"],
+            timing_breakdown={"graph_retrieval_seconds": llm_start - start, "llm_seconds": end - llm_start},
+            run_config={"model_id": result["model_name"], "retriever": "GraphML + Personalized PageRank"},
+            note=f"Truy xuất trực tiếp trên đồ thị và sinh câu trả lời bằng {result['model_name']}.",
+        )
 
     def _get_chunks(self) -> list[dict[str, str]]:
         if self._corpus_chunks is None:
@@ -459,14 +510,19 @@ class GraphRAGAdapter:
         candidates = sorted((self.project_root / "artifacts" / "graph_rag").glob("*.json"))
         return _load_batch_cache(candidates)
 
-    def _run_live(self, question: str) -> PipelineResponse:
+    def _run_live(self, question: str, history=None) -> PipelineResponse:
         import graph_rag  # type: ignore
 
+        search_text = retrieval_question(question, history)
+        if search_text != question:
+            topic = search_text[len(question):].strip()
+            question = f"Chủ đề các lượt trước: {topic}\nCâu hỏi hiện tại: {question}"
+
         if hasattr(graph_rag, "query_graph_rag"):
-            res = graph_rag.query_graph_rag(question)
+            res = graph_rag.query_graph_rag(question, history=history)
         elif hasattr(graph_rag, "GraphRAGPipeline"):
             pipeline = graph_rag.GraphRAGPipeline()
-            res = pipeline.query(question)
+            res = pipeline.query(question, history=history)
         else:
             raise RuntimeError(
                 "Module `graph_rag` chưa cung cấp `query_graph_rag(question)` hoặc `GraphRAGPipeline`."
@@ -504,11 +560,12 @@ class GraphRAGAdapter:
         hops: int = 1,
         max_nodes: int = 35,
         benchmark_item: Optional[dict[str, Any]] = None,
+        history: Optional[list[dict[str, str]]] = None,
     ) -> PipelineResponse:
-        """Truy vấn GraphRAG theo chế độ Auto / Live / Batch Cache / Demo Graph-PPR."""
+        """Use the explicitly selected graph backend for live queries."""
         if mode == "live" or (mode == "auto" and self.is_live_module_available()):
             try:
-                return self._run_live(question)
+                return self._run_live(question, history=history)
             except Exception as exc:
                 if mode == "live":
                     return PipelineResponse(
@@ -518,9 +575,14 @@ class GraphRAGAdapter:
                         error=f"Không thể chạy Live GraphRAG: {exc}",
                     )
 
-        if mode in {"auto", "batch_cache"}:
-            cache = self._get_batch_cache()
+        if not history and mode in {"auto", "batch_cache"}:
+            if mode == "batch_cache":
+                cache = _load_batch_cache([self.project_root / "artifacts" / "graph_rag/lightrag_results.json"])
+            else:
+                cache = self._get_batch_cache()
             hit = cache.get(question.strip().lower())
+            if mode == "batch_cache" and not hit:
+                return PipelineResponse("Benchmark", mode, "", error="Chọn một câu trong bộ benchmark đã lưu.")
             if hit:
                 usage = hit.get("token_usage") or {}
                 raw_ctxs = hit.get("contexts") or []
@@ -529,7 +591,7 @@ class GraphRAGAdapter:
                     for c in raw_ctxs
                 ]
                 return PipelineResponse(
-                    system_name="GraphRAG (Batch Cache)",
+                    system_name="LightRAG · Benchmark",
                     mode="batch_cache",
                     answer=str(hit.get("answer") or ""),
                     contexts=norm_ctxs,
@@ -545,11 +607,12 @@ class GraphRAGAdapter:
                     note="Nạp từ kết quả batch GraphRAG có sẵn.",
                 )
 
-        # Fallback: Demo Graph-PPR (truy xuất thật trên đồ thị .graphml + Personalized PageRank)
+        # Shared graph retrieval for live generation and the offline preview.
         t0 = time.perf_counter()
+        search_text = retrieval_question(question, history)
         sub_res = extract_query_subgraph(
             graph=graph,
-            query_text=question,
+            query_text=search_text,
             hops=hops,
             max_nodes=max_nodes,
         )
@@ -579,10 +642,17 @@ class GraphRAGAdapter:
             )
 
         # Bổ sung đoạn văn bản thực từ corpus gắn với các thực thể tìm được (giống bước local+global của LightRAG)
-        entity_query = question + " " + " ".join(matched[:4])
+        entity_query = search_text + " " + " ".join(matched[:4])
         doc_hits = _search_corpus_chunks(entity_query, self._get_chunks(), top_n=2, use_rerank=True)
-        for dh in doc_hits:
-            contexts.append(dh)
+        contexts.extend(doc_hits)
+        if mode == "graph_live":
+            try:
+                return self._generate_from_graph(
+                    question, history, contexts, matched, neighbors, paths, ppr_scores, t0
+                )
+            except Exception as exc:
+                return PipelineResponse("GraphRAG (GraphML + PageRank)", "live", "",
+                                        error=f"Không thể chạy GraphRAG trên GraphML: {exc}")
 
         if benchmark_item and benchmark_item.get("category") == "unanswerable":
             answer = (

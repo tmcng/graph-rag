@@ -11,6 +11,7 @@ import streamlit as st
 
 from demo_app.adapters import PipelineResponse
 from demo_app.dashboard_state import normalized_question
+from demo_app.conversation import history_messages
 
 
 def classify(question, benchmark):
@@ -48,22 +49,29 @@ def _query(name, adapter, kwargs):
     try:
         result = adapter.query(**kwargs)
     except Exception as exc:
-        result = PipelineResponse(name, kwargs["mode"], "", error=str(exc))
+        mode = "live" if kwargs["mode"] == "graph_live" else kwargs["mode"]
+        result = PipelineResponse(name, mode, "", error=str(exc))
     if result.error or not result.latency_seconds:
         result.latency_seconds = perf_counter() - start
     return result
 
 
-def run_queries(cfg, question, benchmark, adapters, graph=None):
+def run_queries(cfg, question, benchmark, adapters, graph=None, turns=()):
     rag, gr = adapters
     tasks = {}
+    if cfg.get("rag_mode") == "batch_cache":
+        turns = ()
+        if benchmark:
+            question = benchmark["question"]
     common = dict(question=question, benchmark_item=benchmark)
     if cfg["rag_enabled"]:
         tasks["rag"] = workers().submit(_query, "RAG + rerank", cfg.get("rag_adapter", rag),
-                                        dict(**common, mode="live", use_rerank=True))
+                                        dict(**common, mode=cfg.get("rag_mode", "live"), use_rerank=True,
+                                             history=history_messages(turns, "rag")))
     if cfg["graphrag_enabled"]:
         tasks["graphrag"] = workers().submit(
             _query, "GraphRAG", gr, dict(**common, graph=graph, hops=cfg["hops"],
+                                       history=history_messages(turns, "graphrag"),
                                        max_nodes=min(40, cfg["max_nodes"]),
                                        mode=cfg["graphrag_mode"]))
     results = {key: task.result() for key, task in tasks.items()}
