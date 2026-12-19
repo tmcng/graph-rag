@@ -7,6 +7,8 @@ torch>=2.2.0
 # Vector search and numerical operations
 faiss-cpu>=1.8.0
 numpy>=1.26.0
+scikit-learn>=1.4
+threadpoolctl>=3.2
 
 # Gemini and other OpenAI-compatible APIs, plus .env configuration
 openai>=1.40.0

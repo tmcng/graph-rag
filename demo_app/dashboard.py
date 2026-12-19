@@ -14,6 +14,7 @@ import streamlit as st
 from demo_app.adapters import discover_eval_report
 from evaluation.mining import paired_answers
 from demo_app.research import research_panel
+from demo_app.experiments import experiments
 from graph_analysis.analyzer import PAPER_GRAPH_BENCHMARK
 from demo_app.theme import render_booktabs_table
 
@@ -304,7 +305,12 @@ def render_dashboard(root: Path, graph_path: Path, is_sample_graph: bool):
     st.markdown("## Khi nào GraphRAG đáng dùng hơn RAG?")
     folder = root / "artifacts" / "evaluation"
     files = sorted(p.name for p in folder.glob("eval_report*.json"))
-    filename = st.selectbox("Đợt đánh giá", files) if len(files) > 1 else next(iter(files), "eval_report.json")
+    names = {"eval_report.json":"80 câu · Hệ thống gốc",
+             "paired_gemini-3.5-flash-lite/eval_report_paired.json":"80 câu · Đối chứng 600 ký tự",
+             "paired_gemini-3.5-flash-lite/strict/eval_report_paired.json":"80 câu · Đối chứng 600 ký tự · Chấm lại",
+             "holdout/eval_report.json":"30 câu mới · Hai pipeline đầy đủ"}
+    files += [key for key in names if key not in files and (folder/key).is_file()]
+    filename = st.selectbox("Đợt đánh giá", files, format_func=lambda f:names.get(f,f)) if len(files)>1 else next(iter(files),"eval_report.json")
     report, sample = discover_eval_report(root, filename)
     info = report.get("eval_info", {})
     if sample:
@@ -324,8 +330,17 @@ def render_dashboard(root: Path, graph_path: Path, is_sample_graph: bool):
                     st.write(f"{METHODS.get(method, method)} dùng {details}.")
             st.dataframe([{"Phương pháp": METHODS.get(m, m), **versions.get(m, {})}
                           for m in report["overall_comparison"]], hide_index=True)
-    tabs = st.tabs(["Q1 & Q2 · Chất lượng", "Q3 · Đồ thị", "Q4 · Chi phí", "Phân tích lỗi & Live", "Khai phá dữ liệu"],
+    tabs = st.tabs(["Q1 & Q2 · Chất lượng", "Q3 · Đồ thị", "Q4 · Chi phí", "Phân tích lỗi & Live", "Khai phá dữ liệu", "Thí nghiệm"],
                    key="research_tab", on_change="rerun")
+    if tabs[5].open:
+        with tabs[5]:
+            st.caption("Phần này dùng bộ dữ liệu chọn bên dưới, độc lập với đợt đánh giá ở đầu trang.")
+            experiments(folder)
+        return
+    if filename.startswith("paired_"):
+        st.caption("Chỉ đo khâu sinh từ tối đa 5 đoạn × 600 ký tự. Quan hệ đồ thị ngoài các đoạn này không được đưa vào prompt.")
+    if info.get("strict_accuracy"):
+        st.caption("Với câu có đáp án, từ chối hoàn toàn nhận 0 điểm Accuracy. Nhãn từ chối do LLM chấm.")
     if tabs[4].open:
         with tabs[4]:
             research_panel(folder / filename, report, sample, LEVELS, METHODS)

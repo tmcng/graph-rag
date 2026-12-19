@@ -5,7 +5,7 @@ from io import StringIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from shutil import copytree
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 import networkx as nx
 from streamlit.testing.v1 import AppTest
@@ -57,6 +57,18 @@ class ResearchTests(unittest.TestCase):
         self.assertEqual(simulate_aliases(g)["after"]["edges"],0)
         self.assertEqual(g.size(),1)
 
+    def test_resume_on_limit(self):
+        from evaluation.paired_run import resume_on_limit
+        error = RuntimeError()
+        error.status_code = 429
+        error.response = Mock(headers={"retry-after":"70"})
+        run = Mock(side_effect=[error, "ok"])
+        with patch("evaluation.paired_run.time.sleep") as sleep:
+            self.assertEqual(resume_on_limit(run), "ok")
+            sleep.assert_called_once_with(70)
+            with self.assertRaises(ValueError):
+                resume_on_limit(Mock(side_effect=ValueError("invalid checkpoint")))
+
     def test_resume_saved_answers_offline(self):
         from evaluation import paired_run as run
         with TemporaryDirectory() as folder:
@@ -64,7 +76,7 @@ class ResearchTests(unittest.TestCase):
             if run.WORK.exists():
                 copytree(run.WORK, work)
             saved = sum(len(json.loads(p.read_text(encoding="utf-8"))["results"]) for p in work.glob("*.json"))
-            with (patch.object(run, "WORK", work), patch.object(run, "OUT", Path(folder)),
+            with (patch.object(run.Pace, "wait"), patch.object(run, "WORK", work), patch.object(run, "OUT", Path(folder)),
                   patch.object(run.BaselineRAG, "call_llm", return_value={
                      "answer": "test", "model_name": "gemini-2.5-flash", "finish_reason":"stop"
                  }) as generate, patch.object(run, "evaluate_systems") as evaluate, redirect_stdout(StringIO())):
@@ -87,3 +99,23 @@ class ResearchTests(unittest.TestCase):
         app.radio(key="demo_page").set_value("Hỏi đáp").run()
         self.assertFalse(app.exception)
         self.assertFalse(any((t.key or "") == "qa_replay" for t in app.toggle))
+
+    def test_experiment_tab(self):
+        app = AppTest.from_file(str(ROOT / "demo_app/app.py"), default_timeout=90).run()
+        app.session_state["research_tab"] = "Thí nghiệm"
+        app.run()
+        self.assertFalse(app.exception)
+        self.assertTrue(any("ngân sách" in s.label.lower() for s in app.slider))
+        if (ROOT/"artifacts/evaluation/source_rules.json").exists():
+            selector = app.selectbox(key="rules_case_original")
+            selector.select(next(s for s in selector.options if s.startswith("Q013 · RAG"))).run()
+            self.assertFalse(app.exception)
+            self.assertTrue(any("Lift" in t.value.columns for t in app.dataframe))
+        app.radio(key="study_engine").set_value("rag_rerank").run()
+        self.assertFalse(app.exception)
+        app.slider[0].set_value(0).run()
+        self.assertFalse(app.exception)
+        if (ROOT/"artifacts/evaluation/holdout/eval_report.json").is_file():
+            app.radio(key="study_split").set_value("holdout").run()
+            self.assertFalse(app.exception)
+            self.assertTrue(any("39/39" in c.value for c in app.caption))
