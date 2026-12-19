@@ -270,6 +270,8 @@ def render_markdown_summary(report: dict[str, Any]) -> str:
     ]
     if report["eval_info"].get("use_llm_judge"):
         lines.append(f"- Model chấm điểm là `{report['eval_info']['judge_model']}`.")
+        if report["eval_info"].get("strict_accuracy"):
+            lines.append("- Với câu có đáp án chuẩn, từ chối hoàn toàn nhận 0 điểm Accuracy và Evidence Coverage.")
         sizes = Counter(r.get("judge_batch_size") or 1 for r in report["per_question"])
         details = ", ".join(f"{count} lượt đánh giá theo nhóm {size} câu" for size, count in sorted(sizes.items()))
         lines.append(f"- Cách gửi yêu cầu gồm {details}.")
@@ -378,6 +380,7 @@ def evaluate_systems(
     resume: bool = False,
     limit: Optional[int] = None,
     judge_batch_size: int = 4,
+    strict_accuracy: bool = False,
 ) -> dict[str, Any]:
     """Chấm điểm toàn bộ các hệ thống trên cùng bộ câu hỏi và xuất JSON + Markdown."""
     if judge_batch_size < 2:
@@ -409,6 +412,8 @@ def evaluate_systems(
         else None
     )
 
+    if judge:
+        judge.config.strict_accuracy = strict_accuracy
     per_question_rows: list[dict[str, Any]] = []
     system_records: dict[str, list[dict[str, Any]]] = defaultdict(list)
     cat_records: dict[str, dict[str, list[dict[str, Any]]]] = defaultdict(lambda: defaultdict(list))
@@ -448,6 +453,7 @@ def evaluate_systems(
                     for name, records in system_records.items()
                 },
                 "use_llm_judge": use_llm,
+                "strict_accuracy": strict_accuracy,
                 "judge_model": judge.config.model_name if judge else None,
             },
             "overall_comparison": overall,
@@ -463,6 +469,7 @@ def evaluate_systems(
             qid = q["id"]
             cached_row = cache.get((sys_name, qid))
             return (cached_row is not None
+                    and cached_row.get("strict_accuracy", False) == strict_accuracy
                     and cached_row.get("version") == versions[sys_name]
                     and cached_row.get("question") == q["question"]
                     and cached_row.get("answer") == by_id[qid]["answer"]
@@ -564,6 +571,8 @@ def evaluate_systems(
                     "gen_reason": gen_scores["gen_reason"],
                     "ret_reason": ret_scores["ret_reason"],
                     "judged_by_llm": use_llm,
+                    "strict_accuracy": strict_accuracy,
+                    "refusal_only": scores.get("refusal_only") if judge and strict_accuracy else None,
                     "judge_batch_size": len(items) if judge else None,
                 }
                 print(

@@ -566,6 +566,1166 @@
       "timing_breakdown": {
         "llm_seconds": 1.3270732999953907
       }
+    },
+    {
+      "id": "Q009",
+      "category": "fact_retrieval",
+      "question": "Trong trận đánh chìm tàu L'Espérance tại vàm Nhật Tảo, nghĩa quân của Nguyễn Trung Trực đã tiêu diệt được bao nhiêu quân địch và có bao nhiêu người phía địch trốn thoát?",
+      "ground_truth": "Quân của Nguyễn Trung Trực diệt 17 lính và 20 cộng sự người Việt; chỉ có 8 người phía địch trốn thoát (gồm 2 lính Pháp và 6 lính Tagal / Ma Ní).",
+      "source_titles": [
+        "Nguyễn Trung Trực"
+      ],
+      "evidences": [
+        "Trận này quân của Nguyễn Trung Trực đã diệt 17 lính và 20 cộng sự người Việt, chỉ có tám người trốn thoát (2 lính Pháp và 6 lính Tagal, tức lính đánh thuê Philippines, cũng còn gọi là lính Ma Ní) (bên ta có 4 chiến sĩ hy sinh được triều đình truy tặng và làng Nhật Tảo được trợ cấp vì bị quân địch đốt cháy)."
+      ],
+      "answer": "Dựa vào tài liệu [Bài viết: Nguyễn Trung Trực], trong trận đánh chìm tàu L'Espérance tại vàm Nhật Tảo, quân của Nguyễn Trung Trực đã tiêu diệt được **37 quân địch** (bao gồm 17 lính và 20 cộng sự người Việt). \n\nCó **8 người trốn thoát** khỏi trận chiến này (gồm 2 lính Pháp và 6 lính Tagal, tức lính đánh thuê Philippines hay còn gọi là lính Ma Ní).",
+      "finish_reason": "stop",
+      "token_usage": {
+        "prompt_tokens": 1136,
+        "completion_tokens": 111,
+        "total_tokens": 1247,
+        "source": "openai_usage"
+      },
+      "model_name": "gemini-2.5-flash",
+      "status": "ok",
+      "retrieved_chunks": [
+        {
+          "text": "thân Hồ Quang)...tổ chức đám cưới giả phục kích đốt cháy chiến hạm L'Espérance.\nTrận này quân của Nguyễn Trung Trực đã diệt 17 lính và 20 cộng sự người Việt, chỉ có tám người trốn thoát (2 lính Pháp và 6 lính Tagal, tức lính đánh thuê Philippines, cũng còn gọi là lính Ma Ní) (bên ta có 4 chiến sĩ hy sinh được triều đình truy tặng và làng Nhật Tảo được trợ cấp vì bị quân địch đốt cháy).\nLúc đó, viên sĩ quan chỉ huy tàu là trung úy hải quân Parfait không có mặt, nên sau khi hay tin dữ, Parfait đã dẫn quân tiếp viện đến đốt cháy nhiều nhà cửa trong làng Nhựt Tảo để trả thù.\n\nKiếm bạt Kiên Giang\nB",
+          "metadata": {
+            "title": "Nguyễn Trung Trực"
+          }
+        },
+        {
+          "text": "tất cả đều bị Pháp xử chém tại chợ Rạch Giá.\n\nRa Phú Quốc và bị bắt\nBài chính: Trận Cửa Cạnh\nSau những chiến công vang dội của Nguyễn Trung Trực, giặc Pháp thất điên bát đảo, điên cuồng truy sát ông và nghĩa quân. Chúng tàn sát 700 người dân Rạch Giá để trả thù trận tấn công đồn đó. Các tên Việt gian Tấn, Lộc, Phương tìm đủ mọi cách bắt ông. Chúng treo giải thưởng 500 đồng và quan chức cho ai bắt được ông hoặc dâng thủ cấp. Độc ác hơn, chúng bắt mẹ ông Nguyễn, đồng bào và trẻ con mà mỗi ngày chúng đem bắn mấy người, bắn cho đến khi nào Nguyễn Trung Trực ra hàng mới thôi. Trong lúc này, vợ ông ",
+          "metadata": {
+            "title": "Nguyễn Trung Trực"
+          }
+        },
+        {
+          "text": "mũi nhọn của quân Pháp và đã gây cho họ những tổn thất nặng nề. Nghĩa quân Yên Thế đã trừng trị nhiều kẻ phản bội, trong đó có Đề Sặt.\n\nGiảng hòa lần thứ nhất 1894\nThấy chưa thể dập tắt được phong trào, tháng 10 năm 1894, Pháp đã chấp nhận giảng hòa, cắt nhượng cho nghĩa quân bốn tổng thuộc Yên Thế. Nhưng chỉ vài tháng sau (đến tháng 10 năm 1895) Pháp đã bội ước, giao cho Đại tá Galliéni huy động hàng ngàn quân có đại bác yểm trợ mở những cuộc tấn công trên quy mô lớn vào Yên Thế, treo giải thưởng 30.000 franc cho kẻ nào bắt được ông. Không đàn áp được phong trào, Pháp tiếp tục bao vây, truy đ",
+          "metadata": {
+            "title": "Hoàng Hoa Thám"
+          }
+        },
+        {
+          "text": "Nguyễn, buộc Manuel tự sát, tuy vậy cũng thiệt hại khá nhiều binh lực. Nguyễn Ánh bỏ chạy về Ba Giồng, rồi có khi trốn sang tận rừng Romdoul, Chân Lạp. Vua Thái Đức khi tấn công Nam Bộ tại Cù lao Phố đã gặp phải sự chống đối mạnh của người Hoa ủng hộ Nguyễn Ánh tại đây khiến cho một thân tướng là Đô đốc Phạm Ngạn tử trận, binh lính thương vong nhiều, nên ông rất đau đớn rồi nổi giận ra lệnh tàn sát người Hoa ở Gia Định để trả thù. Việc này đã cản chân quân đội nhà Tây Sơn trong việc truy bắt Nguyễn Ánh, khiến cho Nguyễn Ánh có cơ hội quay trở về Giồng Lữ, một đô đốc Tây Sơn là Nguyễn Học đem q",
+          "metadata": {
+            "title": "Nhà Nguyễn"
+          }
+        },
+        {
+          "text": "ần Quang Diệu, Tây Sơn từ đó cứ lục đục mãi, các quan nghi kị giết hại lẫn nhau tạo điều kiện thuận lợi cho Nguyễn Ánh. Năm 1797, Nguyễn Ánh cho quân ra đánh Phú Yên, riêng ông thì cùng Nguyễn Phúc Cảnh chỉ huy thủy quân ra tận Quy Nhơn giao chiến với tướng Tây Sơn là Lê Trung tại Thị Nại thu được nhiều khí giới, nhưng khi tới Quy Nhơn thấy thế lực Tây Sơn thủ mạnh quá đành vòng lên đánh Quảng Nam nhưng được mấy tháng lại rút về vì thuyền chở quân lương từ Gia Định bị ngược gió không lên kịp.\nNguyễn Ánh chiêu dụ Nguyễn Quang Bảo nhưng việc chưa thành vì Quang Toản ra tay trước, bắt và giết đượ",
+          "metadata": {
+            "title": "Nhà Nguyễn"
+          }
+        }
+      ],
+      "contexts": [
+        "thân Hồ Quang)...tổ chức đám cưới giả phục kích đốt cháy chiến hạm L'Espérance.\nTrận này quân của Nguyễn Trung Trực đã diệt 17 lính và 20 cộng sự người Việt, chỉ có tám người trốn thoát (2 lính Pháp và 6 lính Tagal, tức lính đánh thuê Philippines, cũng còn gọi là lính Ma Ní) (bên ta có 4 chiến sĩ hy sinh được triều đình truy tặng và làng Nhật Tảo được trợ cấp vì bị quân địch đốt cháy).\nLúc đó, viên sĩ quan chỉ huy tàu là trung úy hải quân Parfait không có mặt, nên sau khi hay tin dữ, Parfait đã dẫn quân tiếp viện đến đốt cháy nhiều nhà cửa trong làng Nhựt Tảo để trả thù.\n\nKiếm bạt Kiên Giang\nB",
+        "tất cả đều bị Pháp xử chém tại chợ Rạch Giá.\n\nRa Phú Quốc và bị bắt\nBài chính: Trận Cửa Cạnh\nSau những chiến công vang dội của Nguyễn Trung Trực, giặc Pháp thất điên bát đảo, điên cuồng truy sát ông và nghĩa quân. Chúng tàn sát 700 người dân Rạch Giá để trả thù trận tấn công đồn đó. Các tên Việt gian Tấn, Lộc, Phương tìm đủ mọi cách bắt ông. Chúng treo giải thưởng 500 đồng và quan chức cho ai bắt được ông hoặc dâng thủ cấp. Độc ác hơn, chúng bắt mẹ ông Nguyễn, đồng bào và trẻ con mà mỗi ngày chúng đem bắn mấy người, bắn cho đến khi nào Nguyễn Trung Trực ra hàng mới thôi. Trong lúc này, vợ ông ",
+        "mũi nhọn của quân Pháp và đã gây cho họ những tổn thất nặng nề. Nghĩa quân Yên Thế đã trừng trị nhiều kẻ phản bội, trong đó có Đề Sặt.\n\nGiảng hòa lần thứ nhất 1894\nThấy chưa thể dập tắt được phong trào, tháng 10 năm 1894, Pháp đã chấp nhận giảng hòa, cắt nhượng cho nghĩa quân bốn tổng thuộc Yên Thế. Nhưng chỉ vài tháng sau (đến tháng 10 năm 1895) Pháp đã bội ước, giao cho Đại tá Galliéni huy động hàng ngàn quân có đại bác yểm trợ mở những cuộc tấn công trên quy mô lớn vào Yên Thế, treo giải thưởng 30.000 franc cho kẻ nào bắt được ông. Không đàn áp được phong trào, Pháp tiếp tục bao vây, truy đ",
+        "Nguyễn, buộc Manuel tự sát, tuy vậy cũng thiệt hại khá nhiều binh lực. Nguyễn Ánh bỏ chạy về Ba Giồng, rồi có khi trốn sang tận rừng Romdoul, Chân Lạp. Vua Thái Đức khi tấn công Nam Bộ tại Cù lao Phố đã gặp phải sự chống đối mạnh của người Hoa ủng hộ Nguyễn Ánh tại đây khiến cho một thân tướng là Đô đốc Phạm Ngạn tử trận, binh lính thương vong nhiều, nên ông rất đau đớn rồi nổi giận ra lệnh tàn sát người Hoa ở Gia Định để trả thù. Việc này đã cản chân quân đội nhà Tây Sơn trong việc truy bắt Nguyễn Ánh, khiến cho Nguyễn Ánh có cơ hội quay trở về Giồng Lữ, một đô đốc Tây Sơn là Nguyễn Học đem q",
+        "ần Quang Diệu, Tây Sơn từ đó cứ lục đục mãi, các quan nghi kị giết hại lẫn nhau tạo điều kiện thuận lợi cho Nguyễn Ánh. Năm 1797, Nguyễn Ánh cho quân ra đánh Phú Yên, riêng ông thì cùng Nguyễn Phúc Cảnh chỉ huy thủy quân ra tận Quy Nhơn giao chiến với tướng Tây Sơn là Lê Trung tại Thị Nại thu được nhiều khí giới, nhưng khi tới Quy Nhơn thấy thế lực Tây Sơn thủ mạnh quá đành vòng lên đánh Quảng Nam nhưng được mấy tháng lại rút về vì thuyền chở quân lương từ Gia Định bị ngược gió không lên kịp.\nNguyễn Ánh chiêu dụ Nguyễn Quang Bảo nhưng việc chưa thành vì Quang Toản ra tay trước, bắt và giết đượ"
+      ],
+      "timing_breakdown": {
+        "llm_seconds": 3.4286202000221238
+      }
+    },
+    {
+      "id": "Q011",
+      "category": "fact_retrieval",
+      "question": "Lễ đăng quang của vua Thành Thái năm 1889 có điểm gì khác biệt lớn so với các đời vua trước về bảo ấn và di chiếu?",
+      "ground_truth": "Lễ đăng quang của vua Thành Thái không có Truyền quốc bảo tỷ ấn ngọc (do vua Hàm Nghi mang theo khi rời Huế và đánh mất tại Quảng Bình) và cũng không có di chiếu truyền ngôi.",
+      "source_titles": [
+        "Thành Thái"
+      ],
+      "evidences": [
+        "Triều Thành Thái khác các triều trước ở chỗ lễ đǎng quang không có Truyền quốc bảo tỷ ấn ngọc. Lúc trước, khi rời khỏi Kinh thành Huế, vua Hàm Nghi đã mang theo và đánh mất tại tỉnh Quảng Bình. Cho nên lúc tại vị vua Đồng Khánh đã phải dùng một ấn ngọc khác. Ngoài ra, di chiếu cũng không có."
+      ],
+      "answer": "Dựa trên tài liệu được cung cấp, không có thông tin nào đề cập đến lễ đăng quang của vua Thành Thái năm 1889 hay về bảo ấn và di chiếu. Do đó, tài liệu không đề cập đến thông tin này.",
+      "finish_reason": "stop",
+      "token_usage": {
+        "prompt_tokens": 1138,
+        "completion_tokens": 51,
+        "total_tokens": 1189,
+        "source": "openai_usage"
+      },
+      "model_name": "gemini-2.5-flash",
+      "status": "ok",
+      "retrieved_chunks": [
+        {
+          "text": "được gì nhiều trong thực tế. Nhiều người học chỉ để đi thi, mong được làm quan. Trần Trọng Kim cho rằng:\n\nThời vua Minh Mạng, ông muốn canh tân việc học hành thi cử nhưng lại không biết tiến hành ra sao bởi triều thần của ông phần nhiều chỉ là những hủ nho lạc hậu, không giúp đỡ được nhà vua một kế hoạch nào cho quốc phú dân cường, ông nói rằng:\n\nVăn học\nVăn học nhà Nguyễn có thể chia làm các thời kỳ như sau: thời Nguyễn sơ, thời kỳ nhà Nguyễn còn độc lập và thời kỳ nhà Nguyễn thuộc Pháp. Thời Nguyễn sơ là thời kỳ của các nhà thơ thuộc hai nguồn gốc chính là quan của vua Gia Long và các cựu th",
+          "metadata": {
+            "title": "Nhà Nguyễn"
+          }
+        },
+        {
+          "text": "xanh Thanh Hóa, ở trước và sau mỗi hệ thống có 9 cấp bậc. Hai bên thành bậc cấp đắp hình rồng ở giữa là giới hạn lối đi chỉ dành riêng cho vua.\nKiến trúc của Hiển Lâm Các được chia làm 3 phần rõ rệt. Tầng 1 có tất cả 5 gian, kiến trúc của tầng 1 được xem là sắc sảo với những bản điêu khắc đạt đến trình độ điêu khắc tinh xảọ Tại các cột, kèo của tầng 1, các bản điêu khắc có in hình rồng, hoa, lá có giá trị rất cao về mặt kiến trúc. Ở hàng cột 3 tính từ mặt trước, dựng một dãy đố bản, giữa mỗi gian trổ một cửa vòm. Các hệ thống kèo, liên ba, đố bản ở tầng này đều chạm nổi các mô típ hình rồng cá",
+          "metadata": {
+            "title": "Hoàng thành Huế"
+          }
+        },
+        {
+          "text": "ải Định cho xây vào năm 1921-1923 cùng thời gian với xây lăng để làm nơi sinh hoạt của vua trong hoàng cung. Sau này, vua Bảo Đại cho tu sửa lại điện, tân trang các tiện nghi Tây phương và cùng hoàng hậu Nam Phương dọn về ở tại đây.\n\nĐiện Cần Chánh\nĐiện Cần Chánh trong Tử Cấm thành (Huế), được xây dựng năm Gia Long thứ 3 (1804), sau còn được tu bổ nhiều lần. Điện là nơi vua thiết triều, thường tiếp sứ bộ ngoại giao, tổ chức yến tiệc của hoàng gia và triều đình của triều Nguyễn, hiện nay đã trở thành phế tích do bị phá huỷ từ năm 1947.\n\nLầu Thái Bình\nLầu Thái Bình hay Thái Bình Lâu được vua Khả",
+          "metadata": {
+            "title": "Quần thể di tích Cố đô Huế"
+          }
+        },
+        {
+          "text": "nơi ở của Thất giai quý nhân, Bát giai mỹ nhân và Cửu giai tài nhân.\nViện Đoan Tường (端祥院)\nTuy nhiên, tra cứu trong sử nhà Nguyễn thì Lục viện không phải chỉ có 6 viện dành cho cung tần mỹ nữ mà tùy theo từng thời kỳ số lượng các viện không giống nhau. Dưới thời Gia Long, Lục viện chỉ có viện Thuận Huy và điện Trinh Minh (xây năm 1810 dành cho các bà Nhất, Nhị giai phi), thời Minh Mạng có 6 viện, đến đầu thời Thiệu Trị sau khi xây thêm hai viện Đoan Thuận, Đoan Hòa (1843) thời điểm này Lục viện đã lên đến 11 viện (Thuận Huy viện, Tần Trang viện, Lý Thuận viện, Đoan Huy viện, Đoan Trang viện, Đ",
+          "metadata": {
+            "title": "Hoàng thành Huế"
+          }
+        },
+        {
+          "text": "nội vụ đóng, không ưa dùng trang sức, cũng không cho các bà cung phi đeo đồ nữ trang, chỉ cốt lấy sạch sẽ làm đẹp. Ông thường dậy sớm thiết triều từ 6 giờ sáng, chăm chỉ phê duyệt tấu chương, là một vị vua cần cù chăm chỉ.\nNhưng Tự Đức cai trị đúng vào một thời đại khó khăn. Thời Gia Long diễn ra nhiều cuộc nổi dậy của người dân, nhà vua lại thi hành chính sách bế quan tỏa cảng, ngăn cấm ngoại thương khiến kinh tế trì trệ, đến thời Minh Mạng thì lại xảy ra nhiều cuộc chiến tranh với láng giềng khiến quốc khố cạn kiệt. Hậu quả từ các đời vua trước tích tụ lại, đến thời Tự Đức thì bùng phát. Tro",
+          "metadata": {
+            "title": "Tự Đức"
+          }
+        }
+      ],
+      "contexts": [
+        "được gì nhiều trong thực tế. Nhiều người học chỉ để đi thi, mong được làm quan. Trần Trọng Kim cho rằng:\n\nThời vua Minh Mạng, ông muốn canh tân việc học hành thi cử nhưng lại không biết tiến hành ra sao bởi triều thần của ông phần nhiều chỉ là những hủ nho lạc hậu, không giúp đỡ được nhà vua một kế hoạch nào cho quốc phú dân cường, ông nói rằng:\n\nVăn học\nVăn học nhà Nguyễn có thể chia làm các thời kỳ như sau: thời Nguyễn sơ, thời kỳ nhà Nguyễn còn độc lập và thời kỳ nhà Nguyễn thuộc Pháp. Thời Nguyễn sơ là thời kỳ của các nhà thơ thuộc hai nguồn gốc chính là quan của vua Gia Long và các cựu th",
+        "xanh Thanh Hóa, ở trước và sau mỗi hệ thống có 9 cấp bậc. Hai bên thành bậc cấp đắp hình rồng ở giữa là giới hạn lối đi chỉ dành riêng cho vua.\nKiến trúc của Hiển Lâm Các được chia làm 3 phần rõ rệt. Tầng 1 có tất cả 5 gian, kiến trúc của tầng 1 được xem là sắc sảo với những bản điêu khắc đạt đến trình độ điêu khắc tinh xảọ Tại các cột, kèo của tầng 1, các bản điêu khắc có in hình rồng, hoa, lá có giá trị rất cao về mặt kiến trúc. Ở hàng cột 3 tính từ mặt trước, dựng một dãy đố bản, giữa mỗi gian trổ một cửa vòm. Các hệ thống kèo, liên ba, đố bản ở tầng này đều chạm nổi các mô típ hình rồng cá",
+        "ải Định cho xây vào năm 1921-1923 cùng thời gian với xây lăng để làm nơi sinh hoạt của vua trong hoàng cung. Sau này, vua Bảo Đại cho tu sửa lại điện, tân trang các tiện nghi Tây phương và cùng hoàng hậu Nam Phương dọn về ở tại đây.\n\nĐiện Cần Chánh\nĐiện Cần Chánh trong Tử Cấm thành (Huế), được xây dựng năm Gia Long thứ 3 (1804), sau còn được tu bổ nhiều lần. Điện là nơi vua thiết triều, thường tiếp sứ bộ ngoại giao, tổ chức yến tiệc của hoàng gia và triều đình của triều Nguyễn, hiện nay đã trở thành phế tích do bị phá huỷ từ năm 1947.\n\nLầu Thái Bình\nLầu Thái Bình hay Thái Bình Lâu được vua Khả",
+        "nơi ở của Thất giai quý nhân, Bát giai mỹ nhân và Cửu giai tài nhân.\nViện Đoan Tường (端祥院)\nTuy nhiên, tra cứu trong sử nhà Nguyễn thì Lục viện không phải chỉ có 6 viện dành cho cung tần mỹ nữ mà tùy theo từng thời kỳ số lượng các viện không giống nhau. Dưới thời Gia Long, Lục viện chỉ có viện Thuận Huy và điện Trinh Minh (xây năm 1810 dành cho các bà Nhất, Nhị giai phi), thời Minh Mạng có 6 viện, đến đầu thời Thiệu Trị sau khi xây thêm hai viện Đoan Thuận, Đoan Hòa (1843) thời điểm này Lục viện đã lên đến 11 viện (Thuận Huy viện, Tần Trang viện, Lý Thuận viện, Đoan Huy viện, Đoan Trang viện, Đ",
+        "nội vụ đóng, không ưa dùng trang sức, cũng không cho các bà cung phi đeo đồ nữ trang, chỉ cốt lấy sạch sẽ làm đẹp. Ông thường dậy sớm thiết triều từ 6 giờ sáng, chăm chỉ phê duyệt tấu chương, là một vị vua cần cù chăm chỉ.\nNhưng Tự Đức cai trị đúng vào một thời đại khó khăn. Thời Gia Long diễn ra nhiều cuộc nổi dậy của người dân, nhà vua lại thi hành chính sách bế quan tỏa cảng, ngăn cấm ngoại thương khiến kinh tế trì trệ, đến thời Minh Mạng thì lại xảy ra nhiều cuộc chiến tranh với láng giềng khiến quốc khố cạn kiệt. Hậu quả từ các đời vua trước tích tụ lại, đến thời Tự Đức thì bùng phát. Tro"
+      ],
+      "timing_breakdown": {
+        "llm_seconds": 3.24287399998866
+      }
+    },
+    {
+      "id": "Q012",
+      "category": "fact_retrieval",
+      "question": "Trong giai đoạn 1861–1871, Linh mục Trương Bá Cần đã tập hợp được bao nhiêu bản điều trần của Nguyễn Trường Tộ gửi lên vua Tự Đức và triều đình Huế?",
+      "ground_truth": "Linh mục Trương Bá Cần đã tập hợp được 58 bản điều trần của Nguyễn Trường Tộ và công bố trong tập 'Nguyễn Trường Tộ – con người và di thảo'.",
+      "source_titles": [
+        "Nguyễn Trường Tộ"
+      ],
+      "evidences": [
+        "Trong vòng 10 năm (1861 – 1871), Nguyễn Trường Tộ liên tục gửi đến vua Tự Đức và triều đình Huế rất nhiều bản điều trần. Riêng Linh mục Trương Bá Cần đã tập hợp được 58 bản và công bố trong tập Nguyễn Trường Tộ – con người và di thảo."
+      ],
+      "answer": "Dựa vào tài liệu được cung cấp, không có thông tin nào đề cập đến Linh mục Trương Bá Cần hoặc số lượng bản điều trần của Nguyễn Trường Tộ trong giai đoạn 1861–1871. Tài liệu không đề cập đến thông tin này.",
+      "finish_reason": "stop",
+      "token_usage": {
+        "prompt_tokens": 1253,
+        "completion_tokens": 60,
+        "total_tokens": 1313,
+        "source": "openai_usage"
+      },
+      "model_name": "gemini-2.5-flash",
+      "status": "ok",
+      "retrieved_chunks": [
+        {
+          "text": "là Gia Định thành thông chí của Trịnh Hoài Đức, Nghệ An ký của Bùi Dương Lịch\nThể loại Gia phả thì có Mạc Thị Gia phả của Vũ Thế Dinh.\nNgoài ra còn có các tác phẩm soạn theo kiểu quy cách nhiều vấn đề khác nhau của lịch sử, nổi bật của thể loại này là bộ Lịch triều Hiến chương loại chí của Phan Huy Chú.\nNăm 1942, Giám đốc Nhà lưu trữ Đông Dương Paul Boudet cho biết rằng các tài liệu trước thế kỷ XIX (thời Nguyễn) chỉ còn lưu lại được khoảng 20 bản. Từ triều vua Minh Mạng, công tác lưu trữ mới được quan tâm. Cũng năm 1942, số lượng địa bạ ở Tàng thư lâu giữ được có tới 12.000 quyển.\n\nĐịa lý và ",
+          "metadata": {
+            "title": "Nhà Nguyễn"
+          }
+        },
+        {
+          "text": "thờ ông.\n\nSách tham khảo chính\nPhạm Văn Sơn, Việt sử tân biên (quyển 5, tập trung). Tác giả tự xuất bản, Sài Gòn, 1963.\nHoàng Văn Lân-Ngô Thị Chính, Lịch sử Việt Nam [1858-cuối XIX], quyển 3, tập 1, phần 1. Nhà xuất bản Giáo dục, 1979.\nLê Tượng-Vũ Kim Biên, Lịch sử Vĩnh Phú. Ty Văn hóa và Thông tin Vĩnh Phú xuất bản, 1980.\nNguyễn Q. Thắng-Nguyễn Bá Thế, Từ điển nhân vật lịch sử Việt Nam. Nhà xuất bản Khoa học-Xã hội, 1992.\nNguyễn Huệ Chi, mục từ Nguyễn Quang Bích in trong Từ điển văn học (bộ mới). Nhà xuất bản Thế giới, 2004.",
+          "metadata": {
+            "title": "Nguyễn Quang Bích"
+          }
+        },
+        {
+          "text": "ột di ngư văn thảo (của Mạc Thiên Tứ).\nTháng 9 năm Tân Tỵ (1821), nhà vua ngự giá ra Bắc, ông được đi theo. Khi về, ông dâng lên vua hai quyển là Lịch đại kỷ nguyên và Khang tế lục\nNăm 1822, ông được cử làm Giám khảo kỳ thi ân khoa.\nNăm 1823, thấy mình già yếu, ông dâng sớ xin từ quan. Vua Minh Mạng sai đại thần Phạm Đăng Hưng đến thăm và lưu ở lại, ông đành phải xin về nghỉ dưỡng 3 tháng. Mãn hạn nghỉ phép, ông trở ra Huế, nhà vua ban cho ông 2.000 quan tiền và vật liệu để ông làm nhà ở phía cửa Đông ngoài thành.\nTháng 2 năm Tân Tỵ (1825), Trịnh Hoài Đức mất vì bệnh tại Huế, thọ 61 tuổi. Vua ",
+          "metadata": {
+            "title": "Trịnh Hoài Đức"
+          }
+        },
+        {
+          "text": "được gì nhiều trong thực tế. Nhiều người học chỉ để đi thi, mong được làm quan. Trần Trọng Kim cho rằng:\n\nThời vua Minh Mạng, ông muốn canh tân việc học hành thi cử nhưng lại không biết tiến hành ra sao bởi triều thần của ông phần nhiều chỉ là những hủ nho lạc hậu, không giúp đỡ được nhà vua một kế hoạch nào cho quốc phú dân cường, ông nói rằng:\n\nVăn học\nVăn học nhà Nguyễn có thể chia làm các thời kỳ như sau: thời Nguyễn sơ, thời kỳ nhà Nguyễn còn độc lập và thời kỳ nhà Nguyễn thuộc Pháp. Thời Nguyễn sơ là thời kỳ của các nhà thơ thuộc hai nguồn gốc chính là quan của vua Gia Long và các cựu th",
+          "metadata": {
+            "title": "Nhà Nguyễn"
+          }
+        },
+        {
+          "text": "Dục Đức (chữ Hán: 阮恭宗 23 tháng 2 năm 1852 – 6 tháng 10 năm 1883), húy là Nguyễn Phúc Ưng Ái, sau đổi thành Nguyễn Phúc Ưng Chân (阮福膺禛), là vị hoàng đế thứ năm của triều đại nhà Nguyễn. Ông lên ngôi vua ngày 19 tháng 7 năm 1883 nhưng tại vị chỉ được ba ngày, ngắn nhất trong số 13 vị hoàng đế của triều Nguyễn, được vua Thành Thái truy tôn miếu hiệu là Cung Tông (恭宗), thụy hiệu là Huệ Hoàng đế (惠皇帝). Dục Đức là tên gọi khi ông còn ở Dục Đức Đường.\n\nThân thế và cuộc sống ban đầu\nDục Đức sinh ngày 23 tháng 2 năm 1852 tại Huế. Có nguồn ghi ông sinh 4 tháng 1 năm Quý Sửu (tức 11 tháng 2 năm 1853). Ôn",
+          "metadata": {
+            "title": "Dục Đức"
+          }
+        }
+      ],
+      "contexts": [
+        "là Gia Định thành thông chí của Trịnh Hoài Đức, Nghệ An ký của Bùi Dương Lịch\nThể loại Gia phả thì có Mạc Thị Gia phả của Vũ Thế Dinh.\nNgoài ra còn có các tác phẩm soạn theo kiểu quy cách nhiều vấn đề khác nhau của lịch sử, nổi bật của thể loại này là bộ Lịch triều Hiến chương loại chí của Phan Huy Chú.\nNăm 1942, Giám đốc Nhà lưu trữ Đông Dương Paul Boudet cho biết rằng các tài liệu trước thế kỷ XIX (thời Nguyễn) chỉ còn lưu lại được khoảng 20 bản. Từ triều vua Minh Mạng, công tác lưu trữ mới được quan tâm. Cũng năm 1942, số lượng địa bạ ở Tàng thư lâu giữ được có tới 12.000 quyển.\n\nĐịa lý và ",
+        "thờ ông.\n\nSách tham khảo chính\nPhạm Văn Sơn, Việt sử tân biên (quyển 5, tập trung). Tác giả tự xuất bản, Sài Gòn, 1963.\nHoàng Văn Lân-Ngô Thị Chính, Lịch sử Việt Nam [1858-cuối XIX], quyển 3, tập 1, phần 1. Nhà xuất bản Giáo dục, 1979.\nLê Tượng-Vũ Kim Biên, Lịch sử Vĩnh Phú. Ty Văn hóa và Thông tin Vĩnh Phú xuất bản, 1980.\nNguyễn Q. Thắng-Nguyễn Bá Thế, Từ điển nhân vật lịch sử Việt Nam. Nhà xuất bản Khoa học-Xã hội, 1992.\nNguyễn Huệ Chi, mục từ Nguyễn Quang Bích in trong Từ điển văn học (bộ mới). Nhà xuất bản Thế giới, 2004.",
+        "ột di ngư văn thảo (của Mạc Thiên Tứ).\nTháng 9 năm Tân Tỵ (1821), nhà vua ngự giá ra Bắc, ông được đi theo. Khi về, ông dâng lên vua hai quyển là Lịch đại kỷ nguyên và Khang tế lục\nNăm 1822, ông được cử làm Giám khảo kỳ thi ân khoa.\nNăm 1823, thấy mình già yếu, ông dâng sớ xin từ quan. Vua Minh Mạng sai đại thần Phạm Đăng Hưng đến thăm và lưu ở lại, ông đành phải xin về nghỉ dưỡng 3 tháng. Mãn hạn nghỉ phép, ông trở ra Huế, nhà vua ban cho ông 2.000 quan tiền và vật liệu để ông làm nhà ở phía cửa Đông ngoài thành.\nTháng 2 năm Tân Tỵ (1825), Trịnh Hoài Đức mất vì bệnh tại Huế, thọ 61 tuổi. Vua ",
+        "được gì nhiều trong thực tế. Nhiều người học chỉ để đi thi, mong được làm quan. Trần Trọng Kim cho rằng:\n\nThời vua Minh Mạng, ông muốn canh tân việc học hành thi cử nhưng lại không biết tiến hành ra sao bởi triều thần của ông phần nhiều chỉ là những hủ nho lạc hậu, không giúp đỡ được nhà vua một kế hoạch nào cho quốc phú dân cường, ông nói rằng:\n\nVăn học\nVăn học nhà Nguyễn có thể chia làm các thời kỳ như sau: thời Nguyễn sơ, thời kỳ nhà Nguyễn còn độc lập và thời kỳ nhà Nguyễn thuộc Pháp. Thời Nguyễn sơ là thời kỳ của các nhà thơ thuộc hai nguồn gốc chính là quan của vua Gia Long và các cựu th",
+        "Dục Đức (chữ Hán: 阮恭宗 23 tháng 2 năm 1852 – 6 tháng 10 năm 1883), húy là Nguyễn Phúc Ưng Ái, sau đổi thành Nguyễn Phúc Ưng Chân (阮福膺禛), là vị hoàng đế thứ năm của triều đại nhà Nguyễn. Ông lên ngôi vua ngày 19 tháng 7 năm 1883 nhưng tại vị chỉ được ba ngày, ngắn nhất trong số 13 vị hoàng đế của triều Nguyễn, được vua Thành Thái truy tôn miếu hiệu là Cung Tông (恭宗), thụy hiệu là Huệ Hoàng đế (惠皇帝). Dục Đức là tên gọi khi ông còn ở Dục Đức Đường.\n\nThân thế và cuộc sống ban đầu\nDục Đức sinh ngày 23 tháng 2 năm 1852 tại Huế. Có nguồn ghi ông sinh 4 tháng 1 năm Quý Sửu (tức 11 tháng 2 năm 1853). Ôn"
+      ],
+      "timing_breakdown": {
+        "llm_seconds": 0.7446388000389561
+      }
+    },
+    {
+      "id": "Q013",
+      "category": "complex_reasoning",
+      "question": "Cuộc nổi dậy của Lê Văn Khôi ở thành Phiên An năm 1833 bắt nguồn trực tiếp từ vụ án liên quan đến vị đại thần nào và đã dẫn đến hai thay đổi lớn nào đối với thành trì Gia Định cũng như mộ phần của vị đại thần đó dưới các triều vua Minh Mạng và Thiệu Trị?",
+      "ground_truth": "Cuộc nổi dậy bắt nguồn từ việc Bạch Xuân Nguyên đến Phiên An truy xét việc riêng của Tả quân Lê Văn Duyệt và trị tội bọn tôi tớ của ông, khiến con nuôi ông là Lê Văn Khôi nổi dậy. Sau khi dẹp xong, vua Minh Mạng phá hủy Thành Bát Quái (Phiên An) xây Thành Gia Định nhỏ hơn, đồng thời nghị án Lê Văn Duyệt, tước sắc phong, san bằng và xiềng xích mồ mả ông; từ đời Thiệu Trị người thân bị liên lụy được giảm tha, và đến đời Tự Đức án cũ được xóa bỏ và truy phục chức hàm.",
+      "source_titles": [
+        "Lê Văn Duyệt",
+        "Cuộc nổi dậy Lê Văn Khôi"
+      ],
+      "evidences": [
+        "Sau khi Lê Văn Duyệt mất, Minh Mạng giải thể Gia Định thành và chia địa bàn này thành sáu tỉnh. Năm 1833, người con nuôi Lê Văn Khôi nổi dậy chống triều đình. Sau khi cuộc nổi dậy bị dập tắt năm 1835, triều đình truy xét, nghị án Lê Văn Duyệt và san bằng mộ ông. Từ thời Thiệu Trị, những người thân bị liên lụy bắt đầu được giảm tha; dưới triều Tự Đức, án cũ của ông được xóa bỏ, con cháu được sửa mộ và nối việc thờ tự.",
+        "Theo sách Việt Nam sử lược của Trần Trọng Kim, thì: vốn là người tham lam, tàn ác; nên khi đến làm bố chính ở Phiên An, Bạch Xuân Nguyên nói rằng phụng mật chỉ truy xét việc riêng của Lê Văn Duyệt, rồi đòi hỏi chứng cớ, trị tội bọn tôi tớ của ông Duyệt ngày trước.",
+        "Cuộc nổi dậy này đã khiến vua Minh Mạng phá hủy tòa thành kiên cố cũ là Thành Bát Quái và cho xây tòa thành nhỏ hơn, ít kiên cố hơn là Thành Gia Định (hay Phượng Thành, Phụng Thành)."
+      ],
+      "answer": "Dựa trên ngữ cảnh được cung cấp, tài liệu không đề cập đến chi tiết về cuộc nổi dậy của Lê Văn Khôi ở thành Phiên An năm 1833 bắt nguồn từ vụ án của vị đại thần nào, cũng như không đề cập đến hai thay đổi lớn đối với thành trì Gia Định và mộ phần của vị đại thần đó dưới các triều vua Minh Mạng và Thiệu Trị (tài liệu chỉ nhắc ngắn gọn về việc vua Minh Mạng phá hủy Thành Bát Quái và xây Thành Gia Định do cuộc nổi dậy này). Do đó, tôi xin phép không trả lời chi tiết theo câu hỏi vì thông tin nằm ngoài ngữ cảnh.",
+      "finish_reason": "stop",
+      "token_usage": {
+        "prompt_tokens": 1121,
+        "completion_tokens": 139,
+        "total_tokens": 1260,
+        "source": "openai_usage"
+      },
+      "model_name": "gemini-2.5-flash",
+      "status": "ok",
+      "retrieved_chunks": [
+        {
+          "text": "ăng chức Điện tiền tướng quân, Hiệp biện Đại học sỹ, tước Vệ Chính bá. Nhưng do phản đối Hiệp ước Harmand, ông đã bị Hiệp Hoà đổi sang làm thượng thư bộ Lễ rồi thượng thư bộ Lại. Do không chấp nhận chủ trương đầu hàng người Pháp của vua Hiệp Hòa, ông đã cùng các đại thần tiếp tục phế bỏ và bức tử vua Hiệp Hòa vào cuối tháng 11 năm đó, rồi lập người con nuôi khác của vua Tự Đức là Kiến Phúc lên ngôi. Ông giữ lại chức thượng thư bộ Binh.\nVua Kiến Phúc lên ngôi ngày 2/12/1883, tạo điều kiện cho phái chủ chiến do Tôn Thất Thuyết đứng đầu củng cố thế lực, tăng cường lực lượng quân sự ở các tỉnh và ",
+          "metadata": {
+            "title": "Tôn Thất Thuyết"
+          }
+        },
+        {
+          "text": "là Gia Định thành thông chí của Trịnh Hoài Đức, Nghệ An ký của Bùi Dương Lịch\nThể loại Gia phả thì có Mạc Thị Gia phả của Vũ Thế Dinh.\nNgoài ra còn có các tác phẩm soạn theo kiểu quy cách nhiều vấn đề khác nhau của lịch sử, nổi bật của thể loại này là bộ Lịch triều Hiến chương loại chí của Phan Huy Chú.\nNăm 1942, Giám đốc Nhà lưu trữ Đông Dương Paul Boudet cho biết rằng các tài liệu trước thế kỷ XIX (thời Nguyễn) chỉ còn lưu lại được khoảng 20 bản. Từ triều vua Minh Mạng, công tác lưu trữ mới được quan tâm. Cũng năm 1942, số lượng địa bạ ở Tàng thư lâu giữ được có tới 12.000 quyển.\n\nĐịa lý và ",
+          "metadata": {
+            "title": "Nhà Nguyễn"
+          }
+        },
+        {
+          "text": "nội vụ đóng, không ưa dùng trang sức, cũng không cho các bà cung phi đeo đồ nữ trang, chỉ cốt lấy sạch sẽ làm đẹp. Ông thường dậy sớm thiết triều từ 6 giờ sáng, chăm chỉ phê duyệt tấu chương, là một vị vua cần cù chăm chỉ.\nNhưng Tự Đức cai trị đúng vào một thời đại khó khăn. Thời Gia Long diễn ra nhiều cuộc nổi dậy của người dân, nhà vua lại thi hành chính sách bế quan tỏa cảng, ngăn cấm ngoại thương khiến kinh tế trì trệ, đến thời Minh Mạng thì lại xảy ra nhiều cuộc chiến tranh với láng giềng khiến quốc khố cạn kiệt. Hậu quả từ các đời vua trước tích tụ lại, đến thời Tự Đức thì bùng phát. Tro",
+          "metadata": {
+            "title": "Tự Đức"
+          }
+        },
+        {
+          "text": "ệ nhất Cộng hòa Pháp, giống nhau về tổ chức, về vũ khi và nhất là về ảnh hưởng của các nhà quân sự Pháp cuối thể kỷ XVIII\".\nSau chiến tranh, ông ban thưởng cho binh lính, lập đền thờ người tử trận, rồi tinh giản quân đội bằng cách cho những người lính già giải ngũ. Sau đó, ông đặt ra cách tuyển quân linh hoạt: khu vực từ Quảng Bình vào đến Bình Thuận thì cứ 3 nam tuyển 1 lính; từ Biên Hoà trở vào thì cứ 5 nam đinh tuyển lấy 1 lính; từ Hà Tĩnh trở ra đến 5 nội trấn ở Bắc thành thì cứ 7 nam đinh tuyển lấy 1 lính. Còn 6 ngoại trấn là Tuyên Quang, Hưng Hoá, Cao Bằng, Lạng Sơn, Thái Nguyên, Quảng Y",
+          "metadata": {
+            "title": "Gia Long"
+          }
+        },
+        {
+          "text": "ị án mới được dỡ bỏ.\nCuộc nổi dậy này đã khiến vua Minh Mạng phá hủy tòa thành kiên cố cũ là Thành Bát Quái và cho xây tòa thành nhỏ hơn, ít kiên cố hơn là Thành Gia Định (hay Phượng Thành, Phụng Thành).\n\nXem thêm Lăng Ông Bà Chiểu\n\nNhận xét\nVà hiện nay các sử gia vẫn còn tranh cãi về nguyên nhân chính của cuộc khởi nghĩa này là do việc triều đình làm nhục Lê Văn Duyệt hay tình trạng quan chức địa phương mất quyền lực...",
+          "metadata": {
+            "title": "Cuộc nổi dậy Lê Văn Khôi"
+          }
+        }
+      ],
+      "contexts": [
+        "ăng chức Điện tiền tướng quân, Hiệp biện Đại học sỹ, tước Vệ Chính bá. Nhưng do phản đối Hiệp ước Harmand, ông đã bị Hiệp Hoà đổi sang làm thượng thư bộ Lễ rồi thượng thư bộ Lại. Do không chấp nhận chủ trương đầu hàng người Pháp của vua Hiệp Hòa, ông đã cùng các đại thần tiếp tục phế bỏ và bức tử vua Hiệp Hòa vào cuối tháng 11 năm đó, rồi lập người con nuôi khác của vua Tự Đức là Kiến Phúc lên ngôi. Ông giữ lại chức thượng thư bộ Binh.\nVua Kiến Phúc lên ngôi ngày 2/12/1883, tạo điều kiện cho phái chủ chiến do Tôn Thất Thuyết đứng đầu củng cố thế lực, tăng cường lực lượng quân sự ở các tỉnh và ",
+        "là Gia Định thành thông chí của Trịnh Hoài Đức, Nghệ An ký của Bùi Dương Lịch\nThể loại Gia phả thì có Mạc Thị Gia phả của Vũ Thế Dinh.\nNgoài ra còn có các tác phẩm soạn theo kiểu quy cách nhiều vấn đề khác nhau của lịch sử, nổi bật của thể loại này là bộ Lịch triều Hiến chương loại chí của Phan Huy Chú.\nNăm 1942, Giám đốc Nhà lưu trữ Đông Dương Paul Boudet cho biết rằng các tài liệu trước thế kỷ XIX (thời Nguyễn) chỉ còn lưu lại được khoảng 20 bản. Từ triều vua Minh Mạng, công tác lưu trữ mới được quan tâm. Cũng năm 1942, số lượng địa bạ ở Tàng thư lâu giữ được có tới 12.000 quyển.\n\nĐịa lý và ",
+        "nội vụ đóng, không ưa dùng trang sức, cũng không cho các bà cung phi đeo đồ nữ trang, chỉ cốt lấy sạch sẽ làm đẹp. Ông thường dậy sớm thiết triều từ 6 giờ sáng, chăm chỉ phê duyệt tấu chương, là một vị vua cần cù chăm chỉ.\nNhưng Tự Đức cai trị đúng vào một thời đại khó khăn. Thời Gia Long diễn ra nhiều cuộc nổi dậy của người dân, nhà vua lại thi hành chính sách bế quan tỏa cảng, ngăn cấm ngoại thương khiến kinh tế trì trệ, đến thời Minh Mạng thì lại xảy ra nhiều cuộc chiến tranh với láng giềng khiến quốc khố cạn kiệt. Hậu quả từ các đời vua trước tích tụ lại, đến thời Tự Đức thì bùng phát. Tro",
+        "ệ nhất Cộng hòa Pháp, giống nhau về tổ chức, về vũ khi và nhất là về ảnh hưởng của các nhà quân sự Pháp cuối thể kỷ XVIII\".\nSau chiến tranh, ông ban thưởng cho binh lính, lập đền thờ người tử trận, rồi tinh giản quân đội bằng cách cho những người lính già giải ngũ. Sau đó, ông đặt ra cách tuyển quân linh hoạt: khu vực từ Quảng Bình vào đến Bình Thuận thì cứ 3 nam tuyển 1 lính; từ Biên Hoà trở vào thì cứ 5 nam đinh tuyển lấy 1 lính; từ Hà Tĩnh trở ra đến 5 nội trấn ở Bắc thành thì cứ 7 nam đinh tuyển lấy 1 lính. Còn 6 ngoại trấn là Tuyên Quang, Hưng Hoá, Cao Bằng, Lạng Sơn, Thái Nguyên, Quảng Y",
+        "ị án mới được dỡ bỏ.\nCuộc nổi dậy này đã khiến vua Minh Mạng phá hủy tòa thành kiên cố cũ là Thành Bát Quái và cho xây tòa thành nhỏ hơn, ít kiên cố hơn là Thành Gia Định (hay Phượng Thành, Phụng Thành).\n\nXem thêm Lăng Ông Bà Chiểu\n\nNhận xét\nVà hiện nay các sử gia vẫn còn tranh cãi về nguyên nhân chính của cuộc khởi nghĩa này là do việc triều đình làm nhục Lê Văn Duyệt hay tình trạng quan chức địa phương mất quyền lực..."
+      ],
+      "timing_breakdown": {
+        "llm_seconds": 0.9566378999734297
+      }
+    },
+    {
+      "id": "Q014",
+      "category": "complex_reasoning",
+      "question": "Khi ký Hòa ước Nhâm Tuất năm 1862, triều đình Huế đã cử ai làm Chánh sứ ký kết, người đó sau này đã nỗ lực chuộc lại 3 tỉnh miền Đông bằng dự thảo hòa ước nào và cuối cùng kết cục cuộc đời ông ra sao khi mất nốt 3 tỉnh miền Tây?",
+      "ground_truth": "Triều đình cử Phan Thanh Giản làm Chánh sứ ký Hòa ước Nhâm Tuất 1862; sau đó ông dẫn sứ bộ sang Pháp năm 1863 và đàm phán ký dự thảo Hòa ước Aubaret năm 1864 để chuộc lại 3 tỉnh nhưng bị chính phủ Pháp hủy bỏ. Đến năm 1867, khi để mất 3 tỉnh miền Tây, Phan Thanh Giản tuyệt thực và uống thuốc độc qua đời tại Vĩnh Long.",
+      "source_titles": [
+        "Phan Thanh Giản",
+        "Hòa ước Nhâm Tuất (1862)"
+      ],
+      "evidences": [
+        "Ông giữ nhiều chức vụ quan trọng, và là đại diện triều đình ký Hoà ước Nhâm Tuất 1862, trong đó triều Nguyễn nhượng ba tỉnh miền Đông Nam Kỳ cho Pháp. Việc mất ba tỉnh miền Tây năm 1867 dẫn đến việc ông tuyệt thực và qua đời.",
+        "Dự thảo Hòa ước Aubaret đã được ký kết giữa Aubaret và Phan Thanh Giản. Theo bản dự thảo này, Pháp trả lại cho Đại Nam 3 tỉnh đã cắt nhượng trước đó là Biên Hoà, Gia Định và Định Tường, bù lại, Nhà Nguyễn để Pháp bảo hộ 6 tỉnh Nam Kỳ, bồi thường chiến phí 80 triệu franc... Sau khi dự thảo của hoà ước được ký 5 ngày thì Aubaret nhận được thư từ Paris, yêu cầu ông huỷ bảng hoà ước mới kỳ."
+      ],
+      "answer": "Dựa trên các tài liệu được cung cấp, khi ký Hòa ước Nhâm Tuất năm 1862, triều đình Huế đã cử **Phan Thanh Giản** làm chánh sứ ký kết (*Bài viết: Hòa ước Nhâm Tuất (1862)*). \n\nTuy nhiên, tài liệu **không** đề cập đến thông tin về việc ông đã nỗ lực chuộc lại 3 tỉnh miền Đông bằng dự thảo hòa ước nào, cũng như kết cục cuộc đời ông ra sao khi mất nốt 3 tỉnh miền Tây. Vì vậy, tôi không thể cung cấp phần thông tin này theo đúng quy tắc chỉ sử dụng thông tin từ ngữ cảnh.",
+      "finish_reason": "stop",
+      "token_usage": {
+        "prompt_tokens": 1183,
+        "completion_tokens": 142,
+        "total_tokens": 1325,
+        "source": "openai_usage"
+      },
+      "model_name": "gemini-2.5-flash",
+      "status": "ok",
+      "retrieved_chunks": [
+        {
+          "text": "thiếu lương thực trầm trọng bởi thóc gạo ở Nam Kỳ bị phong tỏa và cuộc nổi dậy của Lê Duy Phụng nổ ra khắp các tỉnh miền Đông Bắc Kỳ. Do đó mà Hòa ước Nhâm Tuất được ký ngày 5 tháng 6 năm 1862 tại Gia Định và vì nhiều lý do mà Hòa ước này đã bị phản đối quyết liệt ở cả Pháp lẫn Đại Nam.\nVua Tự Đức hy vọng bằng thiện chí của mình sẽ có thể đi tới sửa đổi các điều khoản của Hòa ước và chỉ 5 tháng sau đó, triều đình bắt đầu yêu cầu sửa đổi nhưng sau khi các cuộc nổi dậy ở Nam Kỳ do họ ngầm tổ chức bị Pháp dập tắt cũng như quân nổi loạn của Lê Duy Phụng hoành hành dữ dội trên đất Bắc thì các yêu c",
+          "metadata": {
+            "title": "Chiến tranh Pháp – Đại Nam"
+          }
+        },
+        {
+          "text": "Chiến dịch Nam Kỳ là chiến dịch Pháp giành quyền bảo hộ toàn bộ miền Nam Kỳ, nhà Nguyễn bắt đầu từ năm 1858. Pháp phát động cuộc chiến tranh đầu tiên tại bán đảo Sơn Trà, Đà Nẵng đến ngày 5 tháng 6 năm 1862, nhà Nguyễn cắt đất cầu hòa ký hiệp ước với Pháp về việc công nhận nền bảo hộ của Pháp tại Nam Kỳ và không tiếp tục xâm phạm lãnh thổ nhà Nguyễn tại Trung Kỳ và Bắc Kỳ tại Hòa ước Nhâm Tuất (1862). Nhưng không lâu sau đó, Pháp trở mặt, lịch sử chuyển sang giai đoạn mới không còn trong Nam Kỳ.\n\nBối cảnh\nTrong cuộc chiến chống lại triều đình Tây Sơn, Nguyễn Ánh giành được nhiều sự giúp đỡ của",
+          "metadata": {
+            "title": "Chiến dịch Nam Kỳ"
+          }
+        },
+        {
+          "text": "Vĩnh Ký và Aubaret làm thông ngôn, sau đó đại diện cho triều đình Tự Đức ký kết hiệp ước hòa bình và hữu nghị Hòa ước Nhâm Tuất ngày 5 tháng 6 năm 1862 tại Sài Gòn.\nHiệp ước gồm 12 khoản, theo đó: 3 tỉnh Biên Hòa, Gia Định, Định Tường và đảo Côn Lôn (Côn Đảo) phải nhượng cho Pháp (khoản 3 Hiệp ước); triều đình phải trả cho Pháp và Tây Ban Nha một khoản bồi thường chiến phí là 4 triệu piastre trong 10 năm, mỗi năm 400.000 đồng (quy ra bạc là 288 nghìn lạng - khoản 8 Hiệp ước); đổi lại, người Pháp sẽ trả lại tỉnh Vĩnh Long cho triều đình Huế, nhưng kèm theo điều kiện là triều đình phải có biện p",
+          "metadata": {
+            "title": "Phan Thanh Giản"
+          }
+        },
+        {
+          "text": "quân Thanh phải rút ngay khỏi Bắc Kỳ và phải đòi thường thiệt hại cho Pháp 250 triệu francs (khoản tiền này sau cứ giảm dần đi). Nhưng mặc dù tình hình giao thiệp giữa Pháp và Thanh rất căng thẳng, nhưng cả đôi bên đều muốn dùng con đường thương thuyết để tránh một cuộc chiến tranh lớn. Nhưng trước những yêu sách quá đáng của Pháp, triều đình Bắc Kinh không thể nào nhượng bộ được nữa, cuối cùng, cuộc chiến tranh Pháp-Thanh cũng đã nổ ra (tháng 8 năm 1884).\nSau trận Bắc Lệ, Trung tướng Millot bị triệu hồi, Thiếu tướng Brière de l'Isle lên thay thế, để tiếp tục công việc đánh dẹp và bình định Bắ",
+          "metadata": {
+            "title": "Chiến tranh Pháp – Đại Nam"
+          }
+        },
+        {
+          "text": "Hòa ước Nhâm Tuất là hiệp ước bất bình đẳng đầu tiên giữa Đại Nam và Đế quốc Pháp, theo đó Nhà Nguyễn phải cắt nhượng lãnh thổ 3 tỉnh Nam Kỳ gồm Biên Hòa, Gia Định, và Định Tường cho Pháp.\nHiệp ước được ký ngày 5 tháng 6 năm 1862 tại Sài Gòn giữa đại diện triều Nguyễn (thời vua Tự Đức) là chánh sứ Phan Thanh Giản và phó sứ Lâm Duy Hiệp (hay Thiếp) với đại diện của Pháp là thiếu tướng Bonard và đại diện của Tây Ban Nha là đại tá Don Carlos.\nHiệp ước Nhâm Tuất (1862) gồm 12 điều, hai nội dung quan trọng và nặng nề nhất là triều đình Huế phải nhượng cho Pháp ba tỉnh miền Đông Nam kỳ và Côn Đảo vớ",
+          "metadata": {
+            "title": "Hòa ước Nhâm Tuất (1862)"
+          }
+        }
+      ],
+      "contexts": [
+        "thiếu lương thực trầm trọng bởi thóc gạo ở Nam Kỳ bị phong tỏa và cuộc nổi dậy của Lê Duy Phụng nổ ra khắp các tỉnh miền Đông Bắc Kỳ. Do đó mà Hòa ước Nhâm Tuất được ký ngày 5 tháng 6 năm 1862 tại Gia Định và vì nhiều lý do mà Hòa ước này đã bị phản đối quyết liệt ở cả Pháp lẫn Đại Nam.\nVua Tự Đức hy vọng bằng thiện chí của mình sẽ có thể đi tới sửa đổi các điều khoản của Hòa ước và chỉ 5 tháng sau đó, triều đình bắt đầu yêu cầu sửa đổi nhưng sau khi các cuộc nổi dậy ở Nam Kỳ do họ ngầm tổ chức bị Pháp dập tắt cũng như quân nổi loạn của Lê Duy Phụng hoành hành dữ dội trên đất Bắc thì các yêu c",
+        "Chiến dịch Nam Kỳ là chiến dịch Pháp giành quyền bảo hộ toàn bộ miền Nam Kỳ, nhà Nguyễn bắt đầu từ năm 1858. Pháp phát động cuộc chiến tranh đầu tiên tại bán đảo Sơn Trà, Đà Nẵng đến ngày 5 tháng 6 năm 1862, nhà Nguyễn cắt đất cầu hòa ký hiệp ước với Pháp về việc công nhận nền bảo hộ của Pháp tại Nam Kỳ và không tiếp tục xâm phạm lãnh thổ nhà Nguyễn tại Trung Kỳ và Bắc Kỳ tại Hòa ước Nhâm Tuất (1862). Nhưng không lâu sau đó, Pháp trở mặt, lịch sử chuyển sang giai đoạn mới không còn trong Nam Kỳ.\n\nBối cảnh\nTrong cuộc chiến chống lại triều đình Tây Sơn, Nguyễn Ánh giành được nhiều sự giúp đỡ của",
+        "Vĩnh Ký và Aubaret làm thông ngôn, sau đó đại diện cho triều đình Tự Đức ký kết hiệp ước hòa bình và hữu nghị Hòa ước Nhâm Tuất ngày 5 tháng 6 năm 1862 tại Sài Gòn.\nHiệp ước gồm 12 khoản, theo đó: 3 tỉnh Biên Hòa, Gia Định, Định Tường và đảo Côn Lôn (Côn Đảo) phải nhượng cho Pháp (khoản 3 Hiệp ước); triều đình phải trả cho Pháp và Tây Ban Nha một khoản bồi thường chiến phí là 4 triệu piastre trong 10 năm, mỗi năm 400.000 đồng (quy ra bạc là 288 nghìn lạng - khoản 8 Hiệp ước); đổi lại, người Pháp sẽ trả lại tỉnh Vĩnh Long cho triều đình Huế, nhưng kèm theo điều kiện là triều đình phải có biện p",
+        "quân Thanh phải rút ngay khỏi Bắc Kỳ và phải đòi thường thiệt hại cho Pháp 250 triệu francs (khoản tiền này sau cứ giảm dần đi). Nhưng mặc dù tình hình giao thiệp giữa Pháp và Thanh rất căng thẳng, nhưng cả đôi bên đều muốn dùng con đường thương thuyết để tránh một cuộc chiến tranh lớn. Nhưng trước những yêu sách quá đáng của Pháp, triều đình Bắc Kinh không thể nào nhượng bộ được nữa, cuối cùng, cuộc chiến tranh Pháp-Thanh cũng đã nổ ra (tháng 8 năm 1884).\nSau trận Bắc Lệ, Trung tướng Millot bị triệu hồi, Thiếu tướng Brière de l'Isle lên thay thế, để tiếp tục công việc đánh dẹp và bình định Bắ",
+        "Hòa ước Nhâm Tuất là hiệp ước bất bình đẳng đầu tiên giữa Đại Nam và Đế quốc Pháp, theo đó Nhà Nguyễn phải cắt nhượng lãnh thổ 3 tỉnh Nam Kỳ gồm Biên Hòa, Gia Định, và Định Tường cho Pháp.\nHiệp ước được ký ngày 5 tháng 6 năm 1862 tại Sài Gòn giữa đại diện triều Nguyễn (thời vua Tự Đức) là chánh sứ Phan Thanh Giản và phó sứ Lâm Duy Hiệp (hay Thiếp) với đại diện của Pháp là thiếu tướng Bonard và đại diện của Tây Ban Nha là đại tá Don Carlos.\nHiệp ước Nhâm Tuất (1862) gồm 12 điều, hai nội dung quan trọng và nặng nề nhất là triều đình Huế phải nhượng cho Pháp ba tỉnh miền Đông Nam kỳ và Côn Đảo vớ"
+      ],
+      "timing_breakdown": {
+        "llm_seconds": 1.1396015000063926
+      }
+    },
+    {
+      "id": "Q015",
+      "category": "complex_reasoning",
+      "question": "Cùng phản đối Hòa ước Nhâm Tuất năm 1862 nhưng phản ứng của võ quan Trương Định ở Nam Kỳ và sĩ tử Hoàng Diệu khi còn làm Tri huyện Hương Trà (qua vụ án Hồng Tập) có điểm gì liên quan đến tinh thần chống hòa nghị của triều đình?",
+      "ground_truth": "Ở Nam Kỳ, Trương Định bất chấp chiếu lệnh bãi binh do Phan Thanh Giản truyền vào, từ chối thư dụ hàng của Bonard và rút về Gò Công lập căn cứ kháng chiến, được tôn làm Bình Tây Đại Nguyên soái. Ở Huế, Hoàng Diệu khi chứng kiến hành quyết Hồng Tập (người bị xử chém vì tức giận hòa nghị) đã nghe lời trăn trối và sau đó tham gia vụ \"tẩy oan\" cho Hồng Tập.",
+      "source_titles": [
+        "Trương Định",
+        "Hoàng Diệu"
+      ],
+      "evidences": [
+        "Trên thực tế, ông đã từ chối thư dụ hàng của tướng Pháp là Bonard, bất chấp chiếu vua ra lệnh bãi binh do Phan Thanh Giản truyền vào và rút quân về Gò Công, xưng là Trung thiên tướng quân, và được nhân dân tôn là Bình Tây Đại Nguyên soái, lấy nơi này làm bản doanh, xây dựng các căn cứ địa kháng chiến.",
+        "Hoàng Diệu đến nhậm chức Tri huyện Hương Trà thay Tôn Thất Thanh bị đổi đi nơi khác, bấy giờ có mặt trong lúc hành quyết đã nghe Hồng Tập nói: \"Vì tức giận về hòa nghị mới bị tội, xin chớ ghép vào tội phản nghịch\". Sau đó các quan Phan Huy Kiệm, Trần Gi",
+        "Được phục chức sau vụ \"tẩy oan\" Hồng Tập, Hoàng Diệu lần đầu ra Bắc năm 1868, làm Tri phủ Đa Phúc, rồi Tri phủ Lạng Giang (Bắc Giang), Án sát Nam Định, Bố chính Bắc Ninh."
+      ],
+      "answer": "Dựa trên các tài liệu được cung cấp, ngữ cảnh không đề cập đến thông tin về phản ứng của võ quan Trương Định và sĩ tử Hoàng Diệu liên quan đến Hòa ước Nhâm Tuất năm 1862 hay tinh thần chống hòa nghị của triều đình. Do đó, tôi không thể trả lời câu hỏi này.",
+      "finish_reason": "stop",
+      "token_usage": {
+        "prompt_tokens": 1213,
+        "completion_tokens": 71,
+        "total_tokens": 1284,
+        "source": "openai_usage"
+      },
+      "model_name": "gemini-2.5-flash",
+      "status": "ok",
+      "retrieved_chunks": [
+        {
+          "text": "ông ra xét xử. Minh Mạng giao việc nghị án cho đình thần. Sau đó, các quan Nội các Hà Quyền, Nguyễn Tri Phương và Hoàng Quýnh dâng bản tấu nêu sáu việc mà họ coi là biểu hiện chống đối triều đình.\nBản nghị án quy cho Lê Văn Duyệt bảy điều đáng xử trảm (chém), hai điều đáng xử giảo (thắt cổ) và một điều đáng sung quân. Bảy điều đáng xử trảm là:\n\nSai người riêng sang Miến Điện giao thiệp mà không được triều đình cho phép.\nXin đưa một thuyền Anh Cát Lợi đến thành Gia Định, với lời lẽ bị coi là tự nhận mình có quyền.\nXin giết thị vệ Trần Văn Tình, người đã tâu về những việc bị cáo buộc là sai trái",
+          "metadata": {
+            "title": "Lê Văn Duyệt"
+          }
+        },
+        {
+          "text": "Tôn Thất Thuyết (chữ Hán: 尊室説; 1839 – 1913), biểu tự Đàm Phu (談夫), là quan phụ chính đại thần, nhiếp chính dưới triều Dục Đức, Hiệp Hòa, Kiến Phúc và Hàm Nghi của triều đại nhà Nguyễn trong lịch sử Việt Nam.\nÔng làm quan đầu triều trong giai đoạn Việt Nam lâm nguy: bên ngoài thì bị quân Pháp xâm chiếm, bên trong thì vua Nguyễn nhu nhược bất tài, trong khi ông luôn chủ trương phải chiến đấu đến cùng để bảo vệ đất nước. Ông là người đã phế lập các vua Dục Đức, Hiệp Hoà và Kiến Phúc do những ông vua này quá bất tài hoặc có ý đầu hàng Pháp, gây nên một cuộc khủng hoảng nghiêm trọng bên trong hoàng",
+          "metadata": {
+            "title": "Tôn Thất Thuyết"
+          }
+        },
+        {
+          "text": "để phối hợp đánh Pháp, theo những lần thương nghị giữa Nguyễn Văn Tường, đại diện triều đình Đại Nam, và Đường Đình Canh, đại diện triều đình Đại Thanh (Trung Hoa), từ năm 1881. Nhưng trong thực tế, quân binh nhà Thanh lại mưu mô quy phục Lưu Vĩnh Phúc nhằm mục đích cùng Pháp chia đôi Bắc Kỳ (\"Bắc Kỳ mỏ\" và \"Bắc Kỳ gạo\"), lấy sông Hồng làm ranh giới.\nNguyễn Văn Tường và Tôn Thất Thuyết thực hiện kế sách quân sự \"tọa sơn quan song hổ đấu\", thúc đẩy chiến tranh giữa Pháp và Hoa nổ ra, còn triều đình Huế đứng vào thế trung lập.\nNhưng triều đình nhà Thanh lại ký Hòa ước Thiên Tân với Pháp, cô lập ",
+          "metadata": {
+            "title": "Nguyễn Văn Tường"
+          }
+        },
+        {
+          "text": "nép những người dân Viêng Chăn còn lưu lại ở đó. Mặt khác, Xiêm tấn công phủ Trấn Định, xâm phạm các huyện Cam Lộ, Cam Cát, Cam Môn. Từ tháng 1 đến tháng 5 năm 1834, Xiêm tăng cường tấn công, quấy phá, bắt người ở các vùng nói trên càng quyết liệt hơn.\nTới tháng 1 năm Giáp Ngọ (1834), thủy quân Xiêm từ Thuận Cảng (tức sông Vàm Nao) tiến đánh quân Đại Nam đang đóng ở rạch Củ Hủ. Khi ấy, quân Xiêm nhân lúc nước xuống, theo bờ sông phóng hỏa đốt bè, ngăn trở thủy quân Việt rồi sấn tới đánh, Quản vệ Phạm Hữu Tâm đốc binh đánh từ giờ Dần đến giờ Tỵ, chém quân Xiêm chết nhiều.\nĐề cập chiến công này,",
+          "metadata": {
+            "title": "Chiến tranh Việt – Xiêm (1833–1834)"
+          }
+        },
+        {
+          "text": "Xiêm, đằng khác gửi thư trách cứ họ. Xiêm La trả lời khiêm nhượng rồi rút quân. Tuy vậy, họ vẫn ngấm ngầm giúp Chân Lạp nổi lên chống triều đình Nguyễn hoặc lấn lướt Vạn Tượng và các xứ quy phục triều đình.\nNăm 1833-1834, theo lời kêu gọi của Lê Văn Khôi, Xiêm La mang đại quân xâm lấn Nam Kỳ nhưng bị quân Đại Nam đánh tan.\n\nVới Ai Lao (Lào)\nThời Minh Mạng, lãnh thổ Đại Nam rộng lớn hơn cả. Nhiều vùng ở Ai Lao đã xin thuộc quyền bảo hộ của Đại Nam. Các vùng mà ngày nay là Sầm Nứa, Trấn Ninh, Cam Môn (Khammuane) và Savannakhet giáp với các tỉnh Thanh Hóa, Nghệ An, Quảng Trị đều được sáp nhập và ",
+          "metadata": {
+            "title": "Minh Mạng"
+          }
+        }
+      ],
+      "contexts": [
+        "ông ra xét xử. Minh Mạng giao việc nghị án cho đình thần. Sau đó, các quan Nội các Hà Quyền, Nguyễn Tri Phương và Hoàng Quýnh dâng bản tấu nêu sáu việc mà họ coi là biểu hiện chống đối triều đình.\nBản nghị án quy cho Lê Văn Duyệt bảy điều đáng xử trảm (chém), hai điều đáng xử giảo (thắt cổ) và một điều đáng sung quân. Bảy điều đáng xử trảm là:\n\nSai người riêng sang Miến Điện giao thiệp mà không được triều đình cho phép.\nXin đưa một thuyền Anh Cát Lợi đến thành Gia Định, với lời lẽ bị coi là tự nhận mình có quyền.\nXin giết thị vệ Trần Văn Tình, người đã tâu về những việc bị cáo buộc là sai trái",
+        "Tôn Thất Thuyết (chữ Hán: 尊室説; 1839 – 1913), biểu tự Đàm Phu (談夫), là quan phụ chính đại thần, nhiếp chính dưới triều Dục Đức, Hiệp Hòa, Kiến Phúc và Hàm Nghi của triều đại nhà Nguyễn trong lịch sử Việt Nam.\nÔng làm quan đầu triều trong giai đoạn Việt Nam lâm nguy: bên ngoài thì bị quân Pháp xâm chiếm, bên trong thì vua Nguyễn nhu nhược bất tài, trong khi ông luôn chủ trương phải chiến đấu đến cùng để bảo vệ đất nước. Ông là người đã phế lập các vua Dục Đức, Hiệp Hoà và Kiến Phúc do những ông vua này quá bất tài hoặc có ý đầu hàng Pháp, gây nên một cuộc khủng hoảng nghiêm trọng bên trong hoàng",
+        "để phối hợp đánh Pháp, theo những lần thương nghị giữa Nguyễn Văn Tường, đại diện triều đình Đại Nam, và Đường Đình Canh, đại diện triều đình Đại Thanh (Trung Hoa), từ năm 1881. Nhưng trong thực tế, quân binh nhà Thanh lại mưu mô quy phục Lưu Vĩnh Phúc nhằm mục đích cùng Pháp chia đôi Bắc Kỳ (\"Bắc Kỳ mỏ\" và \"Bắc Kỳ gạo\"), lấy sông Hồng làm ranh giới.\nNguyễn Văn Tường và Tôn Thất Thuyết thực hiện kế sách quân sự \"tọa sơn quan song hổ đấu\", thúc đẩy chiến tranh giữa Pháp và Hoa nổ ra, còn triều đình Huế đứng vào thế trung lập.\nNhưng triều đình nhà Thanh lại ký Hòa ước Thiên Tân với Pháp, cô lập ",
+        "nép những người dân Viêng Chăn còn lưu lại ở đó. Mặt khác, Xiêm tấn công phủ Trấn Định, xâm phạm các huyện Cam Lộ, Cam Cát, Cam Môn. Từ tháng 1 đến tháng 5 năm 1834, Xiêm tăng cường tấn công, quấy phá, bắt người ở các vùng nói trên càng quyết liệt hơn.\nTới tháng 1 năm Giáp Ngọ (1834), thủy quân Xiêm từ Thuận Cảng (tức sông Vàm Nao) tiến đánh quân Đại Nam đang đóng ở rạch Củ Hủ. Khi ấy, quân Xiêm nhân lúc nước xuống, theo bờ sông phóng hỏa đốt bè, ngăn trở thủy quân Việt rồi sấn tới đánh, Quản vệ Phạm Hữu Tâm đốc binh đánh từ giờ Dần đến giờ Tỵ, chém quân Xiêm chết nhiều.\nĐề cập chiến công này,",
+        "Xiêm, đằng khác gửi thư trách cứ họ. Xiêm La trả lời khiêm nhượng rồi rút quân. Tuy vậy, họ vẫn ngấm ngầm giúp Chân Lạp nổi lên chống triều đình Nguyễn hoặc lấn lướt Vạn Tượng và các xứ quy phục triều đình.\nNăm 1833-1834, theo lời kêu gọi của Lê Văn Khôi, Xiêm La mang đại quân xâm lấn Nam Kỳ nhưng bị quân Đại Nam đánh tan.\n\nVới Ai Lao (Lào)\nThời Minh Mạng, lãnh thổ Đại Nam rộng lớn hơn cả. Nhiều vùng ở Ai Lao đã xin thuộc quyền bảo hộ của Đại Nam. Các vùng mà ngày nay là Sầm Nứa, Trấn Ninh, Cam Môn (Khammuane) và Savannakhet giáp với các tỉnh Thanh Hóa, Nghệ An, Quảng Trị đều được sáp nhập và "
+      ],
+      "timing_breakdown": {
+        "llm_seconds": 1.3575381999835372
+      }
+    },
+    {
+      "id": "Q016",
+      "category": "complex_reasoning",
+      "question": "So sánh bối cảnh dẫn đến hai lần thất thủ thành Hà Nội (1873 và 1882): viên chỉ huy Pháp ở mỗi lần lấy cái cớ gì để tiến đánh và kết cục của hai vị tổng chỉ huy phía nhà Nguyễn (Nguyễn Tri Phương và Hoàng Diệu) có điểm gì giống và khác nhau?",
+      "ground_truth": "Năm 1873, Francis Garnier lấy cớ giải quyết tranh chấp giữa tay lái buôn Jean Dupuis với chính quyền nhà Nguyễn rồi hợp binh với Dupuis đánh thành; Nguyễn Tri Phương bị thương nặng, bị Pháp bắt và từ chối cứu chữa rồi cự tuyệt ăn uống mà mất. Năm 1882, Henri Rivière lấy cớ Việt Nam không tôn trọng hiệp ước 1873, giao thiệp với Trung Hoa và dung túng quân Cờ Đen; thành thất thủ sau vài giờ nổ súng và Tổng đốc Hoàng Diệu tự vẫn. Cả hai vị đều chọn cái chết tuẫn tiết chứ không đầu hàng.",
+      "source_titles": [
+        "Trận thành Hà Nội (1873)",
+        "Nguyễn Tri Phương",
+        "Trận thành Hà Nội (1882)"
+      ],
+      "evidences": [
+        "Năm 1873, Soái phủ Nam Kỳ phái Francis Garnier đem quân ra Hà Nội, lấy cớ giúp thương nghị sự tranh cãi giữa tay lái buôn Jean Dupuis và chính quyền nhà Nguyễn ở Bắc kỳ.",
+        "Thành Hà Nội thất thủ, ông bị thương nặng và bị quân Pháp bắt giữ, lính Pháp đã đề nghị cứu chữa cho ông nhưng ông đã từ chối và cự tuyệt",
+        "Đầu năm 1882, lấy cớ Việt Nam không tôn trọng hiệp ước năm 1873 mà lại đi giao thiệp với Trung Hoa, dung túng quân Cờ Đen (một nhánh quân của Thái Bình Thiên Quốc) ngăn trở việc giao thông trên sông Hồng của người Pháp, Đại tá Henri Rivière của Hải quân Pháp cho tàu chiến cùng hơn 400 quân đóng trại tại Đồn Thủy",
+        "Kết quả thành Hà Nội thất thủ nhanh chóng chỉ sau vài giờ nổ súng, Tổng đốc Hoàng Diệu tự vẫn."
+      ],
+      "answer": "Dựa trên ngữ cảnh được cung cấp, tài liệu không đề cập đến thông tin về hai lần thất thủ thành Hà Nội (1873 và 1882), các viên chỉ huy Pháp lấy cớ gì để tiến đánh, cũng như kết cục của Nguyễn Tri Phương và Hoàng Diệu. Do đó, tôi không thể trả lời câu hỏi này.",
+      "finish_reason": "stop",
+      "token_usage": {
+        "prompt_tokens": 944,
+        "completion_tokens": 75,
+        "total_tokens": 1019,
+        "source": "openai_usage"
+      },
+      "model_name": "gemini-2.5-flash",
+      "status": "ok",
+      "retrieved_chunks": [
+        {
+          "text": "ụ sở chính quyền thuộc địa Pháp, Bảo Đại liền rút lui về nhà ở Đà Lạt. Sự việc này cho thấy rõ tình hình chẳng có gì thay đổi cả\".\nTướng Georges Revers, Tổng Tham mưu trưởng quân đội Pháp, được phái sang Việt Nam để nghiên cứu tình hình (tháng 5, 6 năm 1949) và sau đó đã viết: \"Hồ Chí Minh đã có khả năng chống cự lại với sự can thiệp của Pháp lâu đến như thế, chính là vì nhà lãnh đạo Việt Minh đã biết tập hợp chung quanh mình một nhóm những người thực sự có năng lực... Ngược lại, Bảo Đại đã có một chính phủ gồm độ 20 đại biểu của toàn các đảng phái ma, trong số đó đảng mạnh nhất cũng khó mà đế",
+          "metadata": {
+            "title": "Bảo Đại"
+          }
+        },
+        {
+          "text": "các điều khoản của hiệp ước đã ghi. Mặc dù vậy, người Pháp vẫn quyết định cử quân sang đánh chiếm Việt Nam, lập luận một cách trắng trợn rằng việc đem quân đánh chiếm Nam Kỳ đã từ lâu nằm trong dự kiến của nước Pháp, đến nay thi hành chẳng qua chỉ là tiếp tục truyền thống cũ, trung thành với một \"quốc sách\" đã được các chính phủ tiếp tục theo đuổi qua các thời kì mà thôi. Tháng 7 năm 1857, Napoleon III quyết định can thiệp vào Việt Nam bằng vũ lực. Pháp đã lấy cớ trả thù việc triều đình Huế không tiếp nhận quốc thư của Pháp do tàu chiến Catina đem đến tháng 9 năm 1856, vì cho là \"làm nhục quốc",
+          "metadata": {
+            "title": "Chiến dịch Nam Kỳ"
+          }
+        },
+        {
+          "text": "ệp Hòa, Kiến Phúc được lập lên ngôi rồi cũng đều bị quyền thần bức hại trong khi tình hình chiến sự ngày càng bất lợi. Sau Hòa ước Quý Mùi, ngày 25 tháng 8 năm 1883, Việt Nam chính thức bị đặt dưới sự bảo hộ của Pháp.\nNgày 31 tháng 7 năm 1884, vua Kiến Phúc qua đời. Đáng lý khi đó phải tôn hoàng tử còn lại là Ưng Thị lên ngôi, nhưng Nguyễn Văn Tường và Tôn Thất Thuyết nhìn thấy không thuận mắt, vì thế lại lập người em cùng cha khác mẹ của ông tên là Ưng Lịch lên ngôi, tức là vua Hàm Nghi. Cùng năm đó, Kiên Giang quận công được lệnh đi tế Thanh Minh, nhưng trở về chậm trễ mà bị giáng xuống tước",
+          "metadata": {
+            "title": "Đồng Khánh"
+          }
+        },
+        {
+          "text": "Pháp thuộc là một giai đoạn trong lịch sử Việt Nam kéo dài 61 năm, bắt đầu từ 1884 khi Pháp ép triều đình Huế kí Hòa ước Giáp Thân cho đến 1945 khi Pháp mất quyền cai trị ở Đông Dương. Tuy nhiên, nhiều tài liệu khác cho rằng thời kỳ Pháp thuộc cần được tính từ năm 1867 (tức là kéo dài gần 80 năm), khi Nam Kỳ Lục tỉnh bị nhà Nguyễn cắt nhượng cho Pháp, trở thành lãnh thổ đầu tiên Pháp chiếm được trong quá trình Pháp xâm lược Đại Nam.\nTrong thời kỳ này, Pháp thôn tính Việt Nam, Campuchia và Lào. Mất chủ quyền, Việt Nam bị chia cắt thành 3 xứ riêng biệt với ba cơ cấu hành chính riêng: xứ thuộc đị",
+          "metadata": {
+            "title": "Pháp thuộc"
+          }
+        }
+      ],
+      "contexts": [
+        "ụ sở chính quyền thuộc địa Pháp, Bảo Đại liền rút lui về nhà ở Đà Lạt. Sự việc này cho thấy rõ tình hình chẳng có gì thay đổi cả\".\nTướng Georges Revers, Tổng Tham mưu trưởng quân đội Pháp, được phái sang Việt Nam để nghiên cứu tình hình (tháng 5, 6 năm 1949) và sau đó đã viết: \"Hồ Chí Minh đã có khả năng chống cự lại với sự can thiệp của Pháp lâu đến như thế, chính là vì nhà lãnh đạo Việt Minh đã biết tập hợp chung quanh mình một nhóm những người thực sự có năng lực... Ngược lại, Bảo Đại đã có một chính phủ gồm độ 20 đại biểu của toàn các đảng phái ma, trong số đó đảng mạnh nhất cũng khó mà đế",
+        "các điều khoản của hiệp ước đã ghi. Mặc dù vậy, người Pháp vẫn quyết định cử quân sang đánh chiếm Việt Nam, lập luận một cách trắng trợn rằng việc đem quân đánh chiếm Nam Kỳ đã từ lâu nằm trong dự kiến của nước Pháp, đến nay thi hành chẳng qua chỉ là tiếp tục truyền thống cũ, trung thành với một \"quốc sách\" đã được các chính phủ tiếp tục theo đuổi qua các thời kì mà thôi. Tháng 7 năm 1857, Napoleon III quyết định can thiệp vào Việt Nam bằng vũ lực. Pháp đã lấy cớ trả thù việc triều đình Huế không tiếp nhận quốc thư của Pháp do tàu chiến Catina đem đến tháng 9 năm 1856, vì cho là \"làm nhục quốc",
+        "ệp Hòa, Kiến Phúc được lập lên ngôi rồi cũng đều bị quyền thần bức hại trong khi tình hình chiến sự ngày càng bất lợi. Sau Hòa ước Quý Mùi, ngày 25 tháng 8 năm 1883, Việt Nam chính thức bị đặt dưới sự bảo hộ của Pháp.\nNgày 31 tháng 7 năm 1884, vua Kiến Phúc qua đời. Đáng lý khi đó phải tôn hoàng tử còn lại là Ưng Thị lên ngôi, nhưng Nguyễn Văn Tường và Tôn Thất Thuyết nhìn thấy không thuận mắt, vì thế lại lập người em cùng cha khác mẹ của ông tên là Ưng Lịch lên ngôi, tức là vua Hàm Nghi. Cùng năm đó, Kiên Giang quận công được lệnh đi tế Thanh Minh, nhưng trở về chậm trễ mà bị giáng xuống tước",
+        "Pháp thuộc là một giai đoạn trong lịch sử Việt Nam kéo dài 61 năm, bắt đầu từ 1884 khi Pháp ép triều đình Huế kí Hòa ước Giáp Thân cho đến 1945 khi Pháp mất quyền cai trị ở Đông Dương. Tuy nhiên, nhiều tài liệu khác cho rằng thời kỳ Pháp thuộc cần được tính từ năm 1867 (tức là kéo dài gần 80 năm), khi Nam Kỳ Lục tỉnh bị nhà Nguyễn cắt nhượng cho Pháp, trở thành lãnh thổ đầu tiên Pháp chiếm được trong quá trình Pháp xâm lược Đại Nam.\nTrong thời kỳ này, Pháp thôn tính Việt Nam, Campuchia và Lào. Mất chủ quyền, Việt Nam bị chia cắt thành 3 xứ riêng biệt với ba cơ cấu hành chính riêng: xứ thuộc đị"
+      ],
+      "timing_breakdown": {
+        "llm_seconds": 0.5965800000121817
+      }
+    },
+    {
+      "id": "Q017",
+      "category": "complex_reasoning",
+      "question": "Từ cái chết của vua Tự Đức (1883) đến khi ký Hòa ước Quý Mùi (Harmand) tháng 8/1883, hai vị phụ chính Nguyễn Văn Tường và Tôn Thất Thuyết đã liên tiếp phế truất và đưa những vị vua nào lên ngôi, dẫn tới hậu quả gì cho chính vua Hiệp Hòa?",
+      "ground_truth": "Sau khi Tự Đức mất, hai phụ chính hạch tội phế bỏ Dục Đức (chỉ ở ngôi 3 ngày rồi bị bỏ đói chết) và đưa Hiệp Hòa lên ngôi. Dưới sức ép của Pháp sau sự rối ren triều chính, Hiệp Hòa buộc phải ký Hòa ước Quý Mùi (Harmand) ngày 25/8/1883 công nhận sự bảo hộ của Pháp và sáp nhập Bình Thuận vào Nam Bộ; không lâu sau, do bất đồng và nghi kỵ với hai phụ chính, Hiệp Hòa cũng bị phế và ép uống thuốc độc chết sau hơn 4 tháng tại vị.",
+      "source_titles": [
+        "Hiệp Hòa",
+        "Hòa ước Quý Mùi, 1883"
+      ],
+      "evidences": [
+        "Theo di chiếu, người con nuôi là Nguyễn Phúc Ưng Chân (tức vua Dục Đức) lên nối ngôi nhưng chỉ 3 ngày, thậm chí chưa kịp đặt niên hiệu, thì Ưng Chân bị hai Phụ chính Đại thần là Tôn Thất Thuyết và Nguyễn Văn Tường hạch tội để phế bỏ và bị bỏ đói đến chết vào ngày 06/10/1883.",
+        "Năm 1883, Hiệp Hòa buộc phải ký Hiệp ước Harmand với Pháp với những điều khoản nặng nề, như nước Nam phải chấp nhận sự bảo hộ của Pháp và Pháp có quyền kiểm soát quan hệ của nước Nam với các quốc gia khác, kể cả Trung Hoa; và tỉnh Bình Thuận phải nhập vào Nam Bộ do Pháp chiếm làm thuộc địa.",
+        "Hai người thấy vua có lòng nghi, sợ để lâu thành vạ, bèn vào tâu với bà Từ Dụ Thái hậu để lập ông Dưỡng Thiện là con nuôi thứ ba của vua Dực Tông [vua Tự Đức], rồi bắt vua Hiệp Hòa đem ra phủ ông Dục Đức cho uống thuốc độc chết. Vua Hiệp Hòa làm vua được hơn 4 tháng, sử gọi là Phế Đế.",
+        "Bản Hòa ước được hai bên ký kết ngày 23 Tháng Bảy âm lịch triều Hiệp Hòa, tức ngày 25 tháng 8 năm 1883."
+      ],
+      "answer": "Dựa trên tài liệu được cung cấp, từ cái chết của vua Tự Đức đến khi ký Hòa ước Quý Mùi (tháng 8/1883), hai vị quyền thần (Nguyễn Văn Tường và Tôn Thất Thuyết) đã lần lượt phế truất và đưa các vua **Hiệp Hòa** và **Kiến Phúc** lên ngôi (Đoạn 3). \n\nHậu quả đối với vua Hiệp Hòa là vị vua này đã bị các quyền thần bức hại sau khi lên ngôi (theo thông tin: *\"Hiệp Hòa, Kiến Phúc được lập lên ngôi rồi cũng đều bị quyền thần bức hại trong khi tình hình chiến sự ngày càng bất lợi\"* - Đoạn 3).",
+      "finish_reason": "stop",
+      "token_usage": {
+        "prompt_tokens": 998,
+        "completion_tokens": 153,
+        "total_tokens": 1151,
+        "source": "openai_usage"
+      },
+      "model_name": "gemini-2.5-flash",
+      "status": "ok",
+      "retrieved_chunks": [
+        {
+          "text": "lại làm nhiều chuyện trái phép lạm quyền, lạm thế và nhũng nhiễu dân tình. Tới đời vua Thiệu Trị mới phát hiện ra là Ngọc Biện bị oan. Ngoài ra, cuối đời Minh Mạng (1840), quyền lĩnh Tuần phủ Hà Tiên là Lê Quang Huyên bắt được thư của người Chân Lạp nói về việc họ bị Trấn Tây Tướng quân [Trương Minh Giảng] chèn ép và phái viên đo ruộng nhũng nhiễu về việc mua vàng. Họ cũng không chấp nhận việc Trấn Tây Tướng quân [Trương Minh Giảng] đòi cưới quận chúa Ngọc Vân [Ang Mey] làm vợ.\n\nNăm 1840, Sa Mộc ở Hải Tây làm phản, phụ nữ Xà Năng và Bồn Tốt cùng thổ binh trốn đi, nhân dân Chân Lạp làm loạn nổi",
+          "metadata": {
+            "title": "Trương Minh Giảng"
+          }
+        },
+        {
+          "text": "tự quân vẫn mặc áo sắc lục cũ, hoặc sai chế ngay các đồ dùng riêng, đều là những hành động bị cấm trong thời gian để tang. Hai viên phó Phụ chánh thấy vậy càng thêm ganh ghét.\nTường mật bàn với Thuyết rằng:\n\nTiên đế đã bảo vua nối ngôi chưa chắc đương nổi việc lớn, lại giao cho ngôi lớn. Nay bắt đầu, cử động đã như thế, huống chi là ngày sau ư? Đó là việc lo riêng cho chúng ta.\nThuyết vốn ỷ mình cầm quân đội trong tay, cũng có mưu đồ phế lập, mới đáp:\n\nCứ như lời chiếu thì mưu tính là vì Xã tắc, bất đắc dĩ mà làm việc nhỏ như Y Doãn, Hoắc Quang, cũng là chí của Tiên đế.\nTự quân cho rằng trong ",
+          "metadata": {
+            "title": "Dục Đức"
+          }
+        },
+        {
+          "text": "ệp Hòa, Kiến Phúc được lập lên ngôi rồi cũng đều bị quyền thần bức hại trong khi tình hình chiến sự ngày càng bất lợi. Sau Hòa ước Quý Mùi, ngày 25 tháng 8 năm 1883, Việt Nam chính thức bị đặt dưới sự bảo hộ của Pháp.\nNgày 31 tháng 7 năm 1884, vua Kiến Phúc qua đời. Đáng lý khi đó phải tôn hoàng tử còn lại là Ưng Thị lên ngôi, nhưng Nguyễn Văn Tường và Tôn Thất Thuyết nhìn thấy không thuận mắt, vì thế lại lập người em cùng cha khác mẹ của ông tên là Ưng Lịch lên ngôi, tức là vua Hàm Nghi. Cùng năm đó, Kiên Giang quận công được lệnh đi tế Thanh Minh, nhưng trở về chậm trễ mà bị giáng xuống tước",
+          "metadata": {
+            "title": "Đồng Khánh"
+          }
+        },
+        {
+          "text": "đã đến bước đường cùng khi nhận ra sức mạnh của đối phương, và đành phải khuất phục để tránh những tai họa lớn hơn? Hay đây là sự thắng thế của phe phái này đối với phe kia trong triều đình? Hay phải chăng đây là do ảnh hưởng của một nhân vật không ngoan? (ám chỉ Trương Đăng Quế). Hẳn là đã có tất cả các lý do trên.\n\nTrong sách Việt\nGiáo sư Nguyễn Phan Quang:\nCác nguồn tư liệu khác nhau cho thấy những tháng đầu năm 1862 là thời gian khủng hoảng nặng nề nhất của quân viễn chinh Pháp ở chiến trường Việt Nam. Một mặt, phong trào kháng chiến của nhân dân đang phát triển mạnh, đặt địch quân trước n",
+          "metadata": {
+            "title": "Hòa ước Nhâm Tuất (1862)"
+          }
+        }
+      ],
+      "contexts": [
+        "lại làm nhiều chuyện trái phép lạm quyền, lạm thế và nhũng nhiễu dân tình. Tới đời vua Thiệu Trị mới phát hiện ra là Ngọc Biện bị oan. Ngoài ra, cuối đời Minh Mạng (1840), quyền lĩnh Tuần phủ Hà Tiên là Lê Quang Huyên bắt được thư của người Chân Lạp nói về việc họ bị Trấn Tây Tướng quân [Trương Minh Giảng] chèn ép và phái viên đo ruộng nhũng nhiễu về việc mua vàng. Họ cũng không chấp nhận việc Trấn Tây Tướng quân [Trương Minh Giảng] đòi cưới quận chúa Ngọc Vân [Ang Mey] làm vợ.\n\nNăm 1840, Sa Mộc ở Hải Tây làm phản, phụ nữ Xà Năng và Bồn Tốt cùng thổ binh trốn đi, nhân dân Chân Lạp làm loạn nổi",
+        "tự quân vẫn mặc áo sắc lục cũ, hoặc sai chế ngay các đồ dùng riêng, đều là những hành động bị cấm trong thời gian để tang. Hai viên phó Phụ chánh thấy vậy càng thêm ganh ghét.\nTường mật bàn với Thuyết rằng:\n\nTiên đế đã bảo vua nối ngôi chưa chắc đương nổi việc lớn, lại giao cho ngôi lớn. Nay bắt đầu, cử động đã như thế, huống chi là ngày sau ư? Đó là việc lo riêng cho chúng ta.\nThuyết vốn ỷ mình cầm quân đội trong tay, cũng có mưu đồ phế lập, mới đáp:\n\nCứ như lời chiếu thì mưu tính là vì Xã tắc, bất đắc dĩ mà làm việc nhỏ như Y Doãn, Hoắc Quang, cũng là chí của Tiên đế.\nTự quân cho rằng trong ",
+        "ệp Hòa, Kiến Phúc được lập lên ngôi rồi cũng đều bị quyền thần bức hại trong khi tình hình chiến sự ngày càng bất lợi. Sau Hòa ước Quý Mùi, ngày 25 tháng 8 năm 1883, Việt Nam chính thức bị đặt dưới sự bảo hộ của Pháp.\nNgày 31 tháng 7 năm 1884, vua Kiến Phúc qua đời. Đáng lý khi đó phải tôn hoàng tử còn lại là Ưng Thị lên ngôi, nhưng Nguyễn Văn Tường và Tôn Thất Thuyết nhìn thấy không thuận mắt, vì thế lại lập người em cùng cha khác mẹ của ông tên là Ưng Lịch lên ngôi, tức là vua Hàm Nghi. Cùng năm đó, Kiên Giang quận công được lệnh đi tế Thanh Minh, nhưng trở về chậm trễ mà bị giáng xuống tước",
+        "đã đến bước đường cùng khi nhận ra sức mạnh của đối phương, và đành phải khuất phục để tránh những tai họa lớn hơn? Hay đây là sự thắng thế của phe phái này đối với phe kia trong triều đình? Hay phải chăng đây là do ảnh hưởng của một nhân vật không ngoan? (ám chỉ Trương Đăng Quế). Hẳn là đã có tất cả các lý do trên.\n\nTrong sách Việt\nGiáo sư Nguyễn Phan Quang:\nCác nguồn tư liệu khác nhau cho thấy những tháng đầu năm 1862 là thời gian khủng hoảng nặng nề nhất của quân viễn chinh Pháp ở chiến trường Việt Nam. Một mặt, phong trào kháng chiến của nhân dân đang phát triển mạnh, đặt địch quân trước n"
+      ],
+      "timing_breakdown": {
+        "llm_seconds": 0.8186216999893077
+      }
+    },
+    {
+      "id": "Q018",
+      "category": "complex_reasoning",
+      "question": "Sau Hòa ước Giáp Thân (1884) dưới triều Kiến Phúc, vì sao hai phụ chính Nguyễn Văn Tường và Tôn Thất Thuyết lại bỏ qua ông hoàng lớn tuổi là Chánh Mông (sau là Đồng Khánh) để lập Ưng Lịch (vua Hàm Nghi) khi vua Kiến Phúc qua đời?",
+      "ground_truth": "Theo sử liệu, hai ông sợ lập người lớn tuổi thì dễ mất quyền lực (và lại cho rằng nếu vua Kiến Phúc không còn thì Hòa ước Giáp Thân 1884 sẽ mất hiệu lực), nên đã bỏ qua ông hoàng Chánh Mông để lập công tử Ưng Lịch mới 12–14 tuổi lên ngôi, lấy hiệu là Hàm Nghi.",
+      "source_titles": [
+        "Kiến Phúc",
+        "Phong trào Cần Vương"
+      ],
+      "evidences": [
+        "Thắng thế, ngày 13 tháng 5 (âm lịch) năm đó (tức ngày 6 tháng 6 năm 1884), đại diện Pháp Jules Patenôtre ký tờ hòa ước mới với triều đình nhà Nguyễn. Đó là Hòa ước Giáp Thân (1884), công nhận cuộc bảo hộ của Pháp và chia nước Việt ra làm hai khu vực là Trung Kỳ và Bắc Kỳ.",
+        "Theo Trần Trọng Kim, hai ông Tường và Thuyết sợ lập người lớn tuổi, mình dễ mất quyền, nên mới bỏ qua ông hoàng Chánh Mông mà lập Công tử Ưng Lịch mới 12 tuổi. Đó chính là vua Hàm Nghi.",
+        "Ngày 31 tháng 7 năm 1884, Tôn Thất Thuyết cho phế truất vua Kiến Phúc – một ông vua có tư tưởng thân Pháp – và đưa Ưng Lịch mới 14 tuổi lên ngôi, lấy hiệu là Hàm Nghi."
+      ],
+      "answer": "Dựa trên các tài liệu được cung cấp, tài liệu không đề cập đến lý do vì sao hai phụ chính Nguyễn Văn Tường và Tôn Thất Thuyết lại bỏ qua ông hoàng lớn tuổi là Chánh Mông để lập Ưng Lịch (vua Hàm Nghi). Do đó, tôi không thể trả lời câu hỏi này theo đúng quy tắc.",
+      "finish_reason": "stop",
+      "token_usage": {
+        "prompt_tokens": 1297,
+        "completion_tokens": 74,
+        "total_tokens": 1371,
+        "source": "openai_usage"
+      },
+      "model_name": "gemini-2.5-flash",
+      "status": "ok",
+      "retrieved_chunks": [
+        {
+          "text": "Hàm Nghi (chữ Hán: 咸宜 3 tháng 8 năm 1871 – 14 tháng 1 năm 1944), tên húy là Nguyễn Phúc Ưng Lịch (阮福膺𧰡), là vị hoàng đế thứ tám của nhà Nguyễn, triều đại phong kiến cuối cùng trong lịch sử Việt Nam.\nLà em trai của vua Kiến Phúc, năm 1884 Hàm Nghi được các phụ chính đại thần Nguyễn Văn Tường và Tôn Thất Thuyết đưa lên ngôi ở tuổi 13. Sau khi cuộc phản công tại kinh thành Huế thất bại năm 1885, Tôn Thất Thuyết đưa ông ra ngoài và phát chiếu Cần Vương chống thực dân Pháp.\nNhân danh ông, Tôn Thất Thuyết đã phát động phong trào Cần Vương, kêu gọi văn thân, nghĩa sĩ giúp vua, giúp nước. Phong trào n",
+          "metadata": {
+            "title": "Hàm Nghi"
+          }
+        },
+        {
+          "text": "tháng 12 năm 1906), con gái của Phù Quốc công Phan Đình Bình, người Quảng Điền, tỉnh Thừa Thiên. Khi vua Dục Đức bị phế truất, bà và hai con phải về quê ngoại sống. Vua Thành Thái lên ngôi mới đón mẹ và các hoàng đệ vào cung. Sau khi mất, bà được truy phong làm Từ Minh Huệ Hoàng hậu (慈明惠皇后).\nVũ Văn Thị Đông (? – ?), hiện tại chưa rõ xuất thân. Chỉ biết rằng năm Khải Định thứ 4 (1919), tháng 7 nhuận (âm lịch), vua phục vị cho tiên triều Ngũ giai Tùy tần Trần Đăng thị làm Nhị giai Quan phi, đồng thời tặng Lục giai Tiệp dư Vũ Văn Thị Đông triều Cung Tông làm Tứ giai Chiêm tần (四等詹嫔).\nNguyễn Văn T",
+          "metadata": {
+            "title": "Dục Đức"
+          }
+        },
+        {
+          "text": "Thiệu Trị (chữ Hán: 紹治, 16 tháng 6 năm 1807 – 4 tháng 11 năm 1847), húy là Nguyễn Phúc Dung (阮福曧), sau cải thành Nguyễn Phúc Miên Tông (阮福綿宗), là vị hoàng đế thứ ba của nhà Nguyễn nước Đại Nam trong lịch sử Việt Nam. Ông kế vị vua cha là Minh Mạng, trị vì từ năm 1841 đến khi qua đời, tổng cộng gần 7 năm, được truy tôn miếu hiệu là Hiến Tổ (憲祖), thụy hiệu Thiệu Thiên Chương Hoàng Đế (紹天章皇帝). Trong thời gian trị vì ông chỉ sử dụng một niên hiệu là Thiệu Trị nên thường được gọi theo tên này.\nThiệu Trị được sử sách mô tả là một hoàng đế thông minh, tận tụy chăm lo việc nước, uyên bác Nho học, yêu ",
+          "metadata": {
+            "title": "Thiệu Trị"
+          }
+        },
+        {
+          "text": "thờ ông.\n\nSách tham khảo chính\nPhạm Văn Sơn, Việt sử tân biên (quyển 5, tập trung). Tác giả tự xuất bản, Sài Gòn, 1963.\nHoàng Văn Lân-Ngô Thị Chính, Lịch sử Việt Nam [1858-cuối XIX], quyển 3, tập 1, phần 1. Nhà xuất bản Giáo dục, 1979.\nLê Tượng-Vũ Kim Biên, Lịch sử Vĩnh Phú. Ty Văn hóa và Thông tin Vĩnh Phú xuất bản, 1980.\nNguyễn Q. Thắng-Nguyễn Bá Thế, Từ điển nhân vật lịch sử Việt Nam. Nhà xuất bản Khoa học-Xã hội, 1992.\nNguyễn Huệ Chi, mục từ Nguyễn Quang Bích in trong Từ điển văn học (bộ mới). Nhà xuất bản Thế giới, 2004.",
+          "metadata": {
+            "title": "Nguyễn Quang Bích"
+          }
+        },
+        {
+          "text": "ngự thiếp.\n\nÔng không đặt hoàng hậu, mà chỉ cao nhất là ngôi phi. Tá Thiên Nhân Hoàng hậu (tước vị được phong sau khi mất), húy là Hồ Thị Hoa, còn có tên là Thật, sinh 1791. Bà qua đời năm 1807, 13 ngày sau khi sinh hạ Hoàng trưởng tử Nguyễn Phúc Miên Tông (tức là vua Thiệu Trị sau này). Lăng của bà hiệu là Hiếu Đông lăng, phía tả Lăng Thiệu Trị, tại làng Cư Chánh, huyện Hương Thủy, tỉnh Thừa Thiên.\nSách Minh Mạng chính yếu chép: Năm Minh Mạng thứ 6 (1826), mùa Xuân, tháng giêng, trong Kinh Kỳ ít mưa, nhà vua lấy làm lo, chỉ dụ cho quan Thượng Bảo Khanh là ông Hoàng Quýnh rằng:\n\nMinh Mạng thườ",
+          "metadata": {
+            "title": "Minh Mạng"
+          }
+        }
+      ],
+      "contexts": [
+        "Hàm Nghi (chữ Hán: 咸宜 3 tháng 8 năm 1871 – 14 tháng 1 năm 1944), tên húy là Nguyễn Phúc Ưng Lịch (阮福膺𧰡), là vị hoàng đế thứ tám của nhà Nguyễn, triều đại phong kiến cuối cùng trong lịch sử Việt Nam.\nLà em trai của vua Kiến Phúc, năm 1884 Hàm Nghi được các phụ chính đại thần Nguyễn Văn Tường và Tôn Thất Thuyết đưa lên ngôi ở tuổi 13. Sau khi cuộc phản công tại kinh thành Huế thất bại năm 1885, Tôn Thất Thuyết đưa ông ra ngoài và phát chiếu Cần Vương chống thực dân Pháp.\nNhân danh ông, Tôn Thất Thuyết đã phát động phong trào Cần Vương, kêu gọi văn thân, nghĩa sĩ giúp vua, giúp nước. Phong trào n",
+        "tháng 12 năm 1906), con gái của Phù Quốc công Phan Đình Bình, người Quảng Điền, tỉnh Thừa Thiên. Khi vua Dục Đức bị phế truất, bà và hai con phải về quê ngoại sống. Vua Thành Thái lên ngôi mới đón mẹ và các hoàng đệ vào cung. Sau khi mất, bà được truy phong làm Từ Minh Huệ Hoàng hậu (慈明惠皇后).\nVũ Văn Thị Đông (? – ?), hiện tại chưa rõ xuất thân. Chỉ biết rằng năm Khải Định thứ 4 (1919), tháng 7 nhuận (âm lịch), vua phục vị cho tiên triều Ngũ giai Tùy tần Trần Đăng thị làm Nhị giai Quan phi, đồng thời tặng Lục giai Tiệp dư Vũ Văn Thị Đông triều Cung Tông làm Tứ giai Chiêm tần (四等詹嫔).\nNguyễn Văn T",
+        "Thiệu Trị (chữ Hán: 紹治, 16 tháng 6 năm 1807 – 4 tháng 11 năm 1847), húy là Nguyễn Phúc Dung (阮福曧), sau cải thành Nguyễn Phúc Miên Tông (阮福綿宗), là vị hoàng đế thứ ba của nhà Nguyễn nước Đại Nam trong lịch sử Việt Nam. Ông kế vị vua cha là Minh Mạng, trị vì từ năm 1841 đến khi qua đời, tổng cộng gần 7 năm, được truy tôn miếu hiệu là Hiến Tổ (憲祖), thụy hiệu Thiệu Thiên Chương Hoàng Đế (紹天章皇帝). Trong thời gian trị vì ông chỉ sử dụng một niên hiệu là Thiệu Trị nên thường được gọi theo tên này.\nThiệu Trị được sử sách mô tả là một hoàng đế thông minh, tận tụy chăm lo việc nước, uyên bác Nho học, yêu ",
+        "thờ ông.\n\nSách tham khảo chính\nPhạm Văn Sơn, Việt sử tân biên (quyển 5, tập trung). Tác giả tự xuất bản, Sài Gòn, 1963.\nHoàng Văn Lân-Ngô Thị Chính, Lịch sử Việt Nam [1858-cuối XIX], quyển 3, tập 1, phần 1. Nhà xuất bản Giáo dục, 1979.\nLê Tượng-Vũ Kim Biên, Lịch sử Vĩnh Phú. Ty Văn hóa và Thông tin Vĩnh Phú xuất bản, 1980.\nNguyễn Q. Thắng-Nguyễn Bá Thế, Từ điển nhân vật lịch sử Việt Nam. Nhà xuất bản Khoa học-Xã hội, 1992.\nNguyễn Huệ Chi, mục từ Nguyễn Quang Bích in trong Từ điển văn học (bộ mới). Nhà xuất bản Thế giới, 2004.",
+        "ngự thiếp.\n\nÔng không đặt hoàng hậu, mà chỉ cao nhất là ngôi phi. Tá Thiên Nhân Hoàng hậu (tước vị được phong sau khi mất), húy là Hồ Thị Hoa, còn có tên là Thật, sinh 1791. Bà qua đời năm 1807, 13 ngày sau khi sinh hạ Hoàng trưởng tử Nguyễn Phúc Miên Tông (tức là vua Thiệu Trị sau này). Lăng của bà hiệu là Hiếu Đông lăng, phía tả Lăng Thiệu Trị, tại làng Cư Chánh, huyện Hương Thủy, tỉnh Thừa Thiên.\nSách Minh Mạng chính yếu chép: Năm Minh Mạng thứ 6 (1826), mùa Xuân, tháng giêng, trong Kinh Kỳ ít mưa, nhà vua lấy làm lo, chỉ dụ cho quan Thượng Bảo Khanh là ông Hoàng Quýnh rằng:\n\nMinh Mạng thườ"
+      ],
+      "timing_breakdown": {
+        "llm_seconds": 0.7778716000029817
+      }
+    },
+    {
+      "id": "Q019",
+      "category": "complex_reasoning",
+      "question": "Mối liên hệ gia tộc giữa ba vị vua được an táng chung tại An Lăng (lăng Dục Đức) là gì và hành trình để cả ba vị đều nằm tại khu lăng này diễn ra qua các mốc thời gian nào?",
+      "ground_truth": "Dục Đức là cha của Thành Thái và ông nội của Duy Tân. Sau khi Dục Đức bị phế và chôn sơ sài ở An Cựu, con ông là vua Thành Thái lên ngôi (1889) đã cho xây An Lăng để thờ cha; năm 1954 Thành Thái mất được đưa về an táng tại khuôn viên An Lăng; đến năm 1987, hài cốt vua Duy Tân (con trai Thành Thái, mất vì tai nạn máy bay ở Cộng hòa Trung Phi năm 1945) cũng được đưa về an táng cạnh lăng cha mình tại đây.",
+      "source_titles": [
+        "Quần thể di tích Cố đô Huế",
+        "Thành Thái",
+        "Duy Tân"
+      ],
+      "evidences": [
+        "Lăng Dục Đức tên chữ An Lăng tọa lạc tại thôn Tây Nhất, làng An Cựu, xưa thuộc huyện Hương Thủy, nay thuộc phường An Cựu, thành phố Huế, cách trung tâm thành phố chưa đầy 2 km; là nơi an táng của 3 vua nhà Nguyễn: Dục Đức, Thành Thái và Duy Tân. Dục Đức lên ngôi năm 1883 được 3 ngày thì bị phế trất và mất, sau này con ông là vua Thành Thái (lên ngôi năm 1889) cho xây lăng để thờ cha đặt tên là An Lăng.",
+        "Ông mất ngày 20 tháng 3 năm 1954 tại Sài Gòn và được an táng tại khuôn viên thành An Lăng (lăng Dục Đức) tại xã An Cựu, huyện Hương Thủy, tỉnh Thừa Thiên, hưởng thọ 75 tuổi.",
+        "Ngày 28 tháng 3 năm 1987, thi hài ông được đưa từ M'Baiki, Cộng hòa Trung Phi về Việt Nam, rồi đưa về an táng tại Lăng Dục Đức, Huế cạnh lăng mộ vua cha Thành Thái."
+      ],
+      "answer": "Dựa trên các tài liệu được cung cấp, ngữ cảnh không đề cập đến thông tin về An Lăng (lăng Dục Đức), mối liên hệ gia tộc giữa ba vị vua được an táng chung tại đây cũng như hành trình đưa họ vào khu lăng này. Do đó, tôi không thể trả lời câu hỏi của bạn.",
+      "finish_reason": "stop",
+      "token_usage": {
+        "prompt_tokens": 1211,
+        "completion_tokens": 70,
+        "total_tokens": 1281,
+        "source": "openai_usage"
+      },
+      "model_name": "gemini-2.5-flash",
+      "status": "ok",
+      "retrieved_chunks": [
+        {
+          "text": "ải Định cho xây vào năm 1921-1923 cùng thời gian với xây lăng để làm nơi sinh hoạt của vua trong hoàng cung. Sau này, vua Bảo Đại cho tu sửa lại điện, tân trang các tiện nghi Tây phương và cùng hoàng hậu Nam Phương dọn về ở tại đây.\n\nĐiện Cần Chánh\nĐiện Cần Chánh trong Tử Cấm thành (Huế), được xây dựng năm Gia Long thứ 3 (1804), sau còn được tu bổ nhiều lần. Điện là nơi vua thiết triều, thường tiếp sứ bộ ngoại giao, tổ chức yến tiệc của hoàng gia và triều đình của triều Nguyễn, hiện nay đã trở thành phế tích do bị phá huỷ từ năm 1947.\n\nLầu Thái Bình\nLầu Thái Bình hay Thái Bình Lâu được vua Khả",
+          "metadata": {
+            "title": "Quần thể di tích Cố đô Huế"
+          }
+        },
+        {
+          "text": "9, Ngô Côn đem quân đánh Bắc Ninh, quan Tiểu phủ Ông Ích Khiêm đánh thắng một trận lớn, phá tan quân giặc và Ngô Côn bị bắn chết.\nNgô Côn chết rồi thì đồng đảng chia làm 3 phe tiếp tục cướp phá các tỉnh mạn ngược ở miền Bắc: phe Cờ Đen của Lưu Vĩnh Phúc, phe Cờ Vàng của tướng Hoàng Sùng Anh, phe Cờ Trắng của Bàn Văn Nhị và Lương Văn Lợi.\nQuan Trung quân Đoàn Thọ được gửi từ Kinh ra làm Tổng thống quân vụ Bắc Kỳ. Ông liền kéo quân lên Lạng Sơn. Bọn giặc Khách là Tô Tứ thình lình nổi lên nửa đêm vào chiếm thành giết chết Đoàn Thọ. Võ Trọng Bình may mắn chạy thoát được. Triều đình Huế lại sai Hoà",
+          "metadata": {
+            "title": "Nguyễn Tri Phương"
+          }
+        },
+        {
+          "text": "xanh Thanh Hóa, ở trước và sau mỗi hệ thống có 9 cấp bậc. Hai bên thành bậc cấp đắp hình rồng ở giữa là giới hạn lối đi chỉ dành riêng cho vua.\nKiến trúc của Hiển Lâm Các được chia làm 3 phần rõ rệt. Tầng 1 có tất cả 5 gian, kiến trúc của tầng 1 được xem là sắc sảo với những bản điêu khắc đạt đến trình độ điêu khắc tinh xảọ Tại các cột, kèo của tầng 1, các bản điêu khắc có in hình rồng, hoa, lá có giá trị rất cao về mặt kiến trúc. Ở hàng cột 3 tính từ mặt trước, dựng một dãy đố bản, giữa mỗi gian trổ một cửa vòm. Các hệ thống kèo, liên ba, đố bản ở tầng này đều chạm nổi các mô típ hình rồng cá",
+          "metadata": {
+            "title": "Hoàng thành Huế"
+          }
+        },
+        {
+          "text": "nơi ở của Thất giai quý nhân, Bát giai mỹ nhân và Cửu giai tài nhân.\nViện Đoan Tường (端祥院)\nTuy nhiên, tra cứu trong sử nhà Nguyễn thì Lục viện không phải chỉ có 6 viện dành cho cung tần mỹ nữ mà tùy theo từng thời kỳ số lượng các viện không giống nhau. Dưới thời Gia Long, Lục viện chỉ có viện Thuận Huy và điện Trinh Minh (xây năm 1810 dành cho các bà Nhất, Nhị giai phi), thời Minh Mạng có 6 viện, đến đầu thời Thiệu Trị sau khi xây thêm hai viện Đoan Thuận, Đoan Hòa (1843) thời điểm này Lục viện đã lên đến 11 viện (Thuận Huy viện, Tần Trang viện, Lý Thuận viện, Đoan Huy viện, Đoan Trang viện, Đ",
+          "metadata": {
+            "title": "Hoàng thành Huế"
+          }
+        },
+        {
+          "text": "xây dựng thêm. Đến năm Minh Mạng thứ 3 (1822), nhà Vua đổi tên là Tử Cấm thành, nghĩa là \"Tòa thành cấm màu tía\".\nTheo nghĩa Hán tự, chữ Tử có nghĩa là màu tím, lấy ý theo thần thoại: Tử Vi Viên ở trên trời là nơi ở của Trời, Vua là con Trời nên nơi ở của Vua cũng gọi là Tử, Cấm Thành là khu thành cấm dân thường ra vào. Trong Tử Cấm thành có khoảng 50 công trình kiến trúc với quy mô lớn nhỏ khác nhau được phân chia làm nhiều khu vực, tổng số công trình đó biến động qua các thời kỳ lịch sử.\n\nĐại Cung môn\nĐại Cung môn (chữ Hán: 大宮門) là cửa chính vào Tử Cấm Thành, có 5 gian (không chái) được làm ",
+          "metadata": {
+            "title": "Hoàng thành Huế"
+          }
+        }
+      ],
+      "contexts": [
+        "ải Định cho xây vào năm 1921-1923 cùng thời gian với xây lăng để làm nơi sinh hoạt của vua trong hoàng cung. Sau này, vua Bảo Đại cho tu sửa lại điện, tân trang các tiện nghi Tây phương và cùng hoàng hậu Nam Phương dọn về ở tại đây.\n\nĐiện Cần Chánh\nĐiện Cần Chánh trong Tử Cấm thành (Huế), được xây dựng năm Gia Long thứ 3 (1804), sau còn được tu bổ nhiều lần. Điện là nơi vua thiết triều, thường tiếp sứ bộ ngoại giao, tổ chức yến tiệc của hoàng gia và triều đình của triều Nguyễn, hiện nay đã trở thành phế tích do bị phá huỷ từ năm 1947.\n\nLầu Thái Bình\nLầu Thái Bình hay Thái Bình Lâu được vua Khả",
+        "9, Ngô Côn đem quân đánh Bắc Ninh, quan Tiểu phủ Ông Ích Khiêm đánh thắng một trận lớn, phá tan quân giặc và Ngô Côn bị bắn chết.\nNgô Côn chết rồi thì đồng đảng chia làm 3 phe tiếp tục cướp phá các tỉnh mạn ngược ở miền Bắc: phe Cờ Đen của Lưu Vĩnh Phúc, phe Cờ Vàng của tướng Hoàng Sùng Anh, phe Cờ Trắng của Bàn Văn Nhị và Lương Văn Lợi.\nQuan Trung quân Đoàn Thọ được gửi từ Kinh ra làm Tổng thống quân vụ Bắc Kỳ. Ông liền kéo quân lên Lạng Sơn. Bọn giặc Khách là Tô Tứ thình lình nổi lên nửa đêm vào chiếm thành giết chết Đoàn Thọ. Võ Trọng Bình may mắn chạy thoát được. Triều đình Huế lại sai Hoà",
+        "xanh Thanh Hóa, ở trước và sau mỗi hệ thống có 9 cấp bậc. Hai bên thành bậc cấp đắp hình rồng ở giữa là giới hạn lối đi chỉ dành riêng cho vua.\nKiến trúc của Hiển Lâm Các được chia làm 3 phần rõ rệt. Tầng 1 có tất cả 5 gian, kiến trúc của tầng 1 được xem là sắc sảo với những bản điêu khắc đạt đến trình độ điêu khắc tinh xảọ Tại các cột, kèo của tầng 1, các bản điêu khắc có in hình rồng, hoa, lá có giá trị rất cao về mặt kiến trúc. Ở hàng cột 3 tính từ mặt trước, dựng một dãy đố bản, giữa mỗi gian trổ một cửa vòm. Các hệ thống kèo, liên ba, đố bản ở tầng này đều chạm nổi các mô típ hình rồng cá",
+        "nơi ở của Thất giai quý nhân, Bát giai mỹ nhân và Cửu giai tài nhân.\nViện Đoan Tường (端祥院)\nTuy nhiên, tra cứu trong sử nhà Nguyễn thì Lục viện không phải chỉ có 6 viện dành cho cung tần mỹ nữ mà tùy theo từng thời kỳ số lượng các viện không giống nhau. Dưới thời Gia Long, Lục viện chỉ có viện Thuận Huy và điện Trinh Minh (xây năm 1810 dành cho các bà Nhất, Nhị giai phi), thời Minh Mạng có 6 viện, đến đầu thời Thiệu Trị sau khi xây thêm hai viện Đoan Thuận, Đoan Hòa (1843) thời điểm này Lục viện đã lên đến 11 viện (Thuận Huy viện, Tần Trang viện, Lý Thuận viện, Đoan Huy viện, Đoan Trang viện, Đ",
+        "xây dựng thêm. Đến năm Minh Mạng thứ 3 (1822), nhà Vua đổi tên là Tử Cấm thành, nghĩa là \"Tòa thành cấm màu tía\".\nTheo nghĩa Hán tự, chữ Tử có nghĩa là màu tím, lấy ý theo thần thoại: Tử Vi Viên ở trên trời là nơi ở của Trời, Vua là con Trời nên nơi ở của Vua cũng gọi là Tử, Cấm Thành là khu thành cấm dân thường ra vào. Trong Tử Cấm thành có khoảng 50 công trình kiến trúc với quy mô lớn nhỏ khác nhau được phân chia làm nhiều khu vực, tổng số công trình đó biến động qua các thời kỳ lịch sử.\n\nĐại Cung môn\nĐại Cung môn (chữ Hán: 大宮門) là cửa chính vào Tử Cấm Thành, có 5 gian (không chái) được làm "
+      ],
+      "timing_breakdown": {
+        "llm_seconds": 2.2266627000062726
+      }
+    },
+    {
+      "id": "Q020",
+      "category": "complex_reasoning",
+      "question": "Hai cha con cựu hoàng Thành Thái và Duy Tân đã bị thực dân Pháp đày ra cùng một hòn đảo nào vào năm 1916, vì biến cố gì liên quan đến Việt Nam Quang phục Hội và điều gì xảy ra với mỗi người sau Chiến tranh thế giới thứ hai?",
+      "ground_truth": "Cả hai cha con bị đày ra đảo Réunion (Ấn Độ Dương) vào năm 1916 sau khi vua Duy Tân bí mật liên lạc với các lãnh tụ Việt Nam Quang phục Hội như Thái Phiên, Trần Cao Vân dự định khởi nghĩa nhưng kế hoạch bại lộ. Trong Thế chiến II, Duy Tân gia nhập quân Đồng Minh và tử nạn máy bay năm 1945 ở Cộng hòa Trung Phi; còn Thành Thái đến tháng 5 năm 1947 mới được phép về Việt Nam sống tại Vũng Tàu rồi mất năm 1954 ở Sài Gòn.",
+      "source_titles": [
+        "Thành Thái",
+        "Duy Tân"
+      ],
+      "evidences": [
+        "Đến nǎm 1916 ông bị đày ra đảo Réunion cùng với con trai là vua Duy Tân.",
+        "Đầu tháng 5 năm 1947 (sau khi vua Duy Tân mất), nhờ sự vận động của con gái và con rể của ông, vợ chồng luật sư Vương Quang Nhường, cựu hoàng Thành Thái mới được cho về Việt Nam. Ông cùng gia đình sống ở Villa Anna tại Cap Saint Jacques (Vũng Tàu ngày nay).",
+        "Năm 1916, lúc ở châu Âu có cuộc Đại chiến, ông bí mật liên lạc với các lãnh tụ Việt Nam Quang phục Hội như Thái Phiên, Trần Cao Vân dự định khởi nghĩa. Tuy nhiên, dự định bại lộ và Duy Tân bị bắt ngày 6 tháng 5 và đến ngày 3 tháng 11 năm 1916 ông bị đem an trí trên đảo Réunion ở Ấn Độ Dương.",
+        "Trong Chiến tranh thế giới thứ hai (1939 - 1945) ông gia nhập quân Đồng Minh chống phát xít Đức. Ngày 26 tháng 12 năm 1945, ông tử nạn trong vụ tai nạn máy bay ở Cộng hòa Trung Phi, khi ông mới 45 tuổi."
+      ],
+      "answer": "Dựa trên tài liệu được cung cấp:\n\n* **Hòn đảo bị đày:** Hai cha con vua Thành Thái và Duy Tân bị đày ra đảo **La Réunion** vào năm 1916 sau khi vua Duy Tân liên kết cùng Việt Nam Quang phục Hội (của nhóm Thái Phiên và Trần Cao Vân) nổi dậy nhưng thất bại.\n* **Thông tin sau Chiến tranh thế giới thứ hai:** Tài liệu **không đề cập** đến những điều xảy ra với mỗi người sau Chiến tranh thế giới thứ hai.",
+      "finish_reason": "stop",
+      "token_usage": {
+        "prompt_tokens": 954,
+        "completion_tokens": 112,
+        "total_tokens": 1066,
+        "source": "openai_usage"
+      },
+      "model_name": "gemini-2.5-flash",
+      "status": "ok",
+      "retrieved_chunks": [
+        {
+          "text": "7 đã bị ép phải thoái vị khi không phê chuẩn việc bổ nhiệm một số quan lại đã được Khâm sứ Lévêque và Hội đồng Thượng thư thỏa thuận. Hoàng tử Nguyễn Phúc Vĩnh San được đưa lên nối ngôi, tức vua Duy Tân. Cũng như vua cha Thành Thái, Duy Tân là người có tư tưởng chống Pháp. Năm 1916, ông liên kết cùng Việt Nam Quang phục Hội của nhóm Thái Phiên và Trần Cao Vân nổi dậy nhưng thất bại và bị đày ra đảo La Réunion cùng lúc với cha mình.\nNăm 1922, vua Khải Định sang Pháp để đòi hỏi nước Pháp phải cho người Việt được tham gia chính trị nhiều hơn nhưng cuộc hành trình này đã không đem lại kết quả nào.",
+          "metadata": {
+            "title": "Nhà Nguyễn"
+          }
+        },
+        {
+          "text": "Nhà Nguyễn (chữ Nôm: 茹阮, chữ Hán: 阮朝; Hán-Việt: Nguyễn triều) là triều đại quân chủ cuối cùng trong lịch sử Việt Nam. Nhà Nguyễn được thành lập sau khi Nguyễn Ánh (Gia Long) lên ngôi hoàng đế năm 1802 và kết thúc khi Bảo Đại thoái vị vào năm 1945, tổng cộng là 143 năm. Triều Nguyễn là một triều đại đánh dấu nhiều thăng trầm trong lịch sử Việt Nam, đặc biệt là cuộc xâm lược của người Pháp giữa thế kỷ 19.\nTừ năm 1802–1884, các vua nhà Nguyễn nắm toàn quyền quản lý đất nước, trải qua 4 đời vua: Gia Long, Minh Mạng, Thiệu Trị, Tự Đức. Gia Long và sau đó là Minh Mạng đã cố gắng xây dựng Việt Nam tr",
+          "metadata": {
+            "title": "Nhà Nguyễn"
+          }
+        },
+        {
+          "text": "ệp Hòa, Kiến Phúc được lập lên ngôi rồi cũng đều bị quyền thần bức hại trong khi tình hình chiến sự ngày càng bất lợi. Sau Hòa ước Quý Mùi, ngày 25 tháng 8 năm 1883, Việt Nam chính thức bị đặt dưới sự bảo hộ của Pháp.\nNgày 31 tháng 7 năm 1884, vua Kiến Phúc qua đời. Đáng lý khi đó phải tôn hoàng tử còn lại là Ưng Thị lên ngôi, nhưng Nguyễn Văn Tường và Tôn Thất Thuyết nhìn thấy không thuận mắt, vì thế lại lập người em cùng cha khác mẹ của ông tên là Ưng Lịch lên ngôi, tức là vua Hàm Nghi. Cùng năm đó, Kiên Giang quận công được lệnh đi tế Thanh Minh, nhưng trở về chậm trễ mà bị giáng xuống tước",
+          "metadata": {
+            "title": "Đồng Khánh"
+          }
+        },
+        {
+          "text": "ổ nát của chiến tranh và lụt lội... Cũng theo ông Phan Thuận An, chỉ trong hai thập niên gần đây (1987–2008), nhiều cuộc hội thảo khoa học và nhiều công trình nghiên cứu đã dần dần có cái nhìn dễ chịu hơn chứ không còn gay gắt như trước đối với vương triều này.\nTuy nhiên, trong quyển Đại cương Lịch sử Việt Nam tập II do giáo sư Đinh Xuân Lâm biên soạn (bản năm 2007) tiếp tục khẳng định \"triều Nguyễn thành lập là sự thắng thế của tập đoàn phong kiến tối phản động trong nước có tư bản nước ngoài ủng hộ\". Ông Lâm cũng cho rằng nhà Nguyễn \"là 1 nhà nước quân chủ chuyên chế tuyệt đối, tập trung cao",
+          "metadata": {
+            "title": "Nhà Nguyễn"
+          }
+        }
+      ],
+      "contexts": [
+        "7 đã bị ép phải thoái vị khi không phê chuẩn việc bổ nhiệm một số quan lại đã được Khâm sứ Lévêque và Hội đồng Thượng thư thỏa thuận. Hoàng tử Nguyễn Phúc Vĩnh San được đưa lên nối ngôi, tức vua Duy Tân. Cũng như vua cha Thành Thái, Duy Tân là người có tư tưởng chống Pháp. Năm 1916, ông liên kết cùng Việt Nam Quang phục Hội của nhóm Thái Phiên và Trần Cao Vân nổi dậy nhưng thất bại và bị đày ra đảo La Réunion cùng lúc với cha mình.\nNăm 1922, vua Khải Định sang Pháp để đòi hỏi nước Pháp phải cho người Việt được tham gia chính trị nhiều hơn nhưng cuộc hành trình này đã không đem lại kết quả nào.",
+        "Nhà Nguyễn (chữ Nôm: 茹阮, chữ Hán: 阮朝; Hán-Việt: Nguyễn triều) là triều đại quân chủ cuối cùng trong lịch sử Việt Nam. Nhà Nguyễn được thành lập sau khi Nguyễn Ánh (Gia Long) lên ngôi hoàng đế năm 1802 và kết thúc khi Bảo Đại thoái vị vào năm 1945, tổng cộng là 143 năm. Triều Nguyễn là một triều đại đánh dấu nhiều thăng trầm trong lịch sử Việt Nam, đặc biệt là cuộc xâm lược của người Pháp giữa thế kỷ 19.\nTừ năm 1802–1884, các vua nhà Nguyễn nắm toàn quyền quản lý đất nước, trải qua 4 đời vua: Gia Long, Minh Mạng, Thiệu Trị, Tự Đức. Gia Long và sau đó là Minh Mạng đã cố gắng xây dựng Việt Nam tr",
+        "ệp Hòa, Kiến Phúc được lập lên ngôi rồi cũng đều bị quyền thần bức hại trong khi tình hình chiến sự ngày càng bất lợi. Sau Hòa ước Quý Mùi, ngày 25 tháng 8 năm 1883, Việt Nam chính thức bị đặt dưới sự bảo hộ của Pháp.\nNgày 31 tháng 7 năm 1884, vua Kiến Phúc qua đời. Đáng lý khi đó phải tôn hoàng tử còn lại là Ưng Thị lên ngôi, nhưng Nguyễn Văn Tường và Tôn Thất Thuyết nhìn thấy không thuận mắt, vì thế lại lập người em cùng cha khác mẹ của ông tên là Ưng Lịch lên ngôi, tức là vua Hàm Nghi. Cùng năm đó, Kiên Giang quận công được lệnh đi tế Thanh Minh, nhưng trở về chậm trễ mà bị giáng xuống tước",
+        "ổ nát của chiến tranh và lụt lội... Cũng theo ông Phan Thuận An, chỉ trong hai thập niên gần đây (1987–2008), nhiều cuộc hội thảo khoa học và nhiều công trình nghiên cứu đã dần dần có cái nhìn dễ chịu hơn chứ không còn gay gắt như trước đối với vương triều này.\nTuy nhiên, trong quyển Đại cương Lịch sử Việt Nam tập II do giáo sư Đinh Xuân Lâm biên soạn (bản năm 2007) tiếp tục khẳng định \"triều Nguyễn thành lập là sự thắng thế của tập đoàn phong kiến tối phản động trong nước có tư bản nước ngoài ủng hộ\". Ông Lâm cũng cho rằng nhà Nguyễn \"là 1 nhà nước quân chủ chuyên chế tuyệt đối, tập trung cao"
+      ],
+      "timing_breakdown": {
+        "llm_seconds": 2.0664865999715403
+      }
+    },
+    {
+      "id": "Q021",
+      "category": "complex_reasoning",
+      "question": "Khởi nghĩa Hương Khê có nguồn gốc gắn liền với sự kiện nào do Tôn Thất Thuyết và vua Hàm Nghi phát động năm 1885, và cái chết của tướng Cao Thắng năm 1893 đã ảnh hưởng thế nào đến giai đoạn cuối của cuộc khởi nghĩa do Phan Đình Phùng lãnh đạo?",
+      "ground_truth": "Khởi nghĩa Hương Khê là đỉnh cao của Phong trào Cần Vương, bùng nổ sau khi Tôn Thất Thuyết tấn công quân Pháp tại Huế (tháng 7/1885) thất bại, đưa vua Hàm Nghi ra Tân Sở (Quảng Trị) hạ chiếu Cần Vương. Sau khi tướng chế súng đắc lực là Cao Thắng tử trận năm 1893, Phan Đình Phùng mất đi trợ thủ quan trọng nhất; đến năm 1895 Pháp điều Nguyễn Thân phối hợp với Duvillier đem 3.000 quân bao vây, bít đường tiếp vận khiến nghĩa quân thiếu thốn vũ khí, lương thực, phải chạy quanh giữa núi Quạt và núi Vũ Quang rồi suy yếu sau khi Phan Đình Phùng hy sinh.",
+      "source_titles": [
+        "Phong trào Cần Vương",
+        "Phan Đình Phùng",
+        "Khởi nghĩa Hương Khê"
+      ],
+      "evidences": [
+        "Sáng mùng 5 tháng 7, Tôn Thất Thuyết đã đưa vua Hàm Nghi cùng đoàn tùy tùng rời kinh đô Huế chạy ra sơn phòng Tân Sở (Quảng Trị). Tại đây, ngày 13 tháng 7 năm 1885, Tôn Thất Thuyết, lấy danh nghĩa vua Hàm Nghi, đã hạ chiếu Cần Vương lần thứ nhất.",
+        "Năm 1893 Cao Thắng tử trận khiến Phan Đình Phùng bị mất đi một cộng sự đắc lực. Năm 1895 Pháp điều Nguyễn Thân đến phối hợp với công sứ Nghệ An là Duvillier đem 3.000 lính đi đàn áp cuộc khởi nghĩa Hương Khê. Quân chủ lực của Phan Đình Phùng bị đối phương bít đường tiếp vận, nên vũ khí, lương thực, quân số thảy đều thiếu thốn, khó bù đắp.",
+        "Lãnh đạo chính của khởi nghĩa là Đình nguyên tiến sĩ Phan Đình Phùng (1847 - 1895), và một cộng sự đắc lực của ông là tướng Cao Thắng (1864 - 1893)."
+      ],
+      "answer": "Dựa vào các tài liệu được cung cấp, tôi xin trả lời như sau:\n\n* **Sự kiện gắn liền với nguồn gốc khởi nghĩa Hương Khê:** Khởi nghĩa Hương Khê gắn liền với việc vua Hàm Nghi ban hành Chiếu Cần Vương vào tháng 7 năm 1885 do Tôn Thất Thuyết mượn danh nghĩa vua Hàm Nghi phát động để kêu gọi người Việt nổi dậy đánh Pháp giúp vua (*theo Đoạn 1 và Đoạn 3*).\n* **Ảnh hưởng của cái chết của tướng Cao Thắng (1893):** Tài liệu không đề cập đến việc cái chết của tướng Cao Thắng năm 1893 đã ảnh hưởng thế nào đến giai đoạn cuối của cuộc khởi nghĩa.",
+      "finish_reason": "stop",
+      "token_usage": {
+        "prompt_tokens": 1210,
+        "completion_tokens": 159,
+        "total_tokens": 1369,
+        "source": "openai_usage"
+      },
+      "model_name": "gemini-2.5-flash",
+      "status": "ok",
+      "retrieved_chunks": [
+        {
+          "text": "Khởi nghĩa Hương Khê (1885 - 1896) là đỉnh cao của phong trào Cần vương, và thất bại của công cuộc này cũng đã đánh dấu sự kết thúc sứ mạng lãnh đạo 10 năm chống thực dân Pháp của tầng lớp sĩ phu phong kiến Việt Nam.\nLãnh đạo chính của khởi nghĩa là Đình nguyên tiến sĩ Phan Đình Phùng (1847 - 1895), và một cộng sự đắc lực của ông là tướng Cao Thắng (1864 - 1893).\n\nGiới thiệu sơ lược\n\nTập hợp lực lượng\nSau khi vua Hàm Nghi ban chiếu Cần Vương (tháng 7 năm 1885), ở Hà Tĩnh và Nghệ An đã bùng nổ nhiều phong trào đấu tranh vũ trang. Cuộc khởi nghĩa đầu tiên là của Lê Ninh ở Trung Lễ (Đức Trung, Đứ",
+          "metadata": {
+            "title": "Khởi nghĩa Hương Khê"
+          }
+        },
+        {
+          "text": "Nhà Nguyễn (chữ Nôm: 茹阮, chữ Hán: 阮朝; Hán-Việt: Nguyễn triều) là triều đại quân chủ cuối cùng trong lịch sử Việt Nam. Nhà Nguyễn được thành lập sau khi Nguyễn Ánh (Gia Long) lên ngôi hoàng đế năm 1802 và kết thúc khi Bảo Đại thoái vị vào năm 1945, tổng cộng là 143 năm. Triều Nguyễn là một triều đại đánh dấu nhiều thăng trầm trong lịch sử Việt Nam, đặc biệt là cuộc xâm lược của người Pháp giữa thế kỷ 19.\nTừ năm 1802–1884, các vua nhà Nguyễn nắm toàn quyền quản lý đất nước, trải qua 4 đời vua: Gia Long, Minh Mạng, Thiệu Trị, Tự Đức. Gia Long và sau đó là Minh Mạng đã cố gắng xây dựng Việt Nam tr",
+          "metadata": {
+            "title": "Nhà Nguyễn"
+          }
+        },
+        {
+          "text": ". Vua Hàm Nghi và Tôn Thất Thuyết chạy ra Tân Sở thuộc Quảng Trị, tại đây Tôn Thất Thuyết mượn danh nghĩa vua Hàm Nghi phát chiếu Cần Vương kêu gọi người Việt nổi dậy đánh Pháp giúp vua. Hưởng ứng lời kêu gọi này, nhiều cuộc nổi dậy đã nổ ra trong đó tiêu biểu là những cuộc khởi nghĩa ở Ba Đình của Phạm Bành và Đinh Công Tráng, khởi nghĩa Bãi Sậy do Nguyễn Thiện Thuật chỉ huy, khởi nghĩa Hương Khê của Phan Đình Phùng và Cao Thắng, khởi nghĩa ở Hưng Hóa do Nguyễn Quang Bích lãnh đạo... Phong trào vẫn tiếp tục phát triển cả sau thời gian vua Hàm Nghi bị Pháp bắt giữ (năm 1888); nó chỉ thực sự ch",
+          "metadata": {
+            "title": "Nhà Nguyễn"
+          }
+        },
+        {
+          "text": "hiệu từ trong thành, sẽ đánh Gia Lâm và cắt đường xe lửa và điện thoại. Tuy nhiên cuộc binh biến thất bại, quân Đề Thám phải rút về, 24 người tham gia cuộc binh biến bị Pháp xử tử bằng cách chém đầu, 70 người bị xử tù chung thân.\nNăm 1916, vua Duy Tân xuất cung tham gia cuộc nổi dậy do Thái Phiên và Trần Cao Vân tổ chức. Người Pháp được mật báo kế hoạch nổi dậy. Pháp bắt Triều đình Huế phải xét xử những lãnh đạo của cuộc khởi nghĩa. Bốn đại thần gồm Thái Phiên, Trần Cao Vân, Tôn Thất Đề và Nguyễn Quang Siêu bị chém đầu ở An Hòa. Vua Duy Tân bị truất ngôi và đày đi đảo La Réunion ở Ấn Độ Dương ",
+          "metadata": {
+            "title": "Pháp thuộc"
+          }
+        },
+        {
+          "text": "Phong trào Cần Vương (chữ Nôm: 風潮勤王) nổ ra vào cuối thế kỷ 19 do đại thần nhà Nguyễn là Tôn Thất Thuyết nhân danh vua Hàm Nghi đề xướng trước cuộc xâm lược của thực dân Pháp.\n\nNguồn gốc ra đời chiếu Cần Vương\n\nTôn Thất Thuyết chủ trương chống Pháp\nTại triều đình Huế, sau khi vua Tự Đức mất (tháng 7 năm 1883) thì sự phân hóa trong nội bộ đình thần, quan lại nhà Nguyễn càng sâu sắc, triều đình phân hóa thành 2 phe rõ rệt – phe chủ chiến và phe chủ hòa. Phe chủ chiến kiên quyết không khuất phục thực dân Pháp, muốn cứu lấy sự tồn tại của đất nước, của triều đình. Còn phe chủ hòa sẵn sàng quy thuận",
+          "metadata": {
+            "title": "Phong trào Cần Vương"
+          }
+        }
+      ],
+      "contexts": [
+        "Khởi nghĩa Hương Khê (1885 - 1896) là đỉnh cao của phong trào Cần vương, và thất bại của công cuộc này cũng đã đánh dấu sự kết thúc sứ mạng lãnh đạo 10 năm chống thực dân Pháp của tầng lớp sĩ phu phong kiến Việt Nam.\nLãnh đạo chính của khởi nghĩa là Đình nguyên tiến sĩ Phan Đình Phùng (1847 - 1895), và một cộng sự đắc lực của ông là tướng Cao Thắng (1864 - 1893).\n\nGiới thiệu sơ lược\n\nTập hợp lực lượng\nSau khi vua Hàm Nghi ban chiếu Cần Vương (tháng 7 năm 1885), ở Hà Tĩnh và Nghệ An đã bùng nổ nhiều phong trào đấu tranh vũ trang. Cuộc khởi nghĩa đầu tiên là của Lê Ninh ở Trung Lễ (Đức Trung, Đứ",
+        "Nhà Nguyễn (chữ Nôm: 茹阮, chữ Hán: 阮朝; Hán-Việt: Nguyễn triều) là triều đại quân chủ cuối cùng trong lịch sử Việt Nam. Nhà Nguyễn được thành lập sau khi Nguyễn Ánh (Gia Long) lên ngôi hoàng đế năm 1802 và kết thúc khi Bảo Đại thoái vị vào năm 1945, tổng cộng là 143 năm. Triều Nguyễn là một triều đại đánh dấu nhiều thăng trầm trong lịch sử Việt Nam, đặc biệt là cuộc xâm lược của người Pháp giữa thế kỷ 19.\nTừ năm 1802–1884, các vua nhà Nguyễn nắm toàn quyền quản lý đất nước, trải qua 4 đời vua: Gia Long, Minh Mạng, Thiệu Trị, Tự Đức. Gia Long và sau đó là Minh Mạng đã cố gắng xây dựng Việt Nam tr",
+        ". Vua Hàm Nghi và Tôn Thất Thuyết chạy ra Tân Sở thuộc Quảng Trị, tại đây Tôn Thất Thuyết mượn danh nghĩa vua Hàm Nghi phát chiếu Cần Vương kêu gọi người Việt nổi dậy đánh Pháp giúp vua. Hưởng ứng lời kêu gọi này, nhiều cuộc nổi dậy đã nổ ra trong đó tiêu biểu là những cuộc khởi nghĩa ở Ba Đình của Phạm Bành và Đinh Công Tráng, khởi nghĩa Bãi Sậy do Nguyễn Thiện Thuật chỉ huy, khởi nghĩa Hương Khê của Phan Đình Phùng và Cao Thắng, khởi nghĩa ở Hưng Hóa do Nguyễn Quang Bích lãnh đạo... Phong trào vẫn tiếp tục phát triển cả sau thời gian vua Hàm Nghi bị Pháp bắt giữ (năm 1888); nó chỉ thực sự ch",
+        "hiệu từ trong thành, sẽ đánh Gia Lâm và cắt đường xe lửa và điện thoại. Tuy nhiên cuộc binh biến thất bại, quân Đề Thám phải rút về, 24 người tham gia cuộc binh biến bị Pháp xử tử bằng cách chém đầu, 70 người bị xử tù chung thân.\nNăm 1916, vua Duy Tân xuất cung tham gia cuộc nổi dậy do Thái Phiên và Trần Cao Vân tổ chức. Người Pháp được mật báo kế hoạch nổi dậy. Pháp bắt Triều đình Huế phải xét xử những lãnh đạo của cuộc khởi nghĩa. Bốn đại thần gồm Thái Phiên, Trần Cao Vân, Tôn Thất Đề và Nguyễn Quang Siêu bị chém đầu ở An Hòa. Vua Duy Tân bị truất ngôi và đày đi đảo La Réunion ở Ấn Độ Dương ",
+        "Phong trào Cần Vương (chữ Nôm: 風潮勤王) nổ ra vào cuối thế kỷ 19 do đại thần nhà Nguyễn là Tôn Thất Thuyết nhân danh vua Hàm Nghi đề xướng trước cuộc xâm lược của thực dân Pháp.\n\nNguồn gốc ra đời chiếu Cần Vương\n\nTôn Thất Thuyết chủ trương chống Pháp\nTại triều đình Huế, sau khi vua Tự Đức mất (tháng 7 năm 1883) thì sự phân hóa trong nội bộ đình thần, quan lại nhà Nguyễn càng sâu sắc, triều đình phân hóa thành 2 phe rõ rệt – phe chủ chiến và phe chủ hòa. Phe chủ chiến kiên quyết không khuất phục thực dân Pháp, muốn cứu lấy sự tồn tại của đất nước, của triều đình. Còn phe chủ hòa sẵn sàng quy thuận"
+      ],
+      "timing_breakdown": {
+        "llm_seconds": 1.171144500025548
+      }
+    },
+    {
+      "id": "Q022",
+      "category": "complex_reasoning",
+      "question": "Vua Đồng Khánh lên ngôi năm 1885 trong hoàn cảnh nào sau biến cố ở Kinh thành Huế, và công trình điện thờ nào do Đồng Khánh xây dựng đã được con ông là Khải Định hoặc vua Thành Thái xử lý khác nhau ra sao về mặt lăng tẩm và cung điện?",
+      "ground_truth": "Sau khi triều đình Huế thất bại trước quân Pháp năm 1885 và vua Hàm Nghi cùng Tôn Thất Thuyết bỏ chạy ra Quảng Trị, người Pháp đã lập Đồng Khánh (con nuôi Tự Đức) lên ngôi. Trước khi mất, Đồng Khánh xây Điện Truy Tư để thờ cha mình là Kiên Thái Vương; khi ông đột ngột qua đời, vua Thành Thái kế vị trong cảnh kinh tế suy kiệt không xây được lăng quy củ nên đổi Điện Truy Tư thành điện Ngưng Hy để làm lăng thờ Đồng Khánh (Tư Lăng). Sau này, con trai Đồng Khánh là Khải Định lại xây dựng Điện Kiến Trung (1921–1923) và Lăng Khải Định (Ứng Lăng, từ 1920) với kiến trúc pha trộn Đông–Tây.",
+      "source_titles": [
+        "Đồng Khánh",
+        "Quần thể di tích Cố đô Huế"
+      ],
+      "evidences": [
+        "Đồng Khánh nguyên là con nuôi của vua Tự Đức. Năm 1885, sau khi triều đình Huế bị thất bại trước quân đội Pháp trong trận Kinh thành Huế, vua Hàm Nghi và Tôn Thất Thuyết bỏ chạy ra Quảng Trị, người Pháp đã lập ông lên làm vua, lập ra chính quyền",
+        "Lăng Đồng Khánh còn gọi là Tư Lăng tọa lạc giữa một vùng quê thuộc làng Cư Sĩ, xã Dương Xuân ngày trước (nay là thôn Thượng Hai, phường Thủy Xuân, thành phố Huế). Nguyên trước đây là Điện Truy Tư được vua Đồng Khánh xây dựng để thờ cha mình là Kiên Thái Vương. Khi Đồng Khánh mắc bệnh và đột ngột qua đời. Vua Thành Thái (1889-1907) kế vị trong bối cảnh đất nước gặp nhiều khó khăn, kinh tế suy kiệt nên không thể xây cất lăng tẩm quy củ cho vua tiền nhiệm, đành lấy điện Truy Tư đổi làm Ngưng Hy để thờ vua Đồng Khánh.",
+        "Điện Kiến Trung trong Tử Cấm thành (Huế) được vua Khải Định cho xây vào năm 1921-1923 cùng thời gian với xây lăng để làm nơi sinh hoạt của vua trong hoàng cung."
+      ],
+      "answer": "Dựa trên tài liệu được cung cấp, tài liệu không đề cập đến thông tin về việc vua Đồng Khánh lên ngôi năm 1885 trong hoàn cảnh nào sau biến cố ở Kinh thành Huế. \n\nTuy nhiên, tài liệu có nhắc tới việc liên quan đến điện thờ vua Đồng Khánh như sau: do vua Đồng Khánh mất sớm chưa kịp xây lăng thì vua Khải Định (vua tiền nhiệm) phải lấy điện Truy Tư đổi làm Ngưng Hy để thờ vua Đồng Khánh. \n\nTài liệu không đề cập đến việc vua Khải Định hay vua Thành Thái xử lý khác nhau ra sao về mặt lăng tẩm và cung điện ngoài chi tiết trên.",
+      "finish_reason": "stop",
+      "token_usage": {
+        "prompt_tokens": 1212,
+        "completion_tokens": 140,
+        "total_tokens": 1352,
+        "source": "openai_usage"
+      },
+      "model_name": "gemini-2.5-flash",
+      "status": "ok",
+      "retrieved_chunks": [
+        {
+          "text": "ải Định cho xây vào năm 1921-1923 cùng thời gian với xây lăng để làm nơi sinh hoạt của vua trong hoàng cung. Sau này, vua Bảo Đại cho tu sửa lại điện, tân trang các tiện nghi Tây phương và cùng hoàng hậu Nam Phương dọn về ở tại đây.\n\nĐiện Cần Chánh\nĐiện Cần Chánh trong Tử Cấm thành (Huế), được xây dựng năm Gia Long thứ 3 (1804), sau còn được tu bổ nhiều lần. Điện là nơi vua thiết triều, thường tiếp sứ bộ ngoại giao, tổ chức yến tiệc của hoàng gia và triều đình của triều Nguyễn, hiện nay đã trở thành phế tích do bị phá huỷ từ năm 1947.\n\nLầu Thái Bình\nLầu Thái Bình hay Thái Bình Lâu được vua Khả",
+          "metadata": {
+            "title": "Quần thể di tích Cố đô Huế"
+          }
+        },
+        {
+          "text": "xanh Thanh Hóa, ở trước và sau mỗi hệ thống có 9 cấp bậc. Hai bên thành bậc cấp đắp hình rồng ở giữa là giới hạn lối đi chỉ dành riêng cho vua.\nKiến trúc của Hiển Lâm Các được chia làm 3 phần rõ rệt. Tầng 1 có tất cả 5 gian, kiến trúc của tầng 1 được xem là sắc sảo với những bản điêu khắc đạt đến trình độ điêu khắc tinh xảọ Tại các cột, kèo của tầng 1, các bản điêu khắc có in hình rồng, hoa, lá có giá trị rất cao về mặt kiến trúc. Ở hàng cột 3 tính từ mặt trước, dựng một dãy đố bản, giữa mỗi gian trổ một cửa vòm. Các hệ thống kèo, liên ba, đố bản ở tầng này đều chạm nổi các mô típ hình rồng cá",
+          "metadata": {
+            "title": "Hoàng thành Huế"
+          }
+        },
+        {
+          "text": "Hoàng thành Huế (chữ Hán: 皇城) hay còn được gọi là Đại Nội (大內), là vòng thành thứ hai bên trong Kinh thành Huế, có chức năng bảo vệ các cung điện quan trọng nhất của triều đình, các miếu thờ tổ tiên nhà Nguyễn và bảo vệ Tử Cấm thành - nơi dành riêng cho vua và hoàng gia. Hoàng thành và Tử Cấm thành thường được gọi chung là Đại Nội có diện tích khoảng 520ha.\n\nLịch sử\nHoàng thành được xây dựng năm 1804, nhưng mãi đến năm 1833 đời vua Minh Mạng mới hoàn chỉnh toàn bộ hệ thống cung điện với khoảng 147 công trình.\nHoàng thành có mặt bằng gần vuông, mỗi bề khoảng 600 mét, xây bằng gạch, cao 4m, dày ",
+          "metadata": {
+            "title": "Hoàng thành Huế"
+          }
+        },
+        {
+          "text": "củ cho vua tiền nhiệm, đành lấy điện Truy Tư đổi làm Ngưng Hy để thờ vua Đồng Khánh.\n\nLăng Dục Đức\nLăng Dục Đức tên chữ An Lăng tọa lạc tại thôn Tây Nhất, làng An Cựu, xưa thuộc huyện Hương Thủy, nay thuộc phường An Cựu, thành phố Huế, cách trung tâm thành phố chưa đầy 2 km; là nơi an táng của 3 vua nhà Nguyễn: Dục Đức, Thành Thái và Duy Tân. Dục Đức lên ngôi năm 1883 được 3 ngày thì bị phế trất và mất, sau này con ông là vua Thành Thái (lên ngôi năm 1889) cho xây lăng để thờ cha đặt tên là An Lăng. Năm 1954, khi vua Thành Thái mất, thi hài được đưa về chôn tại địa điểm hiện nay trong khu vực ",
+          "metadata": {
+            "title": "Quần thể di tích Cố đô Huế"
+          }
+        },
+        {
+          "text": "Càn Thành điện (chỗ ở của vua).\nKhôn Thái điện (chỗ ở của Hoàng Quý phi),\nKiến Trung điện (từng là nơi ở của vua Bảo Đại và Hoàng hậu Nam Phương), trước đây là Minh Viễn lâu.\nNhà đọc sách và các công trình khác phục vụ cho nhu cầu sinh hoạt của nhà vua và gia đình như Thượng Thiện đường (nơi phục vụ ăn uống), Duyệt Thị đường (nhà hát hoàng cung)...\nĐến nay, trải qua bao biến động và thời gian, hàng trăm công trình kiến trúc ở Đại Nội chỉ còn lại ít ỏi chiếm không đầy một nửa con số ban đầu.\n\nĐại Nội\n\nNgọ Môn\nNgọ Môn là cổng chính phía nam của Hoàng thành Huế được xây dựng vào năm Minh Mạng 14 ",
+          "metadata": {
+            "title": "Hoàng thành Huế"
+          }
+        }
+      ],
+      "contexts": [
+        "ải Định cho xây vào năm 1921-1923 cùng thời gian với xây lăng để làm nơi sinh hoạt của vua trong hoàng cung. Sau này, vua Bảo Đại cho tu sửa lại điện, tân trang các tiện nghi Tây phương và cùng hoàng hậu Nam Phương dọn về ở tại đây.\n\nĐiện Cần Chánh\nĐiện Cần Chánh trong Tử Cấm thành (Huế), được xây dựng năm Gia Long thứ 3 (1804), sau còn được tu bổ nhiều lần. Điện là nơi vua thiết triều, thường tiếp sứ bộ ngoại giao, tổ chức yến tiệc của hoàng gia và triều đình của triều Nguyễn, hiện nay đã trở thành phế tích do bị phá huỷ từ năm 1947.\n\nLầu Thái Bình\nLầu Thái Bình hay Thái Bình Lâu được vua Khả",
+        "xanh Thanh Hóa, ở trước và sau mỗi hệ thống có 9 cấp bậc. Hai bên thành bậc cấp đắp hình rồng ở giữa là giới hạn lối đi chỉ dành riêng cho vua.\nKiến trúc của Hiển Lâm Các được chia làm 3 phần rõ rệt. Tầng 1 có tất cả 5 gian, kiến trúc của tầng 1 được xem là sắc sảo với những bản điêu khắc đạt đến trình độ điêu khắc tinh xảọ Tại các cột, kèo của tầng 1, các bản điêu khắc có in hình rồng, hoa, lá có giá trị rất cao về mặt kiến trúc. Ở hàng cột 3 tính từ mặt trước, dựng một dãy đố bản, giữa mỗi gian trổ một cửa vòm. Các hệ thống kèo, liên ba, đố bản ở tầng này đều chạm nổi các mô típ hình rồng cá",
+        "Hoàng thành Huế (chữ Hán: 皇城) hay còn được gọi là Đại Nội (大內), là vòng thành thứ hai bên trong Kinh thành Huế, có chức năng bảo vệ các cung điện quan trọng nhất của triều đình, các miếu thờ tổ tiên nhà Nguyễn và bảo vệ Tử Cấm thành - nơi dành riêng cho vua và hoàng gia. Hoàng thành và Tử Cấm thành thường được gọi chung là Đại Nội có diện tích khoảng 520ha.\n\nLịch sử\nHoàng thành được xây dựng năm 1804, nhưng mãi đến năm 1833 đời vua Minh Mạng mới hoàn chỉnh toàn bộ hệ thống cung điện với khoảng 147 công trình.\nHoàng thành có mặt bằng gần vuông, mỗi bề khoảng 600 mét, xây bằng gạch, cao 4m, dày ",
+        "củ cho vua tiền nhiệm, đành lấy điện Truy Tư đổi làm Ngưng Hy để thờ vua Đồng Khánh.\n\nLăng Dục Đức\nLăng Dục Đức tên chữ An Lăng tọa lạc tại thôn Tây Nhất, làng An Cựu, xưa thuộc huyện Hương Thủy, nay thuộc phường An Cựu, thành phố Huế, cách trung tâm thành phố chưa đầy 2 km; là nơi an táng của 3 vua nhà Nguyễn: Dục Đức, Thành Thái và Duy Tân. Dục Đức lên ngôi năm 1883 được 3 ngày thì bị phế trất và mất, sau này con ông là vua Thành Thái (lên ngôi năm 1889) cho xây lăng để thờ cha đặt tên là An Lăng. Năm 1954, khi vua Thành Thái mất, thi hài được đưa về chôn tại địa điểm hiện nay trong khu vực ",
+        "Càn Thành điện (chỗ ở của vua).\nKhôn Thái điện (chỗ ở của Hoàng Quý phi),\nKiến Trung điện (từng là nơi ở của vua Bảo Đại và Hoàng hậu Nam Phương), trước đây là Minh Viễn lâu.\nNhà đọc sách và các công trình khác phục vụ cho nhu cầu sinh hoạt của nhà vua và gia đình như Thượng Thiện đường (nơi phục vụ ăn uống), Duyệt Thị đường (nhà hát hoàng cung)...\nĐến nay, trải qua bao biến động và thời gian, hàng trăm công trình kiến trúc ở Đại Nội chỉ còn lại ít ỏi chiếm không đầy một nửa con số ban đầu.\n\nĐại Nội\n\nNgọ Môn\nNgọ Môn là cổng chính phía nam của Hoàng thành Huế được xây dựng vào năm Minh Mạng 14 "
+      ],
+      "timing_breakdown": {
+        "llm_seconds": 1.3664580999757163
+      }
+    },
+    {
+      "id": "Q023",
+      "category": "complex_reasoning",
+      "question": "Chủ quyền đối với hai quần đảo Hoàng Sa và Trường Sa cùng công trình Kinh thành Huế đã được thực thi và hoàn thiện nối tiếp qua hai triều vua Gia Long và Minh Mạng như thế nào?",
+      "ground_truth": "Với Hoàng Sa và Trường Sa: từ năm 1816 Gia Long ra lệnh tiếp thu Hoàng Sa, cắm cờ và đo thủy trình; sang thời Minh Mạng, triều đình cho xây đền, đặt bia đá, đóng cọc, trồng cây và giao Đội Hoàng Sa, Đội Bắc Hải tuần tiễu, khai thác, thu thuế và bảo vệ biên phòng hai quần đảo. Với Kinh thành Huế: Gia Long khảo sát từ năm 1803, khởi công xây từ năm 1805 và đến năm 1832 dưới triều Minh Mạng thì được hoàn chỉnh.",
+      "source_titles": [
+        "Nhà Nguyễn",
+        "Kinh thành Huế"
+      ],
+      "evidences": [
+        "Đối với hai quần đảo Hoàng Sa và Trường Sa, vua Gia Long từ năm 1816 đã chính thức ra lệnh tiếp thu Hoàng Sa, cắm cờ trên đảo và đo thủy trình. Sang triều Minh Mạng, nhà Nguyễn cho xây đền, đặt bia đá, đóng cọc và trồng cây. Đội Hoàng Sa và Đội Bắc Hải được trao nhiều nhiệm vụ hơn: khai thác, tuần tiễu, thu thuế dân trên đảo và nhiệm vụ biên phòng bảo vệ hai quần đảo.",
+        "Kinh thành Huế được vua Gia Long tiến hành khảo sát từ năm 1803, khởi công xây dựng từ 1805 và hoàn chỉnh vào năm 1832 dưới triều vua Minh Mạng."
+      ],
+      "answer": "Dựa trên tài liệu được cung cấp, ngữ cảnh chỉ đề cập đến việc xây dựng một số công trình (như Điện Cần Chánh, Thái Tổ Miếu) và việc dựng bia đá (bia đá khắc bài Ngự chế của Gia Long năm 1804 và bia đá khắc bài Ngự chế của Minh Mạng năm 1821 nói lại lịch sử xây dựng Hưng miếu và Thế miếu), chứ không đề cập đến thông tin về việc thực thi và hoàn thiện chủ quyền đối với hai quần đảo Hoàng Sa và Trường Sa. \n\nDo đó, tài liệu không đề cập đầy đủ thông tin để trả lời câu hỏi của bạn.",
+      "finish_reason": "stop",
+      "token_usage": {
+        "prompt_tokens": 982,
+        "completion_tokens": 140,
+        "total_tokens": 1122,
+        "source": "openai_usage"
+      },
+      "model_name": "gemini-2.5-flash",
+      "status": "ok",
+      "retrieved_chunks": [
+        {
+          "text": "ải Định cho xây vào năm 1921-1923 cùng thời gian với xây lăng để làm nơi sinh hoạt của vua trong hoàng cung. Sau này, vua Bảo Đại cho tu sửa lại điện, tân trang các tiện nghi Tây phương và cùng hoàng hậu Nam Phương dọn về ở tại đây.\n\nĐiện Cần Chánh\nĐiện Cần Chánh trong Tử Cấm thành (Huế), được xây dựng năm Gia Long thứ 3 (1804), sau còn được tu bổ nhiều lần. Điện là nơi vua thiết triều, thường tiếp sứ bộ ngoại giao, tổ chức yến tiệc của hoàng gia và triều đình của triều Nguyễn, hiện nay đã trở thành phế tích do bị phá huỷ từ năm 1947.\n\nLầu Thái Bình\nLầu Thái Bình hay Thái Bình Lâu được vua Khả",
+          "metadata": {
+            "title": "Quần thể di tích Cố đô Huế"
+          }
+        },
+        {
+          "text": "nhà Thần Khố (nhà kho của thần) và Thần Trù (nhà bếp của thần). Bên trái khuôn viên hiện vẫn còn 2 bia đá: bia đá dựng năm 1804 khắc bài Ngự chế của Gia Long và bia đá dựng năm 1821 khắc bài Ngự chế của Minh Mạng nói lại lịch sử xây dựng Hưng miếu và Thế miếu.\n\nThái Tổ Miếu\nThái Tổ Miếu (chữ Hán: 太祖廟) còn gọi là Thái Miếu (太廟), là miếu thờ các vị chúa Nguyễn, từ Nguyễn Hoàng đến Nguyễn Phúc Thuần. Miếu được xây dựng từ năm Gia Long 3 (1804) ở góc đông nam trong Hoàng thành, đối xứng với Thế Tổ Miếu ở phía tây nam.\nQuy mô và bố trí kiến trúc của Thái miếu gần tương tự như Thế miếu,nhưng Thái mi",
+          "metadata": {
+            "title": "Hoàng thành Huế"
+          }
+        },
+        {
+          "text": "tiết\" của vua Khải Định vào năm 1924. Sau đó, lầu Tứ Phương Vô Sự trở thành nơi cho nhà vua và hoàng gia hóng mát, cũng là nơi học tập hàng ngày của các vị hoàng tử và công chúa giai đoạn cuối triều Nguyễn.\nLầu Tứ Phương Vô Sự được xây theo phong cách kiến trúc thuộc địa, giao thoa kiến trúc Á - Âu, gồm hai tầng với diện tích lên đến 182m². Lầu Tứ Phương Vô Sự nằm trên nền đài Bắc Khuyết của Hoàng thành Huế, gần với cửa Hòa Bình - cửa bắc Hoàng thành. Tòa lầu cũng nằm trên trục \"thần đạo\" tây bắc - đông nam của Hoàng thành, nối thông các công trình quan trọng nhất Đại Nội. Trục này chạy từ Ngọ",
+          "metadata": {
+            "title": "Hoàng thành Huế"
+          }
+        },
+        {
+          "text": "hoặc chưa thấy cần làm.\n\nBất khả tể tướng\nThời Gia Long đặt quan chế trên cơ sở tham khảo thời Hậu Lê. Sang thời Minh Mạng có việc tổ chức lại bộ máy và áp dụng tới hết thời Nguyễn, theo đó đứng đầu bộ máy quan lại là tứ trụ triều đình. Khi tham khảo sử sách các đời trước cũng rất khó tìm thấy chức danh tể tướng trong hàng quan lại đầu triều:\n\nThời Tiền Lê: Đứng đầu là thái sư, thái úy, tổng quản\nThời Lý: thái sư, thái phó, thái bảo, tổng quản, tướng công\nThời Trần: lấy ba chức thái, ba chức thiếu (thiếu sư, thiếu phó, thiếu bảo), thái úy, tư đồ, tư mã, tư không. Chức Tể tướng thì thêm danh hi",
+          "metadata": {
+            "title": "Nhà Nguyễn"
+          }
+        }
+      ],
+      "contexts": [
+        "ải Định cho xây vào năm 1921-1923 cùng thời gian với xây lăng để làm nơi sinh hoạt của vua trong hoàng cung. Sau này, vua Bảo Đại cho tu sửa lại điện, tân trang các tiện nghi Tây phương và cùng hoàng hậu Nam Phương dọn về ở tại đây.\n\nĐiện Cần Chánh\nĐiện Cần Chánh trong Tử Cấm thành (Huế), được xây dựng năm Gia Long thứ 3 (1804), sau còn được tu bổ nhiều lần. Điện là nơi vua thiết triều, thường tiếp sứ bộ ngoại giao, tổ chức yến tiệc của hoàng gia và triều đình của triều Nguyễn, hiện nay đã trở thành phế tích do bị phá huỷ từ năm 1947.\n\nLầu Thái Bình\nLầu Thái Bình hay Thái Bình Lâu được vua Khả",
+        "nhà Thần Khố (nhà kho của thần) và Thần Trù (nhà bếp của thần). Bên trái khuôn viên hiện vẫn còn 2 bia đá: bia đá dựng năm 1804 khắc bài Ngự chế của Gia Long và bia đá dựng năm 1821 khắc bài Ngự chế của Minh Mạng nói lại lịch sử xây dựng Hưng miếu và Thế miếu.\n\nThái Tổ Miếu\nThái Tổ Miếu (chữ Hán: 太祖廟) còn gọi là Thái Miếu (太廟), là miếu thờ các vị chúa Nguyễn, từ Nguyễn Hoàng đến Nguyễn Phúc Thuần. Miếu được xây dựng từ năm Gia Long 3 (1804) ở góc đông nam trong Hoàng thành, đối xứng với Thế Tổ Miếu ở phía tây nam.\nQuy mô và bố trí kiến trúc của Thái miếu gần tương tự như Thế miếu,nhưng Thái mi",
+        "tiết\" của vua Khải Định vào năm 1924. Sau đó, lầu Tứ Phương Vô Sự trở thành nơi cho nhà vua và hoàng gia hóng mát, cũng là nơi học tập hàng ngày của các vị hoàng tử và công chúa giai đoạn cuối triều Nguyễn.\nLầu Tứ Phương Vô Sự được xây theo phong cách kiến trúc thuộc địa, giao thoa kiến trúc Á - Âu, gồm hai tầng với diện tích lên đến 182m². Lầu Tứ Phương Vô Sự nằm trên nền đài Bắc Khuyết của Hoàng thành Huế, gần với cửa Hòa Bình - cửa bắc Hoàng thành. Tòa lầu cũng nằm trên trục \"thần đạo\" tây bắc - đông nam của Hoàng thành, nối thông các công trình quan trọng nhất Đại Nội. Trục này chạy từ Ngọ",
+        "hoặc chưa thấy cần làm.\n\nBất khả tể tướng\nThời Gia Long đặt quan chế trên cơ sở tham khảo thời Hậu Lê. Sang thời Minh Mạng có việc tổ chức lại bộ máy và áp dụng tới hết thời Nguyễn, theo đó đứng đầu bộ máy quan lại là tứ trụ triều đình. Khi tham khảo sử sách các đời trước cũng rất khó tìm thấy chức danh tể tướng trong hàng quan lại đầu triều:\n\nThời Tiền Lê: Đứng đầu là thái sư, thái úy, tổng quản\nThời Lý: thái sư, thái phó, thái bảo, tổng quản, tướng công\nThời Trần: lấy ba chức thái, ba chức thiếu (thiếu sư, thiếu phó, thiếu bảo), thái úy, tư đồ, tư mã, tư không. Chức Tể tướng thì thêm danh hi"
+      ],
+      "timing_breakdown": {
+        "llm_seconds": 0.73327030002838
+      }
+    },
+    {
+      "id": "Q024",
+      "category": "complex_reasoning",
+      "question": "Mối liên hệ giữa vua Khải Định, viên cựu Khâm sứ Charles và vua Bảo Đại ảnh hưởng thế nào đến tuổi thơ học tập của Bảo Đại tại Pháp và cung điện nơi Bảo Đại sinh hoạt sau khi về nước?",
+      "ground_truth": "Bảo Đại (Nguyễn Phúc Vĩnh Thụy) là con trai duy nhất của vua Khải Định. Khi Bảo Đại sang Pháp học, vua cha Khải Định đã ủy thác cho cựu Khâm sứ Pháp tại Huế là ông Charles trông nom dạy dỗ, mỗi buổi trưa đi học về Bảo Đại phải ở nhà ông Charles tại phố Rue des Bourdonnais cho đến chiều tối. Sau khi về nước, Bảo Đại cho tu sửa và tân trang tiện nghi Tây phương cho Điện Kiến Trung (vốn do Khải Định xây dựng năm 1921–1923) để cùng Hoàng hậu Nam Phương sinh sống.",
+      "source_titles": [
+        "Bảo Đại",
+        "Quần thể di tích Cố đô Huế"
+      ],
+      "evidences": [
+        "Nguyễn Phúc Vĩnh Thụy, tên tục lúc bé là Mệ Vững, sinh ngày 22 tháng 10 năm 1913 tại kinh thành Huế, là con trai duy nhất của vua Khải Định, mẹ là Hoàng Thị Cúc.",
+        "Khi Bảo Đại quay về Pháp, vua cha Khải Định đã uỷ thác cho ông Charles trông nom con trai. Hàng ngày, cứ vào buổi trưa, đi học về, Bảo Đại đến nhà của ông Charles ở phố Rue des Bourdonnais và ở đó không được đi đâu cho đến chiều tối.",
+        "Điện Kiến Trung trong Tử Cấm thành (Huế) được vua Khải Định cho xây vào năm 1921-1923 cùng thời gian với xây lăng để làm nơi sinh hoạt của vua trong hoàng cung. Sau này, vua Bảo Đại cho tu sửa lại điện, tân trang các tiện nghi Tây phương và cùng hoàng hậu Nam Phương dọn về ở tại đây."
+      ],
+      "answer": "Dựa trên tài liệu được cung cấp, tài liệu chỉ đề cập đến việc ông Charles theo dõi việc học tập, đưa Bảo Đại đi nghỉ ở Vichy hoặc Prades, coi Bảo Đại gần như con cháu trong nhà, và thời khóa biểu thời niên thiếu của Bảo Đại được quy định chặt chẽ để chuẩn bị cho việc làm vua tương lai. \n\nTuy nhiên, tài liệu **không đề cập** đến mối liên hệ cụ thể giữa vua Khải Định, viên cựu Khâm sứ Charles và vua Bảo Đại đã ảnh hưởng thế nào đến tuổi thơ học tập tại Pháp cũng như cung điện nơi Bảo Đại sinh hoạt sau khi về nước. Do đó, tài liệu không đủ thông tin để trả lời phần này.",
+      "finish_reason": "stop",
+      "token_usage": {
+        "prompt_tokens": 1132,
+        "completion_tokens": 149,
+        "total_tokens": 1281,
+        "source": "openai_usage"
+      },
+      "model_name": "gemini-2.5-flash",
+      "status": "ok",
+      "retrieved_chunks": [
+        {
+          "text": "nhà của ông Charles ở phố Rue des Bourdonnais và ở đó không được đi đâu cho đến chiều tối.\nNgoài việc theo dõi từng bước việc học tập tại trường mà trong dịp hè còn đưa Bảo Đại đi nghỉ ở Vichy hay tại nhà riêng ở Prades. Có thể nói ông Charles coi Bảo Đại gần như con cháu trong nhà. Thời khoá biểu trong những năm niên thiếu của Bảo Đại đã được quy định chặt chẽ, chính xác, thích hợp với việc dạy làm vua trong tương lai. Ngoài giờ lên lớp buổi sáng, thời gian còn lại là làm những bài tập rất chuyên cần cùng với vài người đồng hương.\nTừ niên khóa 1930, Bảo Đại vào học trường Sciences Po. Bảo Đại",
+          "metadata": {
+            "title": "Bảo Đại"
+          }
+        },
+        {
+          "text": "\". Bà được mô tả là vui mừng hợp ý, ban thưởng cho vua rất nhiều.\n\nQua đời và an táng\nNăm 1901, mùng 5 tháng 4 (tức 22 tháng 5 năm 1901), Thái thái hoàng thái hậu qua đời, thọ 91 tuổi\nVua truyền đem tin quốc hiếu bố cáo cho trong ngoài, nói:\n\nNgày Tân sửu (ngày 6), đặt án cúng ở cung Gia Thọ, mỗi ngày tế điện ba lần. Hôm ấy tế điện buổi sáng, vua đích thân tới làm lễ, trở đi sai tôn tước luân phiên làm lễ.\nNgày Nhâm tuất (ngày 27) xây dựng sơn lăng. Trước là trong niên hiệu Tự Đức đã cho xây thạch thất huyền cung và thành gạch ba mặt trong Vạn niên đại cát cục bên trái Xương lăng (ở sơn phận x",
+          "metadata": {
+            "title": "Từ Dụ"
+          }
+        },
+        {
+          "text": ").\nNgay từ năm lên 9 tuổi (1800), hoàng tử Đảm đã được vua cha đưa theo ra trận. Ông sẵn tính thông minh, thường được vua cha khuyên nhủ học hành. Năm 14 tuổi (đầu năm 1805), có lần ông trộm lấy thuyền của vua cha đi chơi sông Hương, bị phạt đánh mắng; các thị thần Nguyễn Huỳnh Đức, Lê Văn Duyệt cố sức xin cho nhưng không được. Vua Gia Long sau đó cắt cử Đặng Đức Siêu dạy học, đồng thời sai người ngày ngày vào phủ giám sát việc học của hoàng tử. Từ đó hoàng tử Đảm ngày càng tiến bộ.\n\nThái tử\nCon thứ nhất của hoàng đế Gia Long là Hoàng thái tử Nguyễn Phúc Cảnh mất sớm vào năm 1801. Do Thái tử C",
+          "metadata": {
+            "title": "Minh Mạng"
+          }
+        },
+        {
+          "text": "1847 theo di chiếu của vua cha Thiệu Trị. Bấy giờ ông mới có 19 tuổi.\n\nQuan lại dưới thời Tự Đức\nTự Đức là một vị vua chăm chỉ, ngay từ năm Canh Tuất (1850) vua sai Nguyễn Tri Phương làm Kinh lược Đại sứ 6 tỉnh Nam Kỳ, Phan Thanh Giản làm Kinh lược Đại sứ Bình Định, Phú Yên, Khánh Hòa và Bình Thuận, Nguyễn Đăng Giai làm Kinh lược Đại sứ Hà Tĩnh, Nghệ An, Thanh Hóa. Các đại thần này đi khám xét công việc các quan lại và sự làm ăn trong dân gian, có điều gì hay dở phải dâng sớ tâu về Kinh đô cho vua biết.\nPhần lớn triều thần thời Tự Đức là những người hấp thụ nền giáo dục Nho giáo nên không cập ",
+          "metadata": {
+            "title": "Tự Đức"
+          }
+        },
+        {
+          "text": "hãy đối xử tử tế với người Âu nhưng hết sức cảnh giác trước các tham vọng của họ.\nLý do thực sự Gia Long chọn hoàng tử Đảm nối ngôi vẫn chưa chắc chắn. Theo sử gia Nguyễn Quang Trung Tiến, tiến sĩ khoa học thuộc Trường đại học Khoa học (Đại học Huế), lý do Gia Long không chọn Mỹ Đường là vì sợ những ảnh hưởng của Pháp đến triều đình: Mỹ Đường vốn là người chịu nhiều ảnh hưởng của đạo Công giáo từ người Pháp giống như cha của ông. Còn học giả Nicole-Dominique Le, học giả thuộc Viện Nghiên cứu và Khảo Cứu các Nhân Chủng và Văn hóa khác nhau tại Paris (Pháp), lại cho rằng lý do quan trọng nhất Gi",
+          "metadata": {
+            "title": "Gia Long"
+          }
+        }
+      ],
+      "contexts": [
+        "nhà của ông Charles ở phố Rue des Bourdonnais và ở đó không được đi đâu cho đến chiều tối.\nNgoài việc theo dõi từng bước việc học tập tại trường mà trong dịp hè còn đưa Bảo Đại đi nghỉ ở Vichy hay tại nhà riêng ở Prades. Có thể nói ông Charles coi Bảo Đại gần như con cháu trong nhà. Thời khoá biểu trong những năm niên thiếu của Bảo Đại đã được quy định chặt chẽ, chính xác, thích hợp với việc dạy làm vua trong tương lai. Ngoài giờ lên lớp buổi sáng, thời gian còn lại là làm những bài tập rất chuyên cần cùng với vài người đồng hương.\nTừ niên khóa 1930, Bảo Đại vào học trường Sciences Po. Bảo Đại",
+        "\". Bà được mô tả là vui mừng hợp ý, ban thưởng cho vua rất nhiều.\n\nQua đời và an táng\nNăm 1901, mùng 5 tháng 4 (tức 22 tháng 5 năm 1901), Thái thái hoàng thái hậu qua đời, thọ 91 tuổi\nVua truyền đem tin quốc hiếu bố cáo cho trong ngoài, nói:\n\nNgày Tân sửu (ngày 6), đặt án cúng ở cung Gia Thọ, mỗi ngày tế điện ba lần. Hôm ấy tế điện buổi sáng, vua đích thân tới làm lễ, trở đi sai tôn tước luân phiên làm lễ.\nNgày Nhâm tuất (ngày 27) xây dựng sơn lăng. Trước là trong niên hiệu Tự Đức đã cho xây thạch thất huyền cung và thành gạch ba mặt trong Vạn niên đại cát cục bên trái Xương lăng (ở sơn phận x",
+        ").\nNgay từ năm lên 9 tuổi (1800), hoàng tử Đảm đã được vua cha đưa theo ra trận. Ông sẵn tính thông minh, thường được vua cha khuyên nhủ học hành. Năm 14 tuổi (đầu năm 1805), có lần ông trộm lấy thuyền của vua cha đi chơi sông Hương, bị phạt đánh mắng; các thị thần Nguyễn Huỳnh Đức, Lê Văn Duyệt cố sức xin cho nhưng không được. Vua Gia Long sau đó cắt cử Đặng Đức Siêu dạy học, đồng thời sai người ngày ngày vào phủ giám sát việc học của hoàng tử. Từ đó hoàng tử Đảm ngày càng tiến bộ.\n\nThái tử\nCon thứ nhất của hoàng đế Gia Long là Hoàng thái tử Nguyễn Phúc Cảnh mất sớm vào năm 1801. Do Thái tử C",
+        "1847 theo di chiếu của vua cha Thiệu Trị. Bấy giờ ông mới có 19 tuổi.\n\nQuan lại dưới thời Tự Đức\nTự Đức là một vị vua chăm chỉ, ngay từ năm Canh Tuất (1850) vua sai Nguyễn Tri Phương làm Kinh lược Đại sứ 6 tỉnh Nam Kỳ, Phan Thanh Giản làm Kinh lược Đại sứ Bình Định, Phú Yên, Khánh Hòa và Bình Thuận, Nguyễn Đăng Giai làm Kinh lược Đại sứ Hà Tĩnh, Nghệ An, Thanh Hóa. Các đại thần này đi khám xét công việc các quan lại và sự làm ăn trong dân gian, có điều gì hay dở phải dâng sớ tâu về Kinh đô cho vua biết.\nPhần lớn triều thần thời Tự Đức là những người hấp thụ nền giáo dục Nho giáo nên không cập ",
+        "hãy đối xử tử tế với người Âu nhưng hết sức cảnh giác trước các tham vọng của họ.\nLý do thực sự Gia Long chọn hoàng tử Đảm nối ngôi vẫn chưa chắc chắn. Theo sử gia Nguyễn Quang Trung Tiến, tiến sĩ khoa học thuộc Trường đại học Khoa học (Đại học Huế), lý do Gia Long không chọn Mỹ Đường là vì sợ những ảnh hưởng của Pháp đến triều đình: Mỹ Đường vốn là người chịu nhiều ảnh hưởng của đạo Công giáo từ người Pháp giống như cha của ông. Còn học giả Nicole-Dominique Le, học giả thuộc Viện Nghiên cứu và Khảo Cứu các Nhân Chủng và Văn hóa khác nhau tại Paris (Pháp), lại cho rằng lý do quan trọng nhất Gi"
+      ],
+      "timing_breakdown": {
+        "llm_seconds": 1.2621644000173546
+      }
+    },
+    {
+      "id": "Q025",
+      "category": "contextual_summarization",
+      "question": "Hãy tóm tắt cuộc cải cách hành chính quy mô lớn của vua Minh Mạng năm 1831–1832: xóa bỏ thiết chế cũ nào, chia cả nước thành bao nhiêu đơn vị hành chính ở 3 kỳ và bố trí hệ thống quan lại đứng đầu tỉnh ra sao?",
+      "ground_truth": "Năm 1831–1832, vua Minh Mạng bãi bỏ chức Tổng trấn Bắc Thành và Gia Định Thành, đổi các dinh, trấn thành tỉnh (lần đầu tiên có đơn vị tỉnh ở Việt Nam). Đến năm 1832 cả nước có 31 đơn vị gồm phủ Thừa Thiên trực thuộc Trung ương và 30 tỉnh (sau chia rõ Bắc Kỳ 13 tỉnh, Trung Kỳ 11 tỉnh + phủ Thừa Thiên, Nam Kỳ 6 tỉnh). Đứng đầu tỉnh là Tổng đốc (tỉnh lớn) hoặc Tuần phủ (tỉnh nhỏ), riêng Thừa Thiên là Phủ doãn, cùng Bố chính sứ (thuế khóa, hộ khẩu, hành chính), Án sát sứ (an ninh, luật pháp) và Lãnh binh (quân sự). Ở vùng thượng du, năm 1829 ông còn bỏ chế độ thế tập của Thổ ti và đặt chức lưu quan.",
+      "source_titles": [
+        "Nhà Nguyễn",
+        "Minh Mạng"
+      ],
+      "evidences": [
+        "Đến thời Minh Mạng, để nhất thể hóa các đơn vị hành chính trong cả nước, năm 1831–1832, nhà vua thực hiện một cuộc cải cách hành chính lớn, theo đó bỏ các tổng trấn, đổi các dinh, trấn thành tỉnh. Đây là lần đầu tiên, đơn vị hành chính tỉnh xuất hiện ở Việt Nam.",
+        "Từ cuối năm 1831, Minh Mạng cho bỏ các dinh, trấn mà thành lập các tỉnh. Năm 1832 cả nước có 31 tỉnh, gồm:",
+        "Bắc Kỳ (từ này đặt ra từ năm 1834) có 13 tỉnh: Hà Nội, Sơn Tây, Hưng Hóa, Tuyên Quang, Cao Bằng, Lạng Sơn, Quảng Yên, Hải Dương, Bắc Ninh, Hưng Yên, Nam Định, Ninh Bình, Thái Nguyên.",
+        "Trung Kỳ (từ này đặt ra từ năm 1834) có 11 tỉnh và phủ Thừa Thiên, 11 tỉnh gồm: Thanh Hóa, Nghệ An, Hà Tĩnh, Quảng Bình, Quảng Trị, Quảng Nam, Quảng Ngãi, Bình Định, Phú Yên, Khánh Hòa, Bình Thuận.",
+        "Nam Kỳ (từ này đặt ra từ năm 1834) có 6 tỉnh: Phiên An (năm 1836 đổi tên thành Gia Định), Biên Hòa, Định Tường, Vĩnh Long, An Giang, Hà Tiên.",
+        "Minh Mạng đặt các quan Tổng đốc (đối với tỉnh lớn) hoặc Tuần phủ (đối với tỉnh nhỏ), riêng Phủ Thừa Thiên là Phủ doãn; và các quan Bố Chính sứ, Án sát cùng Lãnh binh để trông coi mọi việc tại từng tỉnh."
+      ],
+      "answer": "Tài liệu được cung cấp không đề cập đến thông tin chi tiết về cuộc cải cách hành chính của vua Minh Mạng năm 1831–1832.",
+      "finish_reason": "stop",
+      "token_usage": {
+        "prompt_tokens": 1149,
+        "completion_tokens": 37,
+        "total_tokens": 1186,
+        "source": "openai_usage"
+      },
+      "model_name": "gemini-2.5-flash",
+      "status": "ok",
+      "retrieved_chunks": [
+        {
+          "text": "uyết đưa ra Quảng Trị. Vua cùng bộ máy đã cố gắng đưa ra những cải cách và hỗ trợ nhằm khôi phục nền kinh tế bị phá hủy, đồng thời xây dựng và tái thiết văn hóa và giáo dục. Tuy nhiên, tình cảnh trong nước lúc đó nhiều biến động và loạn lạc khiến một phần các chính sách bị ảnh hưởng. Theo hịch Cần vương của vua Hàm Nghi, khắp các nơi trong nam ngoài bắc nổi dậy chống Pháp. Có bài ca dao nói về hoàn cảnh thời đó:\n\nNgẫm xem thế sự mà rầu,\nỞ giữa Đồng Khánh, hai đầu Hàm Nghi.\n\nĐể ổn định lại vấn đề nội trị trong nước, Tháng 8 âm lịch năm Hàm Nghi nguyên niên (1885), Vua phong Nguyễn Hữu Độ làm Cố",
+          "metadata": {
+            "title": "Đồng Khánh"
+          }
+        },
+        {
+          "text": "là Gia Định thành thông chí của Trịnh Hoài Đức, Nghệ An ký của Bùi Dương Lịch\nThể loại Gia phả thì có Mạc Thị Gia phả của Vũ Thế Dinh.\nNgoài ra còn có các tác phẩm soạn theo kiểu quy cách nhiều vấn đề khác nhau của lịch sử, nổi bật của thể loại này là bộ Lịch triều Hiến chương loại chí của Phan Huy Chú.\nNăm 1942, Giám đốc Nhà lưu trữ Đông Dương Paul Boudet cho biết rằng các tài liệu trước thế kỷ XIX (thời Nguyễn) chỉ còn lưu lại được khoảng 20 bản. Từ triều vua Minh Mạng, công tác lưu trữ mới được quan tâm. Cũng năm 1942, số lượng địa bạ ở Tàng thư lâu giữ được có tới 12.000 quyển.\n\nĐịa lý và ",
+          "metadata": {
+            "title": "Nhà Nguyễn"
+          }
+        },
+        {
+          "text": "và cơ cấu chính quyền trung ương giống như các triều đại nhà Lê trước đó. Đứng đầu nhà nước là hoàng đế, nắm mọi quyền hành trong tay. Giúp hoàng đế giải quyết giấy tờ, văn thư và ghi chép có Văn thư phòng (năm 1829 đổi là Nội các). Về việc quân quốc trọng sự thì có 4 vị Điện Đại học sĩ gọi là Tứ trụ Đại thần, đến năm 1834 trở thành viện Cơ mật. Ngoài ra còn có Tông nhân phủ phụ trách các công việc của Hoàng gia.\nBên dưới, triều đình lập ra 6 Bộ, đứng đầu mỗi bộ là quan Thượng thư chịu trách nhiệm chỉ đạo các công việc chung của Nhà nước, các bộ gồm: Bộ Lại, Bộ Hộ, Bộ Lễ, Bộ Binh, Bộ Hình và B",
+          "metadata": {
+            "title": "Nhà Nguyễn"
+          }
+        },
+        {
+          "text": "ho giáo: tàu thuyền của bất kỳ nước nào gặp rắc rối trong vùng lãnh hải của Việt Nam đều được giúp đỡ tùy theo mức độ cần thiết; điều mà các vua Nguyễn sau đều noi theo.\n\nVới các nước khu vực Đông Nam Á\nVới ba quốc gia láng giềng là Chân Lạp, Xiêm La, và Vạn Tượng; thời kỳ Gia Long cai trị cũng là thời kỳ Việt Nam khẳng định ảnh hưởng của mình.\nNăm Nhâm Tuất (1802), vua Chân Lạp là Nặc Ông Chân không theo Xiêm La nữa mà sai sứ đến xin được thần phục vua Gia Long nước Đại Việt. Ngày 2 tháng 9, Gia Long phong cho Nặc Ong Chân làm Quốc vương Cao Miên rồi sai Ngô Nhơn Tĩnh, Trần Công Đàn làm Chánh",
+          "metadata": {
+            "title": "Gia Long"
+          }
+        },
+        {
+          "text": "mà trả thù\"; nhưng trong các đánh giá về sau về sự việc này, sử sách cho rằng Nguyễn Ánh thực hiện quá tay và \"đôi lúc rất tiểu nhân\".\n\nCai trị\nCác cải cách mang xu hướng mới của nhà Tây Sơn bị Gia Long thay thế bằng kiểu cai trị và một nền giáo dục khắc nghiệt theo phong cách Nho giáo chính thống.\n\nTổ chức chính quyền\nCuối đời Tây Sơn chính sự thối nát, phong tục hủy hoại nên việc cai trị rất khó khăn, Gia Long phải sắp đặt từ đầu, sửa sang phong tục.\nÔng đã xếp đặt lại cơ cấu điều hành quốc gia: Nội cung, không đặt hoàng hậu; quan lại, không đặt chức Tể tướng để tránh lộng quyền, tổ chức đại",
+          "metadata": {
+            "title": "Gia Long"
+          }
+        }
+      ],
+      "contexts": [
+        "uyết đưa ra Quảng Trị. Vua cùng bộ máy đã cố gắng đưa ra những cải cách và hỗ trợ nhằm khôi phục nền kinh tế bị phá hủy, đồng thời xây dựng và tái thiết văn hóa và giáo dục. Tuy nhiên, tình cảnh trong nước lúc đó nhiều biến động và loạn lạc khiến một phần các chính sách bị ảnh hưởng. Theo hịch Cần vương của vua Hàm Nghi, khắp các nơi trong nam ngoài bắc nổi dậy chống Pháp. Có bài ca dao nói về hoàn cảnh thời đó:\n\nNgẫm xem thế sự mà rầu,\nỞ giữa Đồng Khánh, hai đầu Hàm Nghi.\n\nĐể ổn định lại vấn đề nội trị trong nước, Tháng 8 âm lịch năm Hàm Nghi nguyên niên (1885), Vua phong Nguyễn Hữu Độ làm Cố",
+        "là Gia Định thành thông chí của Trịnh Hoài Đức, Nghệ An ký của Bùi Dương Lịch\nThể loại Gia phả thì có Mạc Thị Gia phả của Vũ Thế Dinh.\nNgoài ra còn có các tác phẩm soạn theo kiểu quy cách nhiều vấn đề khác nhau của lịch sử, nổi bật của thể loại này là bộ Lịch triều Hiến chương loại chí của Phan Huy Chú.\nNăm 1942, Giám đốc Nhà lưu trữ Đông Dương Paul Boudet cho biết rằng các tài liệu trước thế kỷ XIX (thời Nguyễn) chỉ còn lưu lại được khoảng 20 bản. Từ triều vua Minh Mạng, công tác lưu trữ mới được quan tâm. Cũng năm 1942, số lượng địa bạ ở Tàng thư lâu giữ được có tới 12.000 quyển.\n\nĐịa lý và ",
+        "và cơ cấu chính quyền trung ương giống như các triều đại nhà Lê trước đó. Đứng đầu nhà nước là hoàng đế, nắm mọi quyền hành trong tay. Giúp hoàng đế giải quyết giấy tờ, văn thư và ghi chép có Văn thư phòng (năm 1829 đổi là Nội các). Về việc quân quốc trọng sự thì có 4 vị Điện Đại học sĩ gọi là Tứ trụ Đại thần, đến năm 1834 trở thành viện Cơ mật. Ngoài ra còn có Tông nhân phủ phụ trách các công việc của Hoàng gia.\nBên dưới, triều đình lập ra 6 Bộ, đứng đầu mỗi bộ là quan Thượng thư chịu trách nhiệm chỉ đạo các công việc chung của Nhà nước, các bộ gồm: Bộ Lại, Bộ Hộ, Bộ Lễ, Bộ Binh, Bộ Hình và B",
+        "ho giáo: tàu thuyền của bất kỳ nước nào gặp rắc rối trong vùng lãnh hải của Việt Nam đều được giúp đỡ tùy theo mức độ cần thiết; điều mà các vua Nguyễn sau đều noi theo.\n\nVới các nước khu vực Đông Nam Á\nVới ba quốc gia láng giềng là Chân Lạp, Xiêm La, và Vạn Tượng; thời kỳ Gia Long cai trị cũng là thời kỳ Việt Nam khẳng định ảnh hưởng của mình.\nNăm Nhâm Tuất (1802), vua Chân Lạp là Nặc Ông Chân không theo Xiêm La nữa mà sai sứ đến xin được thần phục vua Gia Long nước Đại Việt. Ngày 2 tháng 9, Gia Long phong cho Nặc Ong Chân làm Quốc vương Cao Miên rồi sai Ngô Nhơn Tĩnh, Trần Công Đàn làm Chánh",
+        "mà trả thù\"; nhưng trong các đánh giá về sau về sự việc này, sử sách cho rằng Nguyễn Ánh thực hiện quá tay và \"đôi lúc rất tiểu nhân\".\n\nCai trị\nCác cải cách mang xu hướng mới của nhà Tây Sơn bị Gia Long thay thế bằng kiểu cai trị và một nền giáo dục khắc nghiệt theo phong cách Nho giáo chính thống.\n\nTổ chức chính quyền\nCuối đời Tây Sơn chính sự thối nát, phong tục hủy hoại nên việc cai trị rất khó khăn, Gia Long phải sắp đặt từ đầu, sửa sang phong tục.\nÔng đã xếp đặt lại cơ cấu điều hành quốc gia: Nội cung, không đặt hoàng hậu; quan lại, không đặt chức Tể tướng để tránh lộng quyền, tổ chức đại"
+      ],
+      "timing_breakdown": {
+        "llm_seconds": 0.6092380000045523
+      }
+    },
+    {
+      "id": "Q026",
+      "category": "contextual_summarization",
+      "question": "Tóm tắt nguyên nhân và những biện pháp tài chính mà vua Tự Đức phải thực hiện trong giai đoạn 1861–1869 để xoay xở trả khoản chiến phí nặng nề theo Hòa ước Nhâm Tuất 1862.",
+      "ground_truth": "Do ngân khố hoàng gia kiệt quệ khi phải trả chiến phí 4 triệu franc Pháp trong Hòa ước 1862, vua Tự Đức đã dùng hàng loạt biện pháp: cho phép phạm nhân nộp tiền chuộc tự do (1861); bán chức tước phẩm hàm (1864: 1.000 quan chức cửu phẩm, 10.000 quan chức lục phẩm); sai quan tìm và khai thác mỏ khoáng sản (1864–1865); thu hồi vàng bạc ở đồ thờ trong cung điện được 72.000 lượng bạc nhưng vẫn không đủ; phái Trương Văn Uyển vào thu vét bạc vàng ở ngân khố 3 tỉnh miền Tây; và lập thuế người Minh hương, cho người Hoa đóng 302.000 quan để làm đại lý thuốc phiện ở các tỉnh phía Bắc Quảng Bình (1869).",
+      "source_titles": [
+        "Hòa ước Nhâm Tuất (1862)"
+      ],
+      "evidences": [
+        "Theo tiến sĩ Nguyễn Xuân Thọ, ngân khố hoàng gia kiệt quệ khiến Tự Đức gặp khó khăn trong việc thanh toán việc bồi thường chiến phí đã quy định trong Hiệp ước 1862, nhà vua phải dùng mọi biện pháp xoay xở tài chính.",
+        "Năm 1861, nhà vua cho phép các phạm nhân được trả tiền mặt để chuộc lấy tự do. Năm 1864, nhà vua lại cho phép bỏ tiền ra mua chức tước và phẩm hàm: 1.000 quan chức cửu phẩm, 10.000 quan cho chức lục phẩm (1 quan lúc đó tương đương 1 francs). Năm 1864-1865, nhà vua sai các quan lại đi tìm và khai thác mỏ khoáng sản. Năm 1865, nhà vua ra lệnh cho Thượng thư Bộ Lại và Bộ Lễ thu hồi vàng bạc ở các đồ thờ trong cung điện: 72.000 lượng bạc góp được qua việc thu hồi này, trị giá 100.000 đồng (450.000 francs) vẫn chưa đủ để trả nợ.",
+        "Năm 1869, nhà vua thiết lập khoản “thuế người Minh hương”. Nhà vua cho người Tàu đóng 302.000 quan để làm đại lý thuốc phiện ở các tỉnh phía Bắc Quảng Bình, trong khi dưới các triều vua trước có lệnh cấm tuyệt đối không được mang thuốc phiện vào Việt Nam, ai vi phạm lệnh cấm sẽ bị tử hình."
+      ],
+      "answer": "Dựa trên các tài liệu được cung cấp, ngữ cảnh chỉ đề cập đến việc vua Tự Đức ký kết Hòa ước bất bình đẳng 1862 và việc vua Tự Đức cùng triều thần tiến hành xúc tiến ngoại giao (cử sứ bộ Phan Thanh Giản đi Pháp và Tây Ban Nha) để chuộc lại 3 tỉnh miền Đông Nam Kỳ. \n\nTuy nhiên, tài liệu **không đề cập** đến các nguyên nhân chi tiết cụ thể và những biện pháp tài chính mà vua Tự Đức phải thực hiện trong giai đoạn 1861–1869 để xoay xở trả khoản chiến phí theo Hòa ước Nhâm Tuất 1862. Do đó, tôi không thể cung cấp thông tin này theo đúng yêu cầu chỉ dựa trên ngữ cảnh.",
+      "finish_reason": "stop",
+      "token_usage": {
+        "prompt_tokens": 1164,
+        "completion_tokens": 167,
+        "total_tokens": 1331,
+        "source": "openai_usage"
+      },
+      "model_name": "gemini-2.5-flash",
+      "status": "ok",
+      "retrieved_chunks": [
+        {
+          "text": ".\nViệc xây lăng Vạn Niên, người dân buộc phải làm những việc khổ sai quá sức người, ngày cũng như đêm, ròng rã trong suốt mấy năm trường, họ rất bất bình Tự Đức. Dân chúng có câu ca dao:\n\nNhà Nguyễn cử sứ thần đi Pháp xin chuộc đất\nSau khi ký kết với đại diện của Pháp Hòa ước bất bình đẳng 1862, vua Tự Đức và triều thần tiến hành xúc tiến ngoại giao để chuộc lại đất 3 tỉnh miền Đông Nam kỳ vừa mất theo điều khoản số 3 của hoà ước. Cơ sở để vua Tự Đức cử sứ bộ Phan Thanh Giản đi Pháp và Tây Ban Nha dựa vào nội dung điều 6 của Hiệp ước Nhâm Tuất, rằng \"khi nền hòa bình được thiết lập, nếu cần gi",
+          "metadata": {
+            "title": "Hòa ước Nhâm Tuất (1862)"
+          }
+        },
+        {
+          "text": "ộp một nửa, hạn cho 3 năm, thì chiếu lệ thu cả thuế.\nTheo Việt Nam sử lược, Minh Mạng còn đặt lệ đánh thuế muối. Mỗi ruộng muối 1 năm phải nộp bằng muối từ 6 phương đến 10 phương. Mỗi phương nộp bằng tiền thì phải nộp từ 3 tiền đến 4 tiền 30 đồng. Còn các thuế mỏ, thuế sản vật,... thì cơ bản cũng theo lệ Gia Long đã định, chứ không thay đổi gì mấy.\n\nVăn hóa\nBản thân vua Minh Mạng cũng là một học giả, đã từng làm thơ, soạn sách văn học, khuyến khích biên soạn các loại sách sử, nhất là các sách sử, địa. Nhiều người soạn sách mới, dâng sách cũ đều được nhà vua ban thưởng và khuyến khích. Các bộ s",
+          "metadata": {
+            "title": "Minh Mạng"
+          }
+        },
+        {
+          "text": "các điều khoản của hiệp ước đã ghi. Mặc dù vậy, người Pháp vẫn quyết định cử quân sang đánh chiếm Việt Nam, lập luận một cách trắng trợn rằng việc đem quân đánh chiếm Nam Kỳ đã từ lâu nằm trong dự kiến của nước Pháp, đến nay thi hành chẳng qua chỉ là tiếp tục truyền thống cũ, trung thành với một \"quốc sách\" đã được các chính phủ tiếp tục theo đuổi qua các thời kì mà thôi. Tháng 7 năm 1857, Napoleon III quyết định can thiệp vào Việt Nam bằng vũ lực. Pháp đã lấy cớ trả thù việc triều đình Huế không tiếp nhận quốc thư của Pháp do tàu chiến Catina đem đến tháng 9 năm 1856, vì cho là \"làm nhục quốc",
+          "metadata": {
+            "title": "Chiến dịch Nam Kỳ"
+          }
+        },
+        {
+          "text": "ường, Tôn Thất Thuyết họp các quan đại thần, tôn lập Ưng Hỗ lên ngôi. Ông từ chối rằng:\n\nTa còn non trẻ, sợ không kham nổi công việc.\nHai người lại tâu rằng:\n\nĐó là ý của Tiên đế, nay là mệnh trời, xin nghĩ lấy tôn miếu xã tắc làm trọng.\nRốt cục ông bị bắt phải nhận lời. Ngày 2 tháng 12 năm 1883, vua mặc áo thêu con mãng đến điện Cần Chính, lạy nhận tỷ ngọc ấn vàng truyền quốc. Vì khi đó mũ cửu long, áo bào vàng và đai ngọc chế chưa xong, đến nỗi không mặc áo bào, tấn tôn đã 3 ngày rồi cũng vẫn mặc áo thêu con mãng, và lấy niên hiệu là Kiến Phúc. Khi ấy, ông mới 15 tuổi, và mọi việc trong triề",
+          "metadata": {
+            "title": "Kiến Phúc"
+          }
+        },
+        {
+          "text": "thiếu lương thực trầm trọng bởi thóc gạo ở Nam Kỳ bị phong tỏa và cuộc nổi dậy của Lê Duy Phụng nổ ra khắp các tỉnh miền Đông Bắc Kỳ. Do đó mà Hòa ước Nhâm Tuất được ký ngày 5 tháng 6 năm 1862 tại Gia Định và vì nhiều lý do mà Hòa ước này đã bị phản đối quyết liệt ở cả Pháp lẫn Đại Nam.\nVua Tự Đức hy vọng bằng thiện chí của mình sẽ có thể đi tới sửa đổi các điều khoản của Hòa ước và chỉ 5 tháng sau đó, triều đình bắt đầu yêu cầu sửa đổi nhưng sau khi các cuộc nổi dậy ở Nam Kỳ do họ ngầm tổ chức bị Pháp dập tắt cũng như quân nổi loạn của Lê Duy Phụng hoành hành dữ dội trên đất Bắc thì các yêu c",
+          "metadata": {
+            "title": "Chiến tranh Pháp – Đại Nam"
+          }
+        }
+      ],
+      "contexts": [
+        ".\nViệc xây lăng Vạn Niên, người dân buộc phải làm những việc khổ sai quá sức người, ngày cũng như đêm, ròng rã trong suốt mấy năm trường, họ rất bất bình Tự Đức. Dân chúng có câu ca dao:\n\nNhà Nguyễn cử sứ thần đi Pháp xin chuộc đất\nSau khi ký kết với đại diện của Pháp Hòa ước bất bình đẳng 1862, vua Tự Đức và triều thần tiến hành xúc tiến ngoại giao để chuộc lại đất 3 tỉnh miền Đông Nam kỳ vừa mất theo điều khoản số 3 của hoà ước. Cơ sở để vua Tự Đức cử sứ bộ Phan Thanh Giản đi Pháp và Tây Ban Nha dựa vào nội dung điều 6 của Hiệp ước Nhâm Tuất, rằng \"khi nền hòa bình được thiết lập, nếu cần gi",
+        "ộp một nửa, hạn cho 3 năm, thì chiếu lệ thu cả thuế.\nTheo Việt Nam sử lược, Minh Mạng còn đặt lệ đánh thuế muối. Mỗi ruộng muối 1 năm phải nộp bằng muối từ 6 phương đến 10 phương. Mỗi phương nộp bằng tiền thì phải nộp từ 3 tiền đến 4 tiền 30 đồng. Còn các thuế mỏ, thuế sản vật,... thì cơ bản cũng theo lệ Gia Long đã định, chứ không thay đổi gì mấy.\n\nVăn hóa\nBản thân vua Minh Mạng cũng là một học giả, đã từng làm thơ, soạn sách văn học, khuyến khích biên soạn các loại sách sử, nhất là các sách sử, địa. Nhiều người soạn sách mới, dâng sách cũ đều được nhà vua ban thưởng và khuyến khích. Các bộ s",
+        "các điều khoản của hiệp ước đã ghi. Mặc dù vậy, người Pháp vẫn quyết định cử quân sang đánh chiếm Việt Nam, lập luận một cách trắng trợn rằng việc đem quân đánh chiếm Nam Kỳ đã từ lâu nằm trong dự kiến của nước Pháp, đến nay thi hành chẳng qua chỉ là tiếp tục truyền thống cũ, trung thành với một \"quốc sách\" đã được các chính phủ tiếp tục theo đuổi qua các thời kì mà thôi. Tháng 7 năm 1857, Napoleon III quyết định can thiệp vào Việt Nam bằng vũ lực. Pháp đã lấy cớ trả thù việc triều đình Huế không tiếp nhận quốc thư của Pháp do tàu chiến Catina đem đến tháng 9 năm 1856, vì cho là \"làm nhục quốc",
+        "ường, Tôn Thất Thuyết họp các quan đại thần, tôn lập Ưng Hỗ lên ngôi. Ông từ chối rằng:\n\nTa còn non trẻ, sợ không kham nổi công việc.\nHai người lại tâu rằng:\n\nĐó là ý của Tiên đế, nay là mệnh trời, xin nghĩ lấy tôn miếu xã tắc làm trọng.\nRốt cục ông bị bắt phải nhận lời. Ngày 2 tháng 12 năm 1883, vua mặc áo thêu con mãng đến điện Cần Chính, lạy nhận tỷ ngọc ấn vàng truyền quốc. Vì khi đó mũ cửu long, áo bào vàng và đai ngọc chế chưa xong, đến nỗi không mặc áo bào, tấn tôn đã 3 ngày rồi cũng vẫn mặc áo thêu con mãng, và lấy niên hiệu là Kiến Phúc. Khi ấy, ông mới 15 tuổi, và mọi việc trong triề",
+        "thiếu lương thực trầm trọng bởi thóc gạo ở Nam Kỳ bị phong tỏa và cuộc nổi dậy của Lê Duy Phụng nổ ra khắp các tỉnh miền Đông Bắc Kỳ. Do đó mà Hòa ước Nhâm Tuất được ký ngày 5 tháng 6 năm 1862 tại Gia Định và vì nhiều lý do mà Hòa ước này đã bị phản đối quyết liệt ở cả Pháp lẫn Đại Nam.\nVua Tự Đức hy vọng bằng thiện chí của mình sẽ có thể đi tới sửa đổi các điều khoản của Hòa ước và chỉ 5 tháng sau đó, triều đình bắt đầu yêu cầu sửa đổi nhưng sau khi các cuộc nổi dậy ở Nam Kỳ do họ ngầm tổ chức bị Pháp dập tắt cũng như quân nổi loạn của Lê Duy Phụng hoành hành dữ dội trên đất Bắc thì các yêu c"
+      ],
+      "timing_breakdown": {
+        "llm_seconds": 0.9424596999888308
+      }
+    },
+    {
+      "id": "Q027",
+      "category": "contextual_summarization",
+      "question": "Tóm tắt nguyên nhân suy giảm sức mạnh quân sự của triều Nguyễn dưới thời Tự Đức so với thời Gia Long – Minh Mạng và hệ quả của sự chênh lệch này khi Pháp nổ súng xâm lược năm 1858.",
+      "ground_truth": "Dưới thời Gia Long – Minh Mạng, quân đội nhà Nguyễn có tổ chức chính quy, trang bị hỏa khí mua từ phương Tây, tàu hơi nước và thuê sĩ quan phương Tây huấn luyện nên được xem là tân tiến nhất Đông Á. Sang thời Tự Đức, do khó khăn tài chính và tư duy bảo thủ quay lại binh pháp cổ, vũ khí và tàu hơi nước gần như không được đóng mới hay bảo trì tốt; 50 bộ binh mới có 5 súng, mỗi năm chỉ tập bắn 1 lần 6 viên đạn, lương thực lính bị ăn bớt khiến tinh thần chiến đấu sút kém. Hậu quả là khi Pháp xâm lược năm 1858, khoảng cách trang bị giữa hai bên đã quá xa.",
+      "source_titles": [
+        "Nhà Nguyễn"
+      ],
+      "evidences": [
+        "Có thể nói, quân đội nhà Nguyễn thời Minh Mạng là lực lượng quân sự tân tiến hiện đại nhất ở khu vực Đông Á, vượt trội các nước láng giềng như Trung Hoa, Thái Lan, Campuchia.",
+        "Sang thời Tự Đức, công tác quốc phòng của nhà Nguyễn bị sa sút và có sự tương phản rõ rệt với các triều vua trước. Một trong các lý do khiến tình hình quân đội suy sút là vấn đề tài chính. Vũ khí và trang thiết bị làm mới gần như không có. Trang bị bộ binh rất lạc hậu: 50 người mới có 5 súng, mỗi năm chỉ tập bắn 1 lần 6 viên đạn. Vũ khí được bảo trì cũng kém. Về thủy binh, không tàu hơi nước nào được đóng mới, thủy quân thậm chí không đủ khả năng bảo vệ bờ biển chống hải tặc.",
+        "Việc không bắt kịp với thành tựu mới của khoa học phương Tây thời Tự Đức khiến quân sự Việt Nam bị lạc hậu nhiều. Do đó, khi người Pháp vào xâm lược Việt Nam (1858), khoảng cách về trang thiết bị giữa quân đội nhà Nguyễn và quân Pháp đã khá xa."
+      ],
+      "answer": "Dựa trên tài liệu được cung cấp, ngữ cảnh chỉ đề cập đến việc quân Pháp lúc bấy giờ chỉ có khoảng 300 lính (do phần lớn đã rút lên tấn công Trung Quốc trong Chiến tranh Nha phiến), nhưng quân triều Nguyễn (chính quy và dân quân) vẫn không dám tiến công diệt hết. Khi Pháp được tăng viện, quân Nguyễn nhanh chóng vỡ trận và Pháp đã chiếm cả bốn tỉnh miền Đông Nam Kỳ. \n\nTuy nhiên, tài liệu **không đề cập** đến các nguyên nhân cụ thể dẫn đến sự suy giảm sức mạnh quân sự của triều Nguyễn dưới thời Tự Đức so với thời Gia Long – Minh Mạng. Do đó, tôi không thể tóm tắt đầy đủ phần nguyên nhân theo yêu cầu của bạn.",
+      "finish_reason": "stop",
+      "token_usage": {
+        "prompt_tokens": 735,
+        "completion_tokens": 162,
+        "total_tokens": 897,
+        "source": "openai_usage"
+      },
+      "model_name": "gemini-2.5-flash",
+      "status": "ok",
+      "retrieved_chunks": [
+        {
+          "text": "chính quy và dân quân mà cũng không dám tiến công diệt hết quân Pháp (lúc đó chỉ có độ 300 lính, bởi phần lớn đã rút lên tấn công Trung Quốc trong Chiến tranh Nha phiến). Đến khi Pháp được tăng viện thì quân Nguyễn nhanh chóng vỡ trận, Pháp chiếm cả bốn tỉnh miền Đông Nam Kỳ.\nNăm 1859, nhân dân miền Đông Nam Bộ đứng lên kháng chiến rất mạnh với các lãnh đạo như Trương Định, Nguyễn Hữu Huân, Phan Văn Đạt,... đã khiến quân Pháp gặp nhiều khó khăn. Trong 3 năm rưỡi, quân Pháp thiệt hại tới 2.000 người. Quân Pháp lúc đó đang sa lầy ở Chiến tranh Pháp – Mexico nên cũng không còn binh lực để gửi tiế",
+          "metadata": {
+            "title": "Nhà Nguyễn"
+          }
+        },
+        {
+          "text": "cy chỉ thị De Champeaux công khai cáo thị khắp nước. Quốc sử quán ghi nhận như sau:\n\nKhông những người Pháp ở Gia Định đổ một loại hóa chất gây cháy bỏng vào miệng Nguyễn Văn Tường, khi tra tấn (để khỏi la hét, gào rú), De Courcy còn đánh điện tín cho Caffort, chúa đảo Côn Đảo: \"Tầm quan trọng của những tù nhân chính trị này đòi hỏi họ phải được giám sát nghiêm ngặt với bất cứ giá nào\"; trong đó, Nguyễn Văn Tường là \"kẻ thù nguy hiểm nhất\" đối với Pháp.\nKhi ông và hai người bạn tù của ông đã bị giam giữ tại Côn Đảo, chính phủ Pháp lại chuẩn bị lưu đày họ tận Tahiti; bấy giờ, triều Đồng Khánh, ",
+          "metadata": {
+            "title": "Nguyễn Văn Tường"
+          }
+        },
+        {
+          "text": "quân Thanh phải rút ngay khỏi Bắc Kỳ và phải đòi thường thiệt hại cho Pháp 250 triệu francs (khoản tiền này sau cứ giảm dần đi). Nhưng mặc dù tình hình giao thiệp giữa Pháp và Thanh rất căng thẳng, nhưng cả đôi bên đều muốn dùng con đường thương thuyết để tránh một cuộc chiến tranh lớn. Nhưng trước những yêu sách quá đáng của Pháp, triều đình Bắc Kinh không thể nào nhượng bộ được nữa, cuối cùng, cuộc chiến tranh Pháp-Thanh cũng đã nổ ra (tháng 8 năm 1884).\nSau trận Bắc Lệ, Trung tướng Millot bị triệu hồi, Thiếu tướng Brière de l'Isle lên thay thế, để tiếp tục công việc đánh dẹp và bình định Bắ",
+          "metadata": {
+            "title": "Chiến tranh Pháp – Đại Nam"
+          }
+        }
+      ],
+      "contexts": [
+        "chính quy và dân quân mà cũng không dám tiến công diệt hết quân Pháp (lúc đó chỉ có độ 300 lính, bởi phần lớn đã rút lên tấn công Trung Quốc trong Chiến tranh Nha phiến). Đến khi Pháp được tăng viện thì quân Nguyễn nhanh chóng vỡ trận, Pháp chiếm cả bốn tỉnh miền Đông Nam Kỳ.\nNăm 1859, nhân dân miền Đông Nam Bộ đứng lên kháng chiến rất mạnh với các lãnh đạo như Trương Định, Nguyễn Hữu Huân, Phan Văn Đạt,... đã khiến quân Pháp gặp nhiều khó khăn. Trong 3 năm rưỡi, quân Pháp thiệt hại tới 2.000 người. Quân Pháp lúc đó đang sa lầy ở Chiến tranh Pháp – Mexico nên cũng không còn binh lực để gửi tiế",
+        "cy chỉ thị De Champeaux công khai cáo thị khắp nước. Quốc sử quán ghi nhận như sau:\n\nKhông những người Pháp ở Gia Định đổ một loại hóa chất gây cháy bỏng vào miệng Nguyễn Văn Tường, khi tra tấn (để khỏi la hét, gào rú), De Courcy còn đánh điện tín cho Caffort, chúa đảo Côn Đảo: \"Tầm quan trọng của những tù nhân chính trị này đòi hỏi họ phải được giám sát nghiêm ngặt với bất cứ giá nào\"; trong đó, Nguyễn Văn Tường là \"kẻ thù nguy hiểm nhất\" đối với Pháp.\nKhi ông và hai người bạn tù của ông đã bị giam giữ tại Côn Đảo, chính phủ Pháp lại chuẩn bị lưu đày họ tận Tahiti; bấy giờ, triều Đồng Khánh, ",
+        "quân Thanh phải rút ngay khỏi Bắc Kỳ và phải đòi thường thiệt hại cho Pháp 250 triệu francs (khoản tiền này sau cứ giảm dần đi). Nhưng mặc dù tình hình giao thiệp giữa Pháp và Thanh rất căng thẳng, nhưng cả đôi bên đều muốn dùng con đường thương thuyết để tránh một cuộc chiến tranh lớn. Nhưng trước những yêu sách quá đáng của Pháp, triều đình Bắc Kinh không thể nào nhượng bộ được nữa, cuối cùng, cuộc chiến tranh Pháp-Thanh cũng đã nổ ra (tháng 8 năm 1884).\nSau trận Bắc Lệ, Trung tướng Millot bị triệu hồi, Thiếu tướng Brière de l'Isle lên thay thế, để tiếp tục công việc đánh dẹp và bình định Bắ"
+      ],
+      "timing_breakdown": {
+        "llm_seconds": 1.6108509000041522
+      }
     }
   ]
 }

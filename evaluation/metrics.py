@@ -192,6 +192,7 @@ class JudgeConfig:
     max_tokens: int = 1024
     timeout: float = 120.0
     delay_seconds: float = 0.2
+    strict_accuracy: bool = False
 
     @classmethod
     def from_env(
@@ -275,6 +276,12 @@ class JudgeClient:
                 return parsed
             except Exception as exc:
                 last_exc = exc
+                if validate and isinstance(exc, ValueError) and "evidence_coverage" in str(exc):
+                    user_prompt += (
+                        "\nKiểm tra lại evidence_coverage. Với mọi ID có đáp án chuẩn, "
+                        "trả về số từ 0 đến 1, kể cả khi từ chối hoặc không tìm được bằng chứng. "
+                        "Nếu không có ý nào khớp, dùng số 0, không dùng null."
+                    )
                 time.sleep(1.5 * (attempt + 1))
         raise RuntimeError(f"LLM Judge thất bại sau 3 lần thử: {last_exc}") from last_exc
 
@@ -412,12 +419,26 @@ Dữ liệu JSON:
                 "Chấm evidence_recall riêng theo contexts. Không trả null cho các ID trên."
             )
 
+        if self.config.strict_accuracy:
+            prompt += """
+Quy tắc Accuracy bắt buộc: xác định khả năng trả lời từ category đã cho, không từ contexts.
+Ngoài các trường trên, trả thêm trường boolean refusal_only cho từng ID. Đặt true nếu
+answer chỉ từ chối, nói thiếu thông tin hoặc không đưa ra ý trả lời thực chất nào.
+Đặt false nếu answer đưa ra câu trả lời thực chất, kể cả khi chỉ trả lời một phần.
+Nếu category khác unanswerable, đánh giá độ đúng so với ground_truth kể cả khi thiếu
+bằng chứng trong contexts. Từ chối toàn bộ phải nhận accuracy=0 và evidence_coverage=0,
+dù có thể đạt faithfulness=1. Chỉ cho điểm phần ý trả lời đúng. Không thưởng cho việc
+nói tài liệu thiếu. Với unanswerable vẫn áp dụng quy tắc từ chối đúng được 1 như trên.
+"""
+
         def validate(result: dict[str, Any]) -> None:
             if result.keys() != expected.keys():
                 raise ValueError("Danh sách ID trả về không khớp với nhóm câu hỏi.")
             for qid, scores in result.items():
                 if not isinstance(scores, dict):
                     raise ValueError(f"{qid} thiếu bảng điểm")
+                if self.config.strict_accuracy and type(scores.get("refusal_only")) is not bool:
+                    raise ValueError(f"{qid} thiếu nhãn từ chối")
                 for key in ("accuracy", "faithfulness", "context_relevance", "evidence_coverage", "evidence_recall"):
                     if expected[qid]["category"] == "unanswerable" and key.startswith("evidence_"):
                         continue
@@ -431,10 +452,12 @@ Dữ liệu JSON:
         for qid, scores in raw.items():
             item = expected[qid]
             unanswerable = item["category"] == "unanswerable"
+            refused = self.config.strict_accuracy and scores["refusal_only"] and not unanswerable
             results[qid] = {
-                "accuracy": scores["accuracy"],
+                "refusal_only": scores.get("refusal_only"),
+                "accuracy": 0.0 if refused else scores["accuracy"],
                 "faithfulness": scores["faithfulness"],
-                "evidence_coverage": None if unanswerable else scores["evidence_coverage"],
+                "evidence_coverage": None if unanswerable else (0.0 if refused else scores["evidence_coverage"]),
                 "context_relevance": scores["context_relevance"] if item["contexts"] else 0.0,
                 "evidence_recall_llm": None if unanswerable else (scores["evidence_recall"] if item["contexts"] else 0.0),
                 "gen_reason": str(scores.get("gen_reason") or ""),

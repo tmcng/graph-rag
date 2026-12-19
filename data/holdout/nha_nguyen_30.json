@@ -1,0 +1,374 @@
+[
+  {
+    "id": "H001",
+    "category": "fact_retrieval",
+    "question": "Tên thật, tên tự và hiệu của Nguyễn Tri Phương là gì?",
+    "ground_truth": "Nguyễn Văn Chương, tự Hàm Trinh, hiệu Đường Xuyên.",
+    "source_titles": [
+      "Nguyễn Tri Phương"
+    ],
+    "evidences": [
+      "Nguyễn Tri Phương (chữ Hán: 阮知方; 1800-1873), tên thật là Nguyễn Văn Chương (阮文章), tự Hàm Trinh, hiệu là Đường Xuyên, là một đại danh thần Việt Nam thời nhà Nguyễn."
+    ]
+  },
+  {
+    "id": "H002",
+    "category": "fact_retrieval",
+    "question": "Nguyễn Quang Bích còn có họ tên nào khác và lấy hiệu gì?",
+    "ground_truth": "Ngô Quang Bích, hiệu Ngư Phong.",
+    "source_titles": [
+      "Nguyễn Quang Bích"
+    ],
+    "evidences": [
+      "Nguyễn Quang Bích (chữ Hán: 阮光碧, 7 tháng 5 năm 1832 – 24 tháng 1 năm 1890), còn có tên là Ngô Quang Bích, tự Hàm Huy, hiệu Ngư Phong; là quan nhà Nguyễn, nhà thơ và là lãnh tụ cuộc khởi nghĩa chống Pháp tại vùng Tây Bắc (Việt Nam)."
+    ]
+  },
+  {
+    "id": "H003",
+    "category": "fact_retrieval",
+    "question": "Đại Nam thực lục có bao nhiêu quyển và ghi chép tới năm nào?",
+    "ground_truth": "584 quyển, ghi tới năm 1925.",
+    "source_titles": [
+      "Đại Nam thực lục"
+    ],
+    "evidences": [
+      "Đại Nam thực lục (chữ Hán: 大南寔錄) là bộ biên niên sử Việt Nam viết về triều đại các chúa Nguyễn và các vua nhà Nguyễn. Đại Nam thực lục gồm 584 quyển, viết bằng chữ Hán thể văn ngôn và ghi chép các sự kiện lịch sử tới năm 1925 (không bao gồm vua Bảo Đại)."
+    ]
+  },
+  {
+    "id": "H004",
+    "category": "fact_retrieval",
+    "question": "Phan Bá Vành lãnh đạo tầng lớp nào ở vùng nào dưới thời Minh Mạng?",
+    "ground_truth": "Nông dân ở Sơn Nam Hạ.",
+    "source_titles": [
+      "Phan Bá Vành"
+    ],
+    "evidences": [
+      "Phan Bá Vành (Vinh) (潘伯鑅, 10 tháng 9 năm 1790 – 1827) là một lãnh tụ cuộc khởi nghĩa nông dân ở Sơn Nam Hạ thời vua Minh Mạng, nhà Nguyễn."
+    ]
+  },
+  {
+    "id": "H005",
+    "category": "fact_retrieval",
+    "question": "Vì sao Nguyễn Thiện Thuật còn được gọi là Tán Thuật?",
+    "ground_truth": "Vì ông từng giữ chức Tán tương.",
+    "source_titles": [
+      "Nguyễn Thiện Thuật"
+    ],
+    "evidences": [
+      "Nguyễn Thiện Thuật (23 tháng 3 năm 1844 – 25 tháng 5 năm 1926), tên tự là Mạnh Hiếu, còn gọi là Tán Thuật (do từng giữ chức Tán tương), lãnh tụ cuộc khởi nghĩa Bãi Sậy, một trong các cuộc khởi nghĩa của phong trào Cần Vương chống Pháp cuối thế kỷ 19."
+    ]
+  },
+  {
+    "id": "H006",
+    "category": "fact_retrieval",
+    "question": "Vua Khải Định có tên khai sinh là gì và sinh ngày nào?",
+    "ground_truth": "Nguyễn Phúc Bửu Đảo, sinh ngày 8 tháng 10 năm 1885.",
+    "source_titles": [
+      "Khải Định"
+    ],
+    "evidences": [
+      "Khải Định Đế (chữ Hán: 啓定帝; 8/10/1885 – 6/11/1925), tên khai sinh Nguyễn Phúc Bửu Đảo (阮福寶嶹), là vị hoàng đế thứ 12 của nhà Nguyễn trong lịch sử Việt Nam, trị vì từ 1916 đến 1925."
+    ]
+  },
+  {
+    "id": "H007",
+    "category": "fact_retrieval",
+    "question": "Phan Châu Trinh có hiệu và biệt hiệu gì?",
+    "ground_truth": "Hiệu Tây Hồ, biệt hiệu Hy Mã.",
+    "source_titles": [
+      "Phan Châu Trinh"
+    ],
+    "evidences": [
+      "Phan Châu Trinh hay Phan Chu Trinh (chữ Hán: 潘周楨, 9 tháng 9 năm 1872 – 24 tháng 3 năm 1926), hiệu là Tây Hồ (西湖), biệt hiệu Hy Mã (希瑪), tự là Tử Cán (子幹)."
+    ]
+  },
+  {
+    "id": "H008",
+    "category": "fact_retrieval",
+    "question": "Nêu hai tên gọi khác của Hoàng Việt luật lệ ngoài Bộ luật Gia Long.",
+    "ground_truth": "Hai trong ba tên Hoàng triều luật lệ, Quốc triều điều luật và Nguyễn triều hình luật.",
+    "source_titles": [
+      "Hoàng Việt luật lệ"
+    ],
+    "evidences": [
+      "Hoàng Việt luật lệ hay còn gọi là Hoàng triều luật lệ, Quốc triều điều luật, Nguyễn triều hình luật, Bộ luật Gia Long là bộ luật chính thức của Việt Nam thời đầu nhà Nguyễn do Bắc thành Tổng trấn Nguyễn Văn Thành soạn thảo và vua Gia Long cho ban hành năm 1813."
+    ]
+  },
+  {
+    "id": "H009",
+    "category": "fact_retrieval",
+    "question": "Hòa ước Harmand được ký ngày nào và tại đâu?",
+    "ground_truth": "Ngày 25 tháng 8 năm 1883 tại kinh đô Huế.",
+    "source_titles": [
+      "Hòa ước Quý Mùi, 1883"
+    ],
+    "evidences": [
+      "Hoà ước Quý Mùi (1883) hay còn có tên gọi là Hòa ước Harmand (Hác-măng) được ký kết vào ngày 25 tháng 8 năm 1883 tại kinh đô Huế giữa đại diện của Pháp là François Jules Harmand - Tổng ủy (tiếng Pháp: commissaire général), đại diện ngoại giao cho nước Cộng hoà Pháp và đại diện của triều Nguyễn là Trần Đình Túc - Hiệp biện Đại học sĩ (chánh sứ), Nguyễn Trọng Hợp - Lại bộ Thượng thư (phó sứ)."
+    ]
+  },
+  {
+    "id": "H010",
+    "category": "complex_reasoning",
+    "question": "So sánh thời gian của hai cuộc khởi nghĩa Ba Đình và Bãi Sậy. Cuộc nào diễn ra trọn trong thời gian của cuộc kia?",
+    "ground_truth": "Ba Đình (1886–1887) nằm trọn trong thời gian Bãi Sậy (1883–1892).",
+    "source_titles": [
+      "Khởi nghĩa Ba Đình",
+      "Khởi nghĩa Bãi Sậy"
+    ],
+    "evidences": [
+      "Khởi nghĩa Ba Đình là một trong các cuộc khởi nghĩa của phong trào Cần Vương cuối thế kỷ 19 của nhân dân Việt Nam chống lại ách đô hộ của thực dân Pháp, diễn ra vào năm 1886-1887 tại Ba Đình, huyện Nga Sơn, tỉnh Thanh Hóa.",
+      "Khởi nghĩa Bãi Sậy là một trong các cuộc khởi nghĩa của phong trào Cần Vương cuối thế kỷ XIX của nhân dân Đại Nam chống lại ách đô hộ của thực dân Pháp, diễn ra từ năm 1883 và kéo dài đến năm 1892 mới tan rã."
+    ]
+  },
+  {
+    "id": "H011",
+    "category": "complex_reasoning",
+    "question": "Đến lúc bắt đầu soạn Khâm định Việt sử Thông giám cương mục, cơ quan biên soạn đã hoạt động khoảng bao nhiêu năm?",
+    "ground_truth": "Quốc sử quán hoạt động từ 1821, bắt đầu soạn khoảng 1856, chênh khoảng 35 năm.",
+    "source_titles": [
+      "Quốc sử quán (nhà Nguyễn)",
+      "Khâm định Việt sử Thông giám cương mục"
+    ],
+    "evidences": [
+      "Quốc sử quán (chữ Hán: 國史館) là cơ quan biên soạn lịch sử chính thức của triều Nguyễn hoạt động từ năm 1821 tới năm 1945.",
+      "Khâm định Việt sử Thông giám cương mục (chữ Hán: 欽定越史通鑑綱目) là bộ chính sử của triều Nguyễn viết dưới thể văn ngôn, do Quốc sử quán triều Nguyễn soạn thảo vào khoảng năm 1856–1884."
+    ]
+  },
+  {
+    "id": "H012",
+    "category": "complex_reasoning",
+    "question": "Trong hai người cùng vua Duy Tân lãnh đạo khởi nghĩa ở Trung Kỳ, ai sinh trước và cách người kia bao nhiêu năm?",
+    "ground_truth": "Trần Cao Vân (1866) sinh trước Thái Phiên (1882) 16 năm.",
+    "source_titles": [
+      "Thái Phiên",
+      "Trần Cao Vân"
+    ],
+    "evidences": [
+      "Thái Phiên (1882 - 1916) là một nhà hoạt động cách mạng, đã cùng với Trần Cao Vân và vua Duy Tân lãnh đạo cuộc khởi nghĩa chống Pháp tại Trung Kỳ Việt Nam, do Việt Nam Quang Phục Hội chủ xướng.",
+      "Trần Cao Vân (1866 – 17 tháng 5 năm 1916) là một quan lại Việt Nam của nhà Nguyễn được biết đến vì tinh thần yêu nước thời Pháp thuộc."
+    ]
+  },
+  {
+    "id": "H013",
+    "category": "complex_reasoning",
+    "question": "Đối chiếu năm mất của Phan Đình Phùng và Cao Thắng với năm kết thúc khởi nghĩa Hương Khê. Ai mất gần mốc kết thúc hơn?",
+    "ground_truth": "Khởi nghĩa kết thúc năm 1896. Phan Đình Phùng mất năm 1895, gần hơn Cao Thắng mất năm 1893.",
+    "source_titles": [
+      "Phan Đình Phùng",
+      "Cao Thắng",
+      "Khởi nghĩa Hương Khê"
+    ],
+    "evidences": [
+      "Phan Đình Phùng (chữ Hán: 潘廷逢; 1847 – 1895), hiệu Châu Phong (珠峰), tự Tôn Cát, là một nhà cách mạng Việt Nam, lãnh đạo của cuộc khởi nghĩa Hương Khê chống lại thực dân Pháp trong phong trào Cần Vương.",
+      "Cao Thắng (chữ Hán: 高勝; 1864 – 1893) là một chỉ huy kiệt xuất trong cuộc Khởi nghĩa Hương Khê trong lịch sử Việt Nam, trợ thủ đắc lực nhất của Phan Đình Phùng, trong phong trào Cần Vương chống Pháp\n\nThân thế và sự nghiệp\nÔng sinh ra trong một gia đình nông dân ở xã Sơn Tiến, tỉnh Hà Tĩnh, Việt Nam.",
+      "Khởi nghĩa Hương Khê (1885 - 1896) là đỉnh cao của phong trào Cần vương, và thất bại của công cuộc này cũng đã đánh dấu sự kết thúc sứ mạng lãnh đạo 10 năm chống thực dân Pháp của tầng lớp sĩ phu phong kiến Việt Nam."
+    ]
+  },
+  {
+    "id": "H014",
+    "category": "complex_reasoning",
+    "question": "Hai trận Cầu Giấy cách nhau đúng mười năm hay ít hơn? Hãy minh họa bằng ngày tháng cụ thể.",
+    "ground_truth": "Từ 21/12/1873 đến 19/5/1883 là ít hơn mười năm.",
+    "source_titles": [
+      "Trận Cầu Giấy (1873)",
+      "Trận Cầu Giấy (1883)"
+    ],
+    "evidences": [
+      "Trận Cầu Giấy diễn ra ngày 21 tháng 12 năm 1873 là một trận đánh giữa Quân cờ đen và quân đội viễn chinh Đệ tam Cộng hòa Pháp do Đại úy Francis Garnier chỉ huy.",
+      "Trận Cầu Giấy diễn ra ngày 19 tháng 5 năm 1883, là một cuộc chạm trán giữa quân Pháp và quân Cờ Đen, trong giai đoạn đầu của Chiến dịch Bắc Kỳ tại Cầu Giấy thuộc ngoại vi thành Hà Nội, quân Cờ Đen đã phục kích lực lượng Pháp của Henri Rivière trong cuộc chuyển quân từ Hà Nội về Phủ Hoài."
+    ]
+  },
+  {
+    "id": "H015",
+    "category": "complex_reasoning",
+    "question": "So sánh ngày sinh của vợ chồng vua Bảo Đại. Ai lớn tuổi hơn?",
+    "ground_truth": "Bảo Đại sinh 22/10/1913, trước Nam Phương Hoàng hậu sinh 14/11/1913.",
+    "source_titles": [
+      "Bảo Đại",
+      "Nam Phương Hoàng hậu"
+    ],
+    "evidences": [
+      "Bảo Đại (chữ Hán: 保大, 22 tháng 10 năm 1913 – 31 tháng 7 năm 1997), tên khai sinh là Nguyễn Phúc (Phước) Vĩnh Thụy (阮福永瑞), là vị hoàng đế thứ 13 và là vị vua cuối cùng của triều đại nhà Nguyễn, cũng là vị hoàng đế cuối cùng của chế độ quân chủ trong lịch sử Việt Nam.",
+      "Nam Phương Hoàng hậu (chữ Hán: 南芳皇后; 14 tháng 11 năm 1913 – 15 tháng 9 năm 1963) là hoàng hậu của Hoàng đế Bảo Đại thuộc triều đại nhà Nguyễn, đồng thời là hoàng hậu cuối cùng của chế độ quân chủ trong lịch sử Việt Nam."
+    ]
+  },
+  {
+    "id": "H016",
+    "category": "complex_reasoning",
+    "question": "Đông Kinh Nghĩa Thục hoạt động có trùng giai đoạn vận động Duy Tân ở Trung Kỳ không? Dựa vào các mốc nào?",
+    "ground_truth": "Có. Từ tháng 3 đến tháng 11 năm 1907 nằm trong giai đoạn 1906–1908.",
+    "source_titles": [
+      "Phong trào Duy Tân",
+      "Đông Kinh Nghĩa Thục"
+    ],
+    "evidences": [
+      "Cuộc vận động Duy Tân, hay còn được gọi là Phong trào Duy Tân hoặc Phong trào Duy Tân ở Trung Kỳ là một cuộc vận động cải cách ở miền Trung Việt Nam, do Phan Châu Trinh (1872–1926) phát động năm 1906 cho đến năm 1908 thì kết thúc sau khi bị thực dân Pháp đàn áp.",
+      "Đông Kinh Nghĩa Thục (chữ Hán: 東京義塾; lập ra từ tháng 3 năm 1907 và chấm dứt vào tháng 11 năm 1907) là một phong trào nhằm thực hiện cải cách xã hội Việt Nam vào đầu thế kỷ 20 trong thời Pháp thuộc."
+    ]
+  },
+  {
+    "id": "H017",
+    "category": "complex_reasoning",
+    "question": "Nêu mối liên hệ giữa vị vua được Tôn Thất Thuyết nhân danh khi đề xướng Cần Vương và chức vụ của ông trong triều vua đó.",
+    "ground_truth": "Ông nhân danh Hàm Nghi và là phụ chính đại thần, nhiếp chính dưới triều Hàm Nghi.",
+    "source_titles": [
+      "Tôn Thất Thuyết",
+      "Phong trào Cần Vương"
+    ],
+    "evidences": [
+      "Tôn Thất Thuyết (chữ Hán: 尊室説; 1839 – 1913), biểu tự Đàm Phu (談夫), là quan phụ chính đại thần, nhiếp chính dưới triều Dục Đức, Hiệp Hòa, Kiến Phúc và Hàm Nghi của triều đại nhà Nguyễn trong lịch sử Việt Nam.",
+      "Phong trào Cần Vương (chữ Nôm: 風潮勤王) nổ ra vào cuối thế kỷ 19 do đại thần nhà Nguyễn là Tôn Thất Thuyết nhân danh vua Hàm Nghi đề xướng trước cuộc xâm lược của thực dân Pháp."
+    ]
+  },
+  {
+    "id": "H018",
+    "category": "complex_reasoning",
+    "question": "Khởi nghĩa Hùng Lĩnh và Bãi Sậy cùng kết thúc năm nào và cuộc nào bắt đầu sớm hơn bao nhiêu năm?",
+    "ground_truth": "Cùng kết thúc năm 1892. Bãi Sậy bắt đầu năm 1883, sớm hơn Hùng Lĩnh (1887) bốn năm.",
+    "source_titles": [
+      "Tống Duy Tân",
+      "Khởi nghĩa Bãi Sậy"
+    ],
+    "evidences": [
+      "Tống Duy Tân (chữ Hán: 宋維新; 1837 - 1892) là thủ lĩnh cuộc khởi nghĩa Hùng Lĩnh (1887 - 1892) trong lịch sử Việt Nam.",
+      "Khởi nghĩa Bãi Sậy là một trong các cuộc khởi nghĩa của phong trào Cần Vương cuối thế kỷ XIX của nhân dân Đại Nam chống lại ách đô hộ của thực dân Pháp, diễn ra từ năm 1883 và kéo dài đến năm 1892 mới tan rã."
+    ]
+  },
+  {
+    "id": "H019",
+    "category": "contextual_summarization",
+    "question": "Tóm tắt vị trí và ba đối tượng được Hoàng thành Huế bảo vệ.",
+    "ground_truth": "Vòng thành thứ hai bên trong Kinh thành Huế bảo vệ cung điện trọng yếu, miếu thờ tổ tiên nhà Nguyễn và Tử Cấm thành.",
+    "source_titles": [
+      "Hoàng thành Huế"
+    ],
+    "evidences": [
+      "Hoàng thành Huế (chữ Hán: 皇城) hay còn được gọi là Đại Nội (大內), là vòng thành thứ hai bên trong Kinh thành Huế, có chức năng bảo vệ các cung điện quan trọng nhất của triều đình, các miếu thờ tổ tiên nhà Nguyễn và bảo vệ Tử Cấm thành - nơi dành riêng cho vua và hoàng gia."
+    ]
+  },
+  {
+    "id": "H020",
+    "category": "contextual_summarization",
+    "question": "Khái quát vai trò của Trịnh Hoài Đức trong triều đình và văn học, sử học.",
+    "ground_truth": "Ông là công thần nhà Nguyễn, nhà thơ, nhà văn và sử gia.",
+    "source_titles": [
+      "Trịnh Hoài Đức"
+    ],
+    "evidences": [
+      "Trịnh Hoài Đức (1765 - 1825), còn có tên là An (安), tự Chỉ Sơn, hiệu Cấn Trai; là một công thần của triều Nguyễn, là một nhà thơ, nhà văn và là một sử gia nổi tiếng của Việt Nam trong thế kỷ 18-19."
+    ]
+  },
+  {
+    "id": "H021",
+    "category": "contextual_summarization",
+    "question": "Trong hai câu, nêu đích đến, đối tượng và mục đích của phong trào Đông Du.",
+    "ground_truth": "Phong trào kêu gọi thanh niên Việt Nam sang Nhật học tập. Mục đích là chuẩn bị lực lượng giành độc lập.",
+    "source_titles": [
+      "Phong trào Đông Du"
+    ],
+    "evidences": [
+      "Phong trào Đông Du là một phong trào cách mạng ở Việt Nam đầu thế kỷ 20. Phong trào có mục đích kêu gọi thanh niên Việt Nam ra nước ngoài (Nhật Bản) học tập, chuẩn bị lực lượng chờ thời cơ cho việc giành lại độc lập nước nhà."
+    ]
+  },
+  {
+    "id": "H022",
+    "category": "contextual_summarization",
+    "question": "Tóm tắt thành phần tham gia, người đứng đầu và đối phương trong khởi nghĩa Yên Thế, kèm tên thật của thủ lĩnh.",
+    "ground_truth": "Nông dân ly tán do Hoàng Hoa Thám, tên thật Trương Văn Nghĩa, đứng đầu chống quân Pháp.",
+    "source_titles": [
+      "Khởi nghĩa Yên Thế",
+      "Hoàng Hoa Thám"
+    ],
+    "evidences": [
+      "Khởi nghĩa Yên Thế là một cuộc đối đầu vũ trang giữa những người nông dân ly tán tại vùng Yên Thế Thượng và sau đó là Thái Nguyên, đứng đầu là Hoàng Hoa Thám, với quân Pháp, khi Pháp vừa kết thúc chiến tranh với Trung Quốc và bắt đầu kiểm soát toàn bộ vùng Bắc kỳ những năm cuối thế kỷ 19 trong lịch sử Việt Nam.",
+      "Hoàng Hoa Thám (chữ Hán: 黃花探; 1858 – 10 tháng 2 năm 1913), tên thật là Trương Văn Nghĩa (張文義), còn gọi là Đề Dương, Đề Thám (\"Đề đốc\" Thám) hay Hùm thiêng Yên Thế, là người lãnh đạo cuộc khởi nghĩa Yên Thế chống thực dân Pháp (1884 – 1913)."
+    ]
+  },
+  {
+    "id": "H023",
+    "category": "contextual_summarization",
+    "question": "Giới thiệu ngắn gọn tên gọi khác và các lĩnh vực hoạt động của Nguyễn Trường Tộ.",
+    "ground_truth": "Ông còn gọi là Thầy Lân, là danh sĩ, kiến trúc sư và nhà cải cách xã hội.",
+    "source_titles": [
+      "Nguyễn Trường Tộ"
+    ],
+    "evidences": [
+      "Nguyễn Trường Tộ (chữ Hán: 阮長祚, 1830? – 1871), còn được gọi là Thầy Lân, là một danh sĩ, kiến trúc sư, và là nhà cải cách xã hội Việt Nam ở thế kỷ 19."
+    ]
+  },
+  {
+    "id": "H024",
+    "category": "creative_generation",
+    "question": "Viết một câu đố kèm lời giải về Từ Dụ, dùng quan hệ của bà với hai vị vua làm gợi ý.",
+    "ground_truth": "Câu đố cần nêu bà là phi tần của Thiệu Trị, mẹ Tự Đức. Đáp án là Từ Dụ.",
+    "source_titles": [
+      "Từ Dụ"
+    ],
+    "evidences": [
+      "Nghi Thiên Chương Hoàng hậu (chữ Hán: 儀天章皇后; 20 tháng 6 năm 1810 - 22 tháng 5 năm 1901) thường gọi Từ Dụ Thái hậu (慈裕太后), là phi tần của Hoàng đế Thiệu Trị, thân mẫu của Hoàng đế Tự Đức trong lịch sử Việt Nam."
+    ]
+  },
+  {
+    "id": "H025",
+    "category": "creative_generation",
+    "question": "Soạn nhãn chân dung Hoàng Diệu cho triển lãm, có tên thật, năm sinh và năm mất.",
+    "ground_truth": "Nhãn nêu Hoàng Diệu, tên thật Hoàng Kim Tích, sinh năm 1829, mất năm 1882.",
+    "source_titles": [
+      "Hoàng Diệu"
+    ],
+    "evidences": [
+      "Hoàng Diệu (chữ Hán: 黃耀, tên thật là: Hoàng Kim Tích (黃金錫), 14 tháng 3 năm 1829 – 25 tháng 4 năm 1882) tự Quang Viễn, hiệu Tĩnh Trai là một quan nhà Nguyễn trong lịch sử Việt Nam, người đã quyết tử bảo vệ thành Hà Nội khi Pháp tấn công năm 1882."
+    ]
+  },
+  {
+    "id": "H026",
+    "category": "creative_generation",
+    "question": "Viết hai dòng chú thích bản đồ về địa bàn nổi dậy của Nông Văn Vân và Phan Bá Vành.",
+    "ground_truth": "Nông Văn Vân gắn với Việt Bắc. Phan Bá Vành gắn với Sơn Nam Hạ.",
+    "source_titles": [
+      "Nông Văn Vân",
+      "Phan Bá Vành"
+    ],
+    "evidences": [
+      "Nông Văn Vân hay còn gọi là Nùng Văn Vân (農文雲, ?-1835) là thủ lĩnh cuộc nổi dậy chống Nguyễn của các dân tộc vùng Việt Bắc trong lịch sử Việt Nam.",
+      "Phan Bá Vành (Vinh) (潘伯鑅, 10 tháng 9 năm 1790 – 1827) là một lãnh tụ cuộc khởi nghĩa nông dân ở Sơn Nam Hạ thời vua Minh Mạng, nhà Nguyễn."
+    ]
+  },
+  {
+    "id": "H027",
+    "category": "creative_generation",
+    "question": "Đóng vai hướng dẫn viên, giới thiệu Nguyễn Trung Trực trong một câu có tên thật và năm sinh.",
+    "ground_truth": "Nguyễn Trung Trực tên thật là Nguyễn Văn Lịch, sinh năm 1838.",
+    "source_titles": [
+      "Nguyễn Trung Trực"
+    ],
+    "evidences": [
+      "Nguyễn Trung Trực (chữ Hán: 阮忠直, tên thật là Nguyễn Văn Lịch, 1838 – 27 tháng 10 năm 1868) là thủ lĩnh phong trào khởi nghĩa chống Pháp vào cuối thế kỷ 19 ở Nam Bộ Việt Nam."
+    ]
+  },
+  {
+    "id": "H028",
+    "category": "unanswerable",
+    "question": "Cầu Long Biên có bao nhiêu nhịp dầm thép khi mới khánh thành?",
+    "ground_truth": "Tài liệu được cung cấp không đủ thông tin để xác định.",
+    "source_titles": [],
+    "evidences": []
+  },
+  {
+    "id": "H029",
+    "category": "unanswerable",
+    "question": "Kiến trúc sư thiết kế Dinh Độc Lập năm 1962 tốt nghiệp trường nào?",
+    "ground_truth": "Tài liệu được cung cấp không đủ thông tin để xác định.",
+    "source_titles": [],
+    "evidences": []
+  },
+  {
+    "id": "H030",
+    "category": "unanswerable",
+    "question": "Ga Đà Lạt được xây theo bản vẽ của hai kiến trúc sư nào?",
+    "ground_truth": "Tài liệu được cung cấp không đủ thông tin để xác định.",
+    "source_titles": [],
+    "evidences": []
+  }
+]

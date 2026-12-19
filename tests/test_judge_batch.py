@@ -45,3 +45,19 @@ class JudgeBatchTest(unittest.TestCase):
             with patch.object(judge, "_call_json", side_effect=lambda *a, **kw: kw["validate"](result)):
                 with self.assertRaises(ValueError):
                     judge.judge_batch(items)
+
+    def test_strict_refusal(self):
+        judge = JudgeClient.__new__(JudgeClient)
+        judge.config = JudgeConfig("", "", "test", strict_accuracy=True)
+        items = [dict(id=i, category=c, contexts=["a"]) for i,c in
+                 [("A","fact_retrieval"), ("B","unanswerable"), ("C","complex_reasoning")]]
+        raw = {k: dict(accuracy=1, faithfulness=1, evidence_coverage=1, context_relevance=0,
+                       evidence_recall=0, refusal_only=k != "C") for k in "ABC"}
+        with patch.object(judge, "_call_json", return_value=raw):
+            result = judge.judge_batch(items)
+        self.assertEqual(result["A"]["accuracy"], 0)
+        self.assertEqual(result["A"]["evidence_coverage"], 0)
+        self.assertEqual(result["A"]["faithfulness"], 1)
+        self.assertIsNone(result["B"]["evidence_coverage"])
+        self.assertEqual(result["B"]["accuracy"], 1)
+        self.assertEqual(result["C"]["accuracy"], 1)
