@@ -1,0 +1,727 @@
+{
+  "seed": 42,
+  "draws": 20000,
+  "corpus": "6b1cbc3a4e5f2bdc2ef371b9e40aec0032bdf74632f1aad96cc12021d7e465c0",
+  "splits": {
+    "original": {
+      "audit": {
+        "n": 80,
+        "evidence": 194,
+        "lead": 16,
+        "missing": 0,
+        "median_offset": 2266.0,
+        "mean_words": 38.3625
+      },
+      "curves": [
+        {
+          "method": "rag_rerank",
+          "width": 120,
+          "policy": "prefix",
+          "n": 72,
+          "chars": 552.9722222222222,
+          "phrase": 0.08558478830008119,
+          "lexical": 0.0837962962962963,
+          "placebo_phrase": 0.0008306228430356151,
+          "placebo_lexical": 0.0002012882447665056
+        },
+        {
+          "method": "rag_rerank",
+          "width": 120,
+          "policy": "window",
+          "n": 72,
+          "chars": 552.9722222222222,
+          "phrase": 0.16256286733271919,
+          "lexical": 0.1925925925925926,
+          "placebo_phrase": 0.0007840271531819829,
+          "placebo_lexical": 0.0002012882447665056
+        },
+        {
+          "method": "rag_rerank",
+          "width": 300,
+          "policy": "prefix",
+          "n": 72,
+          "chars": 1334.1805555555557,
+          "phrase": 0.2763290718212111,
+          "lexical": 0.4046296296296296,
+          "placebo_phrase": 0.001821625844773652,
+          "placebo_lexical": 0.0075117113160591414
+        },
+        {
+          "method": "rag_rerank",
+          "width": 300,
+          "policy": "window",
+          "n": 72,
+          "chars": 1334.1805555555557,
+          "phrase": 0.3152568390421538,
+          "lexical": 0.43125,
+          "placebo_phrase": 0.0016660256893111765,
+          "placebo_lexical": 0.0077175742936612494
+        },
+        {
+          "method": "rag_rerank",
+          "width": 600,
+          "policy": "prefix",
+          "n": 72,
+          "chars": 2075.1388888888887,
+          "phrase": 0.3636827511573521,
+          "lexical": 0.5481481481481482,
+          "placebo_phrase": 0.002475139375075698,
+          "placebo_lexical": 0.02197427170253257
+        },
+        {
+          "method": "rag_rerank",
+          "width": 600,
+          "policy": "window",
+          "n": 72,
+          "chars": 2075.1388888888887,
+          "phrase": 0.3636827511573521,
+          "lexical": 0.5481481481481482,
+          "placebo_phrase": 0.002475139375075698,
+          "placebo_lexical": 0.02197427170253257
+        },
+        {
+          "method": "rag_rerank",
+          "width": 1200,
+          "policy": "prefix",
+          "n": 72,
+          "chars": 2075.1388888888887,
+          "phrase": 0.3636827511573521,
+          "lexical": 0.5481481481481482,
+          "placebo_phrase": 0.002475139375075698,
+          "placebo_lexical": 0.02197427170253257
+        },
+        {
+          "method": "rag_rerank",
+          "width": 1200,
+          "policy": "window",
+          "n": 72,
+          "chars": 2075.1388888888887,
+          "phrase": 0.3636827511573521,
+          "lexical": 0.5481481481481482,
+          "placebo_phrase": 0.002475139375075698,
+          "placebo_lexical": 0.02197427170253257
+        },
+        {
+          "method": "rag_rerank",
+          "width": 2400,
+          "policy": "prefix",
+          "n": 72,
+          "chars": 2075.1388888888887,
+          "phrase": 0.3636827511573521,
+          "lexical": 0.5481481481481482,
+          "placebo_phrase": 0.002475139375075698,
+          "placebo_lexical": 0.02197427170253257
+        },
+        {
+          "method": "rag_rerank",
+          "width": 2400,
+          "policy": "window",
+          "n": 72,
+          "chars": 2075.1388888888887,
+          "phrase": 0.3636827511573521,
+          "lexical": 0.5481481481481482,
+          "placebo_phrase": 0.002475139375075698,
+          "placebo_lexical": 0.02197427170253257
+        },
+        {
+          "method": "rag_rerank",
+          "width": 4800,
+          "policy": "prefix",
+          "n": 72,
+          "chars": 2075.1388888888887,
+          "phrase": 0.3636827511573521,
+          "lexical": 0.5481481481481482,
+          "placebo_phrase": 0.002475139375075698,
+          "placebo_lexical": 0.02197427170253257
+        },
+        {
+          "method": "rag_rerank",
+          "width": 4800,
+          "policy": "window",
+          "n": 72,
+          "chars": 2075.1388888888887,
+          "phrase": 0.3636827511573521,
+          "lexical": 0.5481481481481482,
+          "placebo_phrase": 0.002475139375075698,
+          "placebo_lexical": 0.02197427170253257
+        },
+        {
+          "method": "rag_rerank",
+          "width": 0,
+          "policy": "full",
+          "n": 72,
+          "chars": 2075.1388888888887,
+          "phrase": 0.3636827511573521,
+          "lexical": 0.5481481481481482,
+          "placebo_phrase": 0.002475139375075698,
+          "placebo_lexical": 0.02197427170253257
+        },
+        {
+          "method": "lightrag",
+          "width": 120,
+          "policy": "prefix",
+          "n": 72,
+          "chars": 536.6666666666666,
+          "phrase": 0.02339318282464666,
+          "lexical": 0.016203703703703703,
+          "placebo_phrase": 0.0018330237693616523,
+          "placebo_lexical": 0.0012672009954618649
+        },
+        {
+          "method": "lightrag",
+          "width": 120,
+          "policy": "window",
+          "n": 72,
+          "chars": 536.6666666666666,
+          "phrase": 0.03311242245578877,
+          "lexical": 0.03009259259259259,
+          "placebo_phrase": 0.0010063849503845384,
+          "placebo_lexical": 0.001299224125311082
+        },
+        {
+          "method": "lightrag",
+          "width": 300,
+          "policy": "prefix",
+          "n": 72,
+          "chars": 1341.6666666666667,
+          "phrase": 0.07194908998280734,
+          "lexical": 0.13819444444444445,
+          "placebo_phrase": 0.003817946295140839,
+          "placebo_lexical": 0.01120626555409164
+        },
+        {
+          "method": "lightrag",
+          "width": 300,
+          "policy": "window",
+          "n": 72,
+          "chars": 1341.6666666666667,
+          "phrase": 0.0995123246876417,
+          "lexical": 0.17685185185185184,
+          "placebo_phrase": 0.00135271827068543,
+          "placebo_lexical": 0.007738618064705021
+        },
+        {
+          "method": "lightrag",
+          "width": 600,
+          "policy": "prefix",
+          "n": 72,
+          "chars": 2677.0555555555557,
+          "phrase": 0.11103008412882068,
+          "lexical": 0.4145833333333333,
+          "placebo_phrase": 0.00501680323620067,
+          "placebo_lexical": 0.06789086517347387
+        },
+        {
+          "method": "lightrag",
+          "width": 600,
+          "policy": "window",
+          "n": 72,
+          "chars": 2677.0555555555557,
+          "phrase": 0.14118158760273378,
+          "lexical": 0.45671296296296293,
+          "placebo_phrase": 0.002740493689445013,
+          "placebo_lexical": 0.05775600204948031
+        },
+        {
+          "method": "lightrag",
+          "width": 1200,
+          "policy": "prefix",
+          "n": 72,
+          "chars": 5312.013888888889,
+          "phrase": 0.15170468931240338,
+          "lexical": 0.7155092592592592,
+          "placebo_phrase": 0.006664771265193293,
+          "placebo_lexical": 0.32527082418386766
+        },
+        {
+          "method": "lightrag",
+          "width": 1200,
+          "policy": "window",
+          "n": 72,
+          "chars": 5312.013888888889,
+          "phrase": 0.17056783490759655,
+          "lexical": 0.7689814814814815,
+          "placebo_phrase": 0.005480632756302906,
+          "placebo_lexical": 0.33132136583223537
+        },
+        {
+          "method": "lightrag",
+          "width": 2400,
+          "policy": "prefix",
+          "n": 72,
+          "chars": 10437.055555555555,
+          "phrase": 0.18941344647413857,
+          "lexical": 0.9405092592592592,
+          "placebo_phrase": 0.010161970513572864,
+          "placebo_lexical": 0.7266990557751427
+        },
+        {
+          "method": "lightrag",
+          "width": 2400,
+          "policy": "window",
+          "n": 72,
+          "chars": 10437.055555555555,
+          "phrase": 0.20108213919778162,
+          "lexical": 0.9393518518518519,
+          "placebo_phrase": 0.009505977660894095,
+          "placebo_lexical": 0.7295079417362026
+        },
+        {
+          "method": "lightrag",
+          "width": 4800,
+          "policy": "prefix",
+          "n": 72,
+          "chars": 16155.902777777777,
+          "phrase": 0.22179985901085764,
+          "lexical": 0.9791666666666666,
+          "placebo_phrase": 0.013514590494367668,
+          "placebo_lexical": 0.8978196823305519
+        },
+        {
+          "method": "lightrag",
+          "width": 4800,
+          "policy": "window",
+          "n": 72,
+          "chars": 16155.902777777777,
+          "phrase": 0.22179985901085764,
+          "lexical": 0.9791666666666666,
+          "placebo_phrase": 0.013514590494367668,
+          "placebo_lexical": 0.8978196823305519
+        },
+        {
+          "method": "lightrag",
+          "width": 0,
+          "policy": "full",
+          "n": 72,
+          "chars": 16155.902777777777,
+          "phrase": 0.22179985901085764,
+          "lexical": 0.9791666666666666,
+          "placebo_phrase": 0.013514590494367668,
+          "placebo_lexical": 0.8978196823305519
+        }
+      ],
+      "tests": [
+        {
+          "method": "rag_rerank",
+          "n": 72,
+          "delta": 0.0,
+          "low": 0.0,
+          "high": 0.0,
+          "p": 1.0,
+          "better": 0,
+          "worse": 0,
+          "p_holm": 1
+        },
+        {
+          "method": "lightrag",
+          "n": 72,
+          "delta": 0.0301515034739131,
+          "low": 0.0034174626717521704,
+          "high": 0.06193228431916778,
+          "p": 0.04214789260536973,
+          "better": 13,
+          "worse": 7,
+          "p_holm": 0.16859157042147893
+        }
+      ],
+      "inputs": {
+        "rag_rerank": "56cc157d0511c30365f291312f2f7e6fb73cc58db96f6e36a0871c6ccb8b1bab",
+        "lightrag": "38b647ebdd012da615c1e87f7f019812047d9da4c9fc3daaaeab47cc6d49b2fb"
+      },
+      "stages": {
+        "rag_rerank": {
+          "all": {
+            "retained": 45,
+            "other_passage": 85,
+            "no_source": 64
+          },
+          "lead": {
+            "retained": 3,
+            "other_passage": 7,
+            "no_source": 6
+          },
+          "body": {
+            "retained": 42,
+            "other_passage": 78,
+            "no_source": 58
+          }
+        },
+        "lightrag": {
+          "all": {
+            "after_top5": 3,
+            "no_source": 119,
+            "other_passage": 37,
+            "retained": 14,
+            "clipped": 21
+          },
+          "lead": {
+            "retained": 4,
+            "no_source": 11,
+            "other_passage": 1
+          },
+          "body": {
+            "after_top5": 3,
+            "no_source": 108,
+            "other_passage": 36,
+            "retained": 10,
+            "clipped": 21
+          }
+        }
+      }
+    },
+    "holdout": {
+      "audit": {
+        "n": 30,
+        "evidence": 39,
+        "lead": 39,
+        "missing": 0,
+        "median_offset": 0.0,
+        "mean_words": 17.4
+      },
+      "curves": [
+        {
+          "method": "rag_rerank",
+          "width": 120,
+          "policy": "prefix",
+          "n": 27,
+          "chars": 515.7037037037037,
+          "phrase": 0.11683761528694593,
+          "lexical": 0.16666666666666666,
+          "placebo_phrase": 0.0001987467265245043,
+          "placebo_lexical": 0.0
+        },
+        {
+          "method": "rag_rerank",
+          "width": 120,
+          "policy": "window",
+          "n": 27,
+          "chars": 515.7037037037037,
+          "phrase": 0.10557175389868552,
+          "lexical": 0.12962962962962962,
+          "placebo_phrase": 4.208754208754208e-05,
+          "placebo_lexical": 0.0
+        },
+        {
+          "method": "rag_rerank",
+          "width": 300,
+          "policy": "prefix",
+          "n": 27,
+          "chars": 1208.2962962962963,
+          "phrase": 0.21437418138876352,
+          "lexical": 0.32098765432098764,
+          "placebo_phrase": 0.0001987467265245043,
+          "placebo_lexical": 0.006172839506172839
+        },
+        {
+          "method": "rag_rerank",
+          "width": 300,
+          "policy": "window",
+          "n": 27,
+          "chars": 1208.2962962962963,
+          "phrase": 0.2140374810520632,
+          "lexical": 0.2839506172839506,
+          "placebo_phrase": 0.0001987467265245043,
+          "placebo_lexical": 0.004629629629629629
+        },
+        {
+          "method": "rag_rerank",
+          "width": 600,
+          "policy": "prefix",
+          "n": 27,
+          "chars": 1813.5925925925926,
+          "phrase": 0.22363344064802276,
+          "lexical": 0.46296296296296297,
+          "placebo_phrase": 0.0001987467265245043,
+          "placebo_lexical": 0.010802469135802469
+        },
+        {
+          "method": "rag_rerank",
+          "width": 600,
+          "policy": "window",
+          "n": 27,
+          "chars": 1813.5925925925926,
+          "phrase": 0.22363344064802276,
+          "lexical": 0.46296296296296297,
+          "placebo_phrase": 0.0001987467265245043,
+          "placebo_lexical": 0.010802469135802469
+        },
+        {
+          "method": "rag_rerank",
+          "width": 1200,
+          "policy": "prefix",
+          "n": 27,
+          "chars": 1813.5925925925926,
+          "phrase": 0.22363344064802276,
+          "lexical": 0.46296296296296297,
+          "placebo_phrase": 0.0001987467265245043,
+          "placebo_lexical": 0.010802469135802469
+        },
+        {
+          "method": "rag_rerank",
+          "width": 1200,
+          "policy": "window",
+          "n": 27,
+          "chars": 1813.5925925925926,
+          "phrase": 0.22363344064802276,
+          "lexical": 0.46296296296296297,
+          "placebo_phrase": 0.0001987467265245043,
+          "placebo_lexical": 0.010802469135802469
+        },
+        {
+          "method": "rag_rerank",
+          "width": 2400,
+          "policy": "prefix",
+          "n": 27,
+          "chars": 1813.5925925925926,
+          "phrase": 0.22363344064802276,
+          "lexical": 0.46296296296296297,
+          "placebo_phrase": 0.0001987467265245043,
+          "placebo_lexical": 0.010802469135802469
+        },
+        {
+          "method": "rag_rerank",
+          "width": 2400,
+          "policy": "window",
+          "n": 27,
+          "chars": 1813.5925925925926,
+          "phrase": 0.22363344064802276,
+          "lexical": 0.46296296296296297,
+          "placebo_phrase": 0.0001987467265245043,
+          "placebo_lexical": 0.010802469135802469
+        },
+        {
+          "method": "rag_rerank",
+          "width": 4800,
+          "policy": "prefix",
+          "n": 27,
+          "chars": 1813.5925925925926,
+          "phrase": 0.22363344064802276,
+          "lexical": 0.46296296296296297,
+          "placebo_phrase": 0.0001987467265245043,
+          "placebo_lexical": 0.010802469135802469
+        },
+        {
+          "method": "rag_rerank",
+          "width": 4800,
+          "policy": "window",
+          "n": 27,
+          "chars": 1813.5925925925926,
+          "phrase": 0.22363344064802276,
+          "lexical": 0.46296296296296297,
+          "placebo_phrase": 0.0001987467265245043,
+          "placebo_lexical": 0.010802469135802469
+        },
+        {
+          "method": "rag_rerank",
+          "width": 0,
+          "policy": "full",
+          "n": 27,
+          "chars": 1813.5925925925926,
+          "phrase": 0.22363344064802276,
+          "lexical": 0.46296296296296297,
+          "placebo_phrase": 0.0001987467265245043,
+          "placebo_lexical": 0.010802469135802469
+        },
+        {
+          "method": "lightrag",
+          "width": 120,
+          "policy": "prefix",
+          "n": 27,
+          "chars": 595.5555555555555,
+          "phrase": 0.2325493141136212,
+          "lexical": 0.24074074074074073,
+          "placebo_phrase": 0.009311663854611227,
+          "placebo_lexical": 0.0023148148148148147
+        },
+        {
+          "method": "lightrag",
+          "width": 120,
+          "policy": "window",
+          "n": 27,
+          "chars": 595.5555555555555,
+          "phrase": 0.14284728027202098,
+          "lexical": 0.12962962962962962,
+          "placebo_phrase": 0.0006459948320413437,
+          "placebo_lexical": 0.0
+        },
+        {
+          "method": "lightrag",
+          "width": 300,
+          "policy": "prefix",
+          "n": 27,
+          "chars": 1488.888888888889,
+          "phrase": 0.4089612408302022,
+          "lexical": 0.5,
+          "placebo_phrase": 0.018621494802460375,
+          "placebo_lexical": 0.030864197530864196
+        },
+        {
+          "method": "lightrag",
+          "width": 300,
+          "policy": "window",
+          "n": 27,
+          "chars": 1488.888888888889,
+          "phrase": 0.26402725512202635,
+          "lexical": 0.37037037037037035,
+          "placebo_phrase": 0.004477047877016981,
+          "placebo_lexical": 0.013117283950617283
+        },
+        {
+          "method": "lightrag",
+          "width": 600,
+          "policy": "prefix",
+          "n": 27,
+          "chars": 2977.777777777778,
+          "phrase": 0.41822050008946143,
+          "lexical": 0.6111111111111112,
+          "placebo_phrase": 0.01878529164023382,
+          "placebo_lexical": 0.1574074074074074
+        },
+        {
+          "method": "lightrag",
+          "width": 600,
+          "policy": "window",
+          "n": 27,
+          "chars": 2977.777777777778,
+          "phrase": 0.29051042835765056,
+          "lexical": 0.6296296296296297,
+          "placebo_phrase": 0.013769867532634325,
+          "placebo_lexical": 0.11728395061728396
+        },
+        {
+          "method": "lightrag",
+          "width": 1200,
+          "policy": "prefix",
+          "n": 27,
+          "chars": 5937.962962962963,
+          "phrase": 0.42053531490427626,
+          "lexical": 0.8827160493827161,
+          "placebo_phrase": 0.01878529164023382,
+          "placebo_lexical": 0.5185185185185185
+        },
+        {
+          "method": "lightrag",
+          "width": 1200,
+          "policy": "window",
+          "n": 27,
+          "chars": 5937.962962962963,
+          "phrase": 0.32852212426408334,
+          "lexical": 0.8148148148148148,
+          "placebo_phrase": 0.013769867532634325,
+          "placebo_lexical": 0.5054012345679012
+        },
+        {
+          "method": "lightrag",
+          "width": 2400,
+          "policy": "prefix",
+          "n": 27,
+          "chars": 11450.703703703704,
+          "phrase": 0.42111401860798,
+          "lexical": 1.0,
+          "placebo_phrase": 0.01923423188912871,
+          "placebo_lexical": 0.8672839506172839
+        },
+        {
+          "method": "lightrag",
+          "width": 2400,
+          "policy": "window",
+          "n": 27,
+          "chars": 11450.703703703704,
+          "phrase": 0.40381054913059744,
+          "lexical": 1.0,
+          "placebo_phrase": 0.014742848144272742,
+          "placebo_lexical": 0.8503086419753086
+        },
+        {
+          "method": "lightrag",
+          "width": 4800,
+          "policy": "prefix",
+          "n": 27,
+          "chars": 17148.59259259259,
+          "phrase": 0.42313422062818196,
+          "lexical": 1.0,
+          "placebo_phrase": 0.019926561188457276,
+          "placebo_lexical": 0.9606481481481481
+        },
+        {
+          "method": "lightrag",
+          "width": 4800,
+          "policy": "window",
+          "n": 27,
+          "chars": 17148.59259259259,
+          "phrase": 0.42313422062818196,
+          "lexical": 1.0,
+          "placebo_phrase": 0.019926561188457276,
+          "placebo_lexical": 0.9606481481481481
+        },
+        {
+          "method": "lightrag",
+          "width": 0,
+          "policy": "full",
+          "n": 27,
+          "chars": 17148.59259259259,
+          "phrase": 0.42313422062818196,
+          "lexical": 1.0,
+          "placebo_phrase": 0.019926561188457276,
+          "placebo_lexical": 0.9606481481481481
+        }
+      ],
+      "tests": [
+        {
+          "method": "rag_rerank",
+          "n": 27,
+          "delta": 0.0,
+          "low": 0.0,
+          "high": 0.0,
+          "p": 1.0,
+          "better": 0,
+          "worse": 0,
+          "p_holm": 1
+        },
+        {
+          "method": "lightrag",
+          "n": 27,
+          "delta": -0.12771007173181084,
+          "low": -0.2596545161762553,
+          "high": -0.01861916264090177,
+          "p": 0.0615969201539923,
+          "better": 1,
+          "worse": 5,
+          "p_holm": 0.1847907604619769
+        }
+      ],
+      "inputs": {
+        "rag_rerank": "57b3da6e4628141e3ba9b08fdf3ee482bfca2b4ad0ab197803cb647db92673c1",
+        "lightrag": "b33ffd756305625025226b3d5622603b5f4e82ab4e5482544e65f89586cd72e1"
+      },
+      "stages": {
+        "rag_rerank": {
+          "all": {
+            "retained": 7,
+            "other_passage": 21,
+            "no_source": 11
+          },
+          "lead": {
+            "retained": 7,
+            "other_passage": 21,
+            "no_source": 11
+          },
+          "body": {}
+        },
+        "lightrag": {
+          "all": {
+            "retained": 13,
+            "other_passage": 7,
+            "no_source": 19
+          },
+          "lead": {
+            "retained": 13,
+            "other_passage": 7,
+            "no_source": 19
+          },
+          "body": {}
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "graph": "86cc0279a5652ef27757ef5d25a28f1aa4b654f29e18ba0d5e0e99fe931f262d",
+  "mapping": "98dd471c747b157e048f06f6c6d7e8ad5235afaffa0f3c511569bc25e20317a7",
+  "summary": {
+    "articles": 74,
+    "entities": 4287,
+    "incidences": 7089,
+    "shared": 944,
+    "hubs": [
+      [
+        "Nhà Nguyễn",
+        55.0
+      ],
+      [
+        "Pháp",
+        47.0
+      ],
+      [
+        "Huế",
+        39.0
+      ],
+      [
+        "Việt Nam",
+        33.0
+      ],
+      [
+        "Tự Đức",
+        31.0
+      ],
+      [
+        "Hà Nội",
+        28.0
+      ],
+      [
+        "Tôn Thất Thuyết",
+        26.0
+      ],
+      [
+        "Minh Mạng",
+        25.0
+      ],
+      [
+        "Triều Nguyễn",
+        25.0
+      ],
+      [
+        "Bắc Kỳ",
+        23.0
+      ]
+    ],
+    "connected_pairs": 2474
+  },
+  "tests": [
+    {
+      "n": 72,
+      "delta": 0.060185185185185196,
+      "low": 0.016203703703703703,
+      "high": 0.10995370370370369,
+      "p": 0.013049347532623368,
+      "better": 13,
+      "worse": 3,
+      "split": "original",
+      "method": "rag_rerank",
+      "initial": 0.6944444444444444,
+      "popular": 0.7141203703703703,
+      "linked": 0.7743055555555556,
+      "recovered_questions": 14,
+      "p_holm": 0.03914804259787011
+    },
+    {
+      "n": 72,
+      "delta": 0.0949074074074074,
+      "low": 0.04861111111111111,
+      "high": 0.14930555555555555,
+      "p": 0.000199990000499975,
+      "better": 15,
+      "worse": 0,
+      "split": "original",
+      "method": "lightrag",
+      "initial": 0.3472222222222222,
+      "popular": 0.3935185185185185,
+      "linked": 0.48842592592592593,
+      "recovered_questions": 20,
+      "p_holm": 0.0007999600019999
+    },
+    {
+      "n": 27,
+      "delta": 0.037037037037037035,
+      "low": 0.0,
+      "high": 0.09259259259259259,
+      "p": 0.5016749162541873,
+      "better": 2,
+      "worse": 0,
+      "split": "holdout",
+      "method": "rag_rerank",
+      "initial": 0.7592592592592593,
+      "popular": 0.7592592592592593,
+      "linked": 0.7962962962962963,
+      "recovered_questions": 2,
+      "p_holm": 1
+    },
+    {
+      "n": 27,
+      "delta": 0.037037037037037035,
+      "low": 0.0,
+      "high": 0.1111111111111111,
+      "p": 1.0,
+      "better": 1,
+      "worse": 0,
+      "split": "holdout",
+      "method": "lightrag",
+      "initial": 0.6111111111111112,
+      "popular": 0.6111111111111112,
+      "linked": 0.6481481481481481,
+      "recovered_questions": 1,
+      "p_holm": 1
+    }
+  ]
+}
