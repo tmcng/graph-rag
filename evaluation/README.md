@@ -93,3 +93,49 @@ trung bình tỷ lệ đoạn không hữu ích. Mỗi câu có cùng trọng s�
 Các cột USD dùng đơn giá tham khảo của dự án và số token batch ghi nhận.
 Không tính phần cứng, chi phí Judge hoặc ưu đãi tài khoản. Token dựng chỉ mục
 chỉ tính LLM, tách riêng với token nguồn và phép nhúng MiniLM trên máy.
+
+## Đối chứng cùng model trên 80 câu
+
+Từ thư mục gốc, dùng môi trường Python của dự án và cấu hình API trong `.env`.
+
+```bash
+python -X utf8 -m evaluation.paired_run --model gemini-3.5-flash-lite
+python -X utf8 -m evaluation.paired_run --model gemini-3.5-flash-lite --strict
+python -m evaluation.validation
+```
+
+- Kết quả mới nằm trong `artifacts/evaluation/paired_gemini-3.5-flash-lite/`. Lượt cũ dùng `--model gemini-2.5-flash` và lưu trong `artifacts/evaluation/paired/`. Mỗi lượt kiểm tra hash đầu vào, prompt và cấu hình trước khi tiếp tục. Giữ nguyên kiểu xuống dòng của các file batch gốc vì hash tính trên byte.
+- Mỗi câu có hai yêu cầu sinh tách biệt, dùng cùng model, tối đa hai yêu cầu đang xử lý. Sau khi đủ 80 cặp, chương trình chấm theo nhóm 4 câu trả lời cùng hệ thống. Một lượt mới dự kiến 160 yêu cầu sinh và 40 yêu cầu chấm, chưa kể thử lại. Gemini 3.5 Flash Lite cũng là model chấm. Đối chứng này không đo lại chi phí lập chỉ mục, truy xuất hoặc độ trễ toàn hệ thống.
+- `PAIRED_GENERATION_RPM` và `PAIRED_JUDGE_RPM` đặt nhịp gọi lần lượt cho hai giai đoạn (mặc định 12 và 8). Đây là mức vận hành đã chọn, không phải hạn mức tài khoản. Xem [quota theo dự án](https://ai.google.dev/gemini-api/docs/rate-limits) trước khi thay đổi. SDK có thể thử lại nội bộ. Khi gặp HTTP 429 sau các lần thử của SDK, chương trình chờ ít nhất 65 giây, dừng nếu có thông báo hết quota ngày hoặc không lưu thêm được kết quả sau lần chờ. Chạy lại cùng lệnh để tiếp tục.
+- `evaluation.validation` đọc hai lượt chấm của bộ gốc và tự động thêm kết quả đối chứng khi đã có báo cáo đủ 80 cặp. Chi tiết trong `artifacts/evaluation/validation.json`. Thêm `--reviews nguoi1.csv nguoi2.csv` để tính đồng thuận của hai phiếu chấm độc lập theo mẫu và khóa A/B của bộ gốc.
+
+Lệnh có `--strict` dùng lại 160 câu trả lời và chấm kiểm tra 40 nhóm riêng trong `strict/`. Mỗi câu có nhãn `refusal_only` do model chấm xác định. Nếu câu có đáp án mà hệ thống chỉ từ chối, Accuracy và Evidence Coverage bằng 0. Với câu không có đáp án, giữ cách chấm từ chối đúng. Các điểm khác cũng có thể thay đổi khi chấm lại. Khi đủ cả hai báo cáo, `evaluation.validation` đối chiếu đầu vào và xuất danh sách các câu từ chối từng được cho điểm.
+
+## Tái tạo ba thí nghiệm khai phá
+
+```powershell
+python -m evaluation.study
+python -m unittest discover -s tests -p "test_study.py"
+```
+
+Chạy ngoại tuyến từ thư mục gốc. Cần NumPy, NetworkX và python-dotenv. Kết quả gồm [báo cáo](../artifacts/evaluation/study.md), [các mức cắt đoạn](../artifacts/evaluation/context_study.csv), [đề xuất từng nguồn](../artifacts/evaluation/source_network.csv) và [dự báo theo câu](../artifacts/evaluation/policy_predictions.csv). Mỗi bảng dùng ID để ghép. Chạy notebook [experiment_lab.ipynb](../notebooks/experiment_lab.ipynb) với pandas và Matplotlib để xuất biểu đồ. Trong Streamlit chọn Dashboard → Thí nghiệm, chọn bộ câu hỏi và phép đo.
+
+### Kiểm định trên câu mới
+
+[protocol.json](../artifacts/evaluation/holdout/protocol.json) ghi hash dữ liệu, model và hai dự đoán theo ID. H001–H030 tách khỏi các file questions_*.json gốc. Không đổi luật hoặc học lại trên 30 câu rồi báo cáo như một tập kiểm thử mới. Để chạy lại cần chỉ mục FAISS, chỉ mục LightRAG và cache MiniLM, BGE reranker. Khi thiếu checkpoint, lệnh thứ hai gọi Gemini bằng tài khoản trong .env. Giữ nguyên các file kết quả đã chấm để chỉ dùng lại checkpoint.
+
+```powershell
+python -m evaluation.router
+python -X utf8 -m evaluation.holdout
+python -m evaluation.study
+```
+
+Lượt mới giữ prompt gốc của từng hệ thống và cố định Gemini 3.5 Flash Lite. RAG truy xuất 15 rồi xếp hạng lại lấy 5 đoạn. LightRAG dùng hybrid trên bản sao chỉ mục, tắt cache LLM và danh sách model dự phòng. Mỗi câu được lưu riêng. Khi hết hạn mức, dừng và chạy lại cùng lệnh khi quota khả dụng. Không bật tính phí tự động trong code. Hạn mức và thanh toán thực tế phụ thuộc dự án Google. Việc so sánh đo hệ thống đầu cuối, bao gồm khác biệt về prompt và lượng ngữ cảnh. Độ trễ chịu ảnh hưởng của tải model, điều tiết API và máy chạy. Token LightRAG có thể dùng ước lượng khi API thiếu usage.
+
+### Kiểm tra độc lập
+
+Hai người chấm trên hai bản sao của `artifacts/evaluation/holdout/review_template.csv`. Giữ kín review_key.csv và dữ liệu đầu ra cho đến khi khóa điểm. Dùng 0 nếu sai hoặc từ chối câu có đáp án, 0,5 nếu trả lời đúng một phần, 1 nếu đủ ý. Với unanswerable dùng 1 nếu từ chối đúng, 0 nếu bịa. Tính đồng thuận bằng `python -m evaluation.validation --holdout-reviews nguoi1.csv nguoi2.csv`. Đầu ra review_validation.json chỉ xuất hiện sau khi cung cấp hai phiếu đã điền. Không ghi điểm vào phiếu mẫu.
+
+### Kết quả một người chấm theo danh sách ID sai
+
+Chạy `python -m evaluation.human_review` để ghép [danh sách ID sai](../artifacts/evaluation/human/wrong_ids.json) với khóa A/B của từng bộ. Giữ nguyên phiếu mẫu. Đầu ra gồm [100 lượt chấm](../artifacts/evaluation/human/scores.csv) và [kết quả thống kê](../artifacts/evaluation/human/summary.json). Nhãn 1 bao gồm đúng một phần. Gemini được quy đổi theo Accuracy > 0, kiểm tra độ nhạy thêm với Accuracy ≥ 0,5. McNemar chính xác hai phía dùng cặp nhãn người theo từng ID. Kappa đo đồng thuận giữa người và Gemini trên cùng câu trả lời. Không dùng hai phiếu của hai bộ câu hỏi như hai người chấm.

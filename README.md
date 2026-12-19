@@ -2,6 +2,10 @@
 
 [Phân tích kết quả và kịch bản bảo vệ](docs/bao_cao_khai_pha.md) · [Báo cáo thực nghiệm](artifacts/evaluation/eval_summary.md) · [Đồ thị thật](artifacts/evaluation/graph_analysis.md)
 
+**Phần thực nghiệm mở rộng** · [Kết quả thống kê](artifacts/evaluation/study.md) · [Notebook phân tích](notebooks/experiment_lab.ipynb) · [Hướng dẫn chạy lại](evaluation/README.md)
+
+Trong Dashboard → Thí nghiệm, thử đổi độ dài đoạn, so sánh đề xuất bài theo mạng thực thể và kiểm tra chất lượng phân tuyến theo ngân sách token. Ba phép đo tách riêng độ trùng văn bản, khả năng tìm đúng nguồn và điểm câu trả lời.
+
 Từ thư mục dự án, dùng môi trường Python đã cài requirements.txt.
 
 ```powershell
@@ -16,6 +20,9 @@ Dashboard đọc báo cáo đã lưu. Để trình diễn ngoại tuyến, vào 
 python -m graph_analysis.cli --graph artifacts/graph_rag/graph_chunk_entity_relation.graphml --prefix nha_nguyen
 python -m evaluation.retrieval_control
 python -m evaluation.export_research
+python -m evaluation.validation
+python -m evaluation.clustering
+python -m evaluation.study
 python -m unittest tests.test_research tests.test_context_precision tests.test_judge_batch
 ```
 
@@ -24,10 +31,10 @@ Lệnh retrieval_control cần FAISS, chỉ mục Nhà Nguyễn và MiniLM trong
 ### Đối chứng qua API khi có quota
 
 ```powershell
-python -X utf8 -m evaluation.paired_run
+python -X utf8 -m evaluation.paired_run --model gemini-3.5-flash-lite --strict
 ```
 
-Lệnh này có phí tùy tài khoản. Mỗi phương pháp dùng tối đa 5 đoạn văn đã lưu, mỗi đoạn lấy 600 ký tự đầu. Dùng Gemini 2.5 Flash, nhiệt độ 0, giới hạn đầu ra 2.048 token. Kết quả lưu riêng trong artifacts/evaluation/paired, chỉ gửi các lượt chưa có khi chạy tiếp. Sau khi đủ hai bộ, Gemini 3.5 Flash Lite chấm theo nhóm. Chọn eval_report_paired.json trên Dashboard để xem kết quả. Đây là đối chứng phần sinh từ các đoạn đã lưu. Chi phí truy xuất và quan hệ riêng của LightRAG không nằm trong lượt sinh lại.
+Lệnh có thể gọi API nếu chưa có kết quả. Mỗi hệ thống dùng cùng Gemini 3.5 Flash Lite và tối đa 5 đoạn × 600 ký tự đầu mỗi đoạn. Kết quả lưu trong `artifacts/evaluation/paired_gemini-3.5-flash-lite/strict/`. Lượt Gemini 2.5 Flash còn dang dở lưu riêng ở `paired/`. Để đo cả hai pipeline trên 30 câu mới, xem [quy trình holdout](evaluation/README.md). Chỉ dùng `python -m evaluation.study` nếu muốn phân tích dữ liệu đã lưu mà không gọi API.
 
 ---
 
