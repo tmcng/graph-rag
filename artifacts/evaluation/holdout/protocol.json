@@ -1,0 +1,158 @@
+{
+  "training": "12a4b11690b698397fa0f30d0c35e370660803dddfc8295c778b794e8f9788f8",
+  "questions": "8a4fea59da6550bf5923fc2ce52a72197537db60adb0b8bd1afaad1f0385fe5d",
+  "model": "gemini-3.5-flash-lite",
+  "primary": "keyword - rag_rerank",
+  "predictions": {
+    "H001": {
+      "keyword": "rag_rerank",
+      "ridge": "lightrag",
+      "predicted_gain": 0.11927681
+    },
+    "H002": {
+      "keyword": "rag_rerank",
+      "ridge": "lightrag",
+      "predicted_gain": 0.09716465
+    },
+    "H003": {
+      "keyword": "rag_rerank",
+      "ridge": "lightrag",
+      "predicted_gain": 0.17484517
+    },
+    "H004": {
+      "keyword": "rag_rerank",
+      "ridge": "lightrag",
+      "predicted_gain": 0.05097586
+    },
+    "H005": {
+      "keyword": "lightrag",
+      "ridge": "lightrag",
+      "predicted_gain": 0.11596747
+    },
+    "H006": {
+      "keyword": "rag_rerank",
+      "ridge": "rag_rerank",
+      "predicted_gain": -0.01133313
+    },
+    "H007": {
+      "keyword": "rag_rerank",
+      "ridge": "lightrag",
+      "predicted_gain": 0.01533013
+    },
+    "H008": {
+      "keyword": "rag_rerank",
+      "ridge": "lightrag",
+      "predicted_gain": 0.07349396
+    },
+    "H009": {
+      "keyword": "rag_rerank",
+      "ridge": "lightrag",
+      "predicted_gain": 0.03650167
+    },
+    "H010": {
+      "keyword": "lightrag",
+      "ridge": "lightrag",
+      "predicted_gain": 0.11738823
+    },
+    "H011": {
+      "keyword": "rag_rerank",
+      "ridge": "lightrag",
+      "predicted_gain": 0.03435826
+    },
+    "H012": {
+      "keyword": "rag_rerank",
+      "ridge": "lightrag",
+      "predicted_gain": 0.03276251
+    },
+    "H013": {
+      "keyword": "rag_rerank",
+      "ridge": "lightrag",
+      "predicted_gain": 0.09135383
+    },
+    "H014": {
+      "keyword": "rag_rerank",
+      "ridge": "lightrag",
+      "predicted_gain": 0.0236378
+    },
+    "H015": {
+      "keyword": "lightrag",
+      "ridge": "lightrag",
+      "predicted_gain": 0.18211432
+    },
+    "H016": {
+      "keyword": "rag_rerank",
+      "ridge": "lightrag",
+      "predicted_gain": 0.08746367
+    },
+    "H017": {
+      "keyword": "lightrag",
+      "ridge": "lightrag",
+      "predicted_gain": 0.04604706
+    },
+    "H018": {
+      "keyword": "rag_rerank",
+      "ridge": "lightrag",
+      "predicted_gain": 0.09869468
+    },
+    "H019": {
+      "keyword": "lightrag",
+      "ridge": "rag_rerank",
+      "predicted_gain": -0.01173138
+    },
+    "H020": {
+      "keyword": "lightrag",
+      "ridge": "lightrag",
+      "predicted_gain": 0.08972419
+    },
+    "H021": {
+      "keyword": "rag_rerank",
+      "ridge": "lightrag",
+      "predicted_gain": 0.01975827
+    },
+    "H022": {
+      "keyword": "lightrag",
+      "ridge": "lightrag",
+      "predicted_gain": 0.0844672
+    },
+    "H023": {
+      "keyword": "rag_rerank",
+      "ridge": "lightrag",
+      "predicted_gain": 0.15746583
+    },
+    "H024": {
+      "keyword": "lightrag",
+      "ridge": "lightrag",
+      "predicted_gain": 0.15153243
+    },
+    "H025": {
+      "keyword": "rag_rerank",
+      "ridge": "lightrag",
+      "predicted_gain": 0.05734406
+    },
+    "H026": {
+      "keyword": "lightrag",
+      "ridge": "lightrag",
+      "predicted_gain": 0.1512615
+    },
+    "H027": {
+      "keyword": "lightrag",
+      "ridge": "lightrag",
+      "predicted_gain": 0.12526877
+    },
+    "H028": {
+      "keyword": "rag_rerank",
+      "ridge": "rag_rerank",
+      "predicted_gain": -0.00893525
+    },
+    "H029": {
+      "keyword": "rag_rerank",
+      "ridge": "lightrag",
+      "predicted_gain": 0.050741
+    },
+    "H030": {
+      "keyword": "rag_rerank",
+      "ridge": "lightrag",
+      "predicted_gain": 0.02610222
+    }
+  }
+}
